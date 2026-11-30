@@ -52,6 +52,15 @@
   }
 }
 
+/*
+ * useScroll({ target }) de framer-motion necesita un contenedor de scroll con posición no estática
+ * (avisaba "Please ensure that the container has a non-static position"). No afecta al layout:
+ * no hay elementos absolutos que dependan del bloque contenedor inicial.
+ */
+html {
+  position: relative;
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -64,3 +73,167 @@
     background-attachment: fixed;
   }
 }
+@layer utilities {
+  /* Degradado suave para los textos verdes de la marca: lima brillante → verde oscuro. */
+  .text-lime-gradient,
+  .text-lime-gradient-display {
+    color: #a3e635;
+    background-image: linear-gradient(160deg, #b9f25c 0%, #a3e635 42%, #5f9a17 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /*
+   * background-clip:text solo pinta dentro de la caja del elemento. En cursiva la última
+   * letra se sale por la derecha: se amplía la caja con relleno y se compensa con margen
+   * negativo para no mover el diseño.
+   */
+  .text-lime-gradient.italic {
+    padding-right: 0.14em;
+    margin-right: -0.14em;
+  }
+  /*
+   * Variante para títulos gigantes (leading < 1, cursiva). Con line-height 0.85 la caja
+   * mide menos que el glifo y se cortaban tildes, la base de las letras redondas y la
+   * inclinación final. inline-block + relleno amplía el área pintada en los cuatro lados;
+   * el margen negativo idéntico deja la caja de diseño (y la línea base) exactamente igual.
+   */
+  .text-lime-gradient-display {
+    display: inline-block;
+    padding: 0.22em 0.2em 0.16em 0.08em;
+    margin: -0.22em -0.2em -0.16em -0.08em;
+  }
+}
+
+/*
+ * Primitivas de movimiento (src/components/motion): con prefers-reduced-motion todo se
+ * muestra en su estado final desde el primer pintado. !important gana a los estilos en
+ * línea que pone framer-motion, sin depender de la hidratación.
+ */
+/*
+ * Entrada del Hero por CSS (las reglas que la activan las inyecta src/components/motion/intro.ts).
+ * Las palabras del titular solo se desplazan dentro de su máscara (sin opacidad): quedan pintadas
+ * desde el primer fotograma y cuentan para el LCP.
+ */
+@keyframes hero-word-in {
+  from { transform: translateY(60%); }
+}
+@keyframes hero-item-in {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+}
+
+@layer utilities {
+  /*
+   * Máscara para revelar texto grande sin cortar glifos (cursiva, tildes, leading < 1):
+   * amplía la caja que recorta y compensa con margen negativo.
+   */
+  .reveal-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0.22em 0.2em 0.16em 0.08em;
+    margin: -0.22em -0.2em -0.16em -0.08em;
+  }
+}
+
+/* ─── Mapa de contacto (src/components/contact/ContactMap.tsx) ───
+ * Selectores bajo .scry-map para ganar al CSS de maplibre, que se carga después (import dinámico). */
+.scry-marker {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.scry-marker > span { position: absolute; border-radius: 16px; }
+.scry-marker-glow {
+  inset: -18px;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(163, 230, 53, 0.45) 0%, rgba(163, 230, 53, 0) 70%);
+  filter: blur(4px);
+}
+.scry-marker-ring {
+  inset: 4px;
+  border: 1.5px solid #a3e635;
+  animation: scry-marker-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.scry-marker-ring--late { animation-delay: 1.2s; }
+.scry-marker-icon {
+  inset: 4px;
+  background: #050505 url(/icon.png) center / cover no-repeat;
+  box-shadow: 0 0 0 2px #a3e635, 0 0 24px rgba(163, 230, 53, 0.55), 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+@keyframes scry-marker-ring {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scry-marker-ring { animation: none; opacity: 0; }
+}
+
+.scry-map .maplibregl-popup-content {
+  background: rgba(8, 9, 8, 0.94);
+  border: 1px solid rgba(163, 230, 53, 0.55);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 0 30px rgba(163, 230, 53, 0.15), 0 18px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+}
+.scry-map .maplibregl-popup-tip { display: none; }
+.scry-popup-title {
+  display: flex; align-items: center; gap: 8px;
+  font: 800 11px/1 var(--font-geist-mono), monospace; letter-spacing: 0.22em; color: #a3e635;
+}
+.scry-popup-title span { width: 6px; height: 6px; border-radius: 9999px; background: #a3e635; box-shadow: 0 0 8px #a3e635; }
+.scry-popup-address { margin-top: 8px; font: 500 12px/1.45 var(--font-geist-sans), sans-serif; color: rgba(255, 255, 255, 0.7); }
+.scry-popup-actions { margin-top: 12px; display: flex; gap: 8px; }
+.scry-popup-btn {
+  flex: 1; text-align: center; padding: 8px 10px; border-radius: 10px;
+  font: 700 11px/1 var(--font-geist-sans), sans-serif; letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85); border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.scry-popup-btn:hover { border-color: rgba(163, 230, 53, 0.5); color: #a3e635; }
+.scry-popup-btn--primary { background: #a3e635; color: #050505; border-color: #a3e635; }
+.scry-popup-btn--primary:hover { background: #b9f25c; color: #050505; }
+
+.scry-map .maplibregl-ctrl-group {
+  background: rgba(8, 9, 8, 0.85);
+  border: 1px solid rgba(163, 230, 53, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.scry-map .maplibregl-ctrl-group button + button { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.scry-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) brightness(0.85); }
+.scry-map .maplibregl-ctrl-group button:hover { background: rgba(163, 230, 53, 0.12); }
+.scry-map .maplibregl-ctrl-attrib,
+.scry-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  background: rgba(8, 9, 8, 0.8);
+  color: rgba(255, 255, 255, 0.45);
+}
+.scry-map .maplibregl-ctrl-attrib a { color: rgba(255, 255, 255, 0.6); }
+.scry-map .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.scry-map .maplibregl-cooperative-gesture-screen {
+  background: rgba(5, 5, 5, 0.75);
+  color: #e5e5e5;
+  font: 600 13px/1.4 var(--font-geist-sans), sans-serif;
+}
+.scry-map .maplibregl-ctrl-top-left,
+.scry-map .maplibregl-ctrl-top-right,
+.scry-map .maplibregl-ctrl-bottom-left,
+.scry-map .maplibregl-ctrl-bottom-right { z-index: 2; }
+.scry-map .maplibregl-marker { z-index: 2; }
+.scry-map .maplibregl-popup { z-index: 3; }
+.scry-popup-btn:focus { outline: none; }
+.scry-popup-btn:focus-visible, .scry-marker:focus-visible { outline: 2px solid #a3e635; outline-offset: 3px; border-radius: 12px; }

@@ -56,7 +56,7 @@ export default function CookieBanner() {
                                 <p className="text-white/60 text-xs md:text-sm leading-relaxed mb-4">
                                     {t.has('description') ? t('description') : 'Utilizamos cookies para mejorar tu experiencia, analizar nuestro tráfico y personalizar el contenido.'}
                                     {' '}
-                                    <Link href="/privacy" className="text-[#a3e635] hover:underline underline-offset-2">
+                                    <Link href="/privacy" className="text-lime-gradient text-[#a3e635] hover:underline underline-offset-2">
                                         {t.has('privacy_link') ? t('privacy_link') : 'Política de privacidad'}
                                     </Link>.
                                 </p>

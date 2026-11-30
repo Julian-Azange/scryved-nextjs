@@ -4,9 +4,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Link, usePathname, useRouter } from '@/src/i18n/routing';
+import { Link, usePathname } from '@/src/i18n/routing';
 import LanguageToggle from '../ui/LanguageToggle';
 import { cn } from '@/src/lib/utils';
+import Magnetic from '@/src/components/motion/Magnetic';
 
 const RollingText = ({ text }: { text: string }) => {
     return (
@@ -24,7 +25,7 @@ const RollingText = ({ text }: { text: string }) => {
                 className="flex flex-col"
             >
                 <span>{text}</span>
-                <span className="text-[#a3e635] font-bold">{text}</span>
+                <span className="text-lime-gradient text-[#a3e635] font-bold">{text}</span>
             </motion.div>
         </motion.div>
     );
@@ -107,6 +108,7 @@ const Navbar = () => {
                                 src="/assets/logos/LOGO.png"
                                 alt="Scryved Logo"
                                 fill
+                                sizes="160px"
                                 className="object-contain object-left"
                             />
                         </motion.div>
@@ -120,6 +122,7 @@ const Navbar = () => {
                                 src="/assets/logos/ICONO.png"
                                 alt="Scryved Icon"
                                 fill
+                                sizes="32px"
                                 className="object-contain object-left"
                             />
                         </motion.div>
@@ -147,6 +150,7 @@ const Navbar = () => {
                     <div className="hidden lg:flex items-center gap-5">
                         <LanguageToggle />
                         
+                        <Magnetic strength={0.25}>
                         <Link 
                             href="/#contact"
                             onClick={(e) => handleNavClick(e, '/#contact')}
@@ -154,7 +158,7 @@ const Navbar = () => {
                         >
                             <div className="relative flex items-center">
                                 <div className="relative w-7 h-7 rounded-full overflow-hidden bg-[#050505]">
-                                    <Image src="/assets/team/julian.jpg" alt="Contact" fill className="object-cover" />
+                                    <Image src="/assets/team/julian.jpg" alt="Contact" fill sizes="28px" className="object-cover" />
                                 </div>
                                 <div className="absolute -right-2 w-4 h-4 rounded-full flex items-center justify-center shadow-sm border bg-[#050505] text-[#a3e635] border-[#a3e635]/20">
                                     <span className="text-[10px] font-bold leading-none">+</span>
@@ -162,6 +166,7 @@ const Navbar = () => {
                             </div>
                             <span className="ml-1 tracking-tight">{t('discuss_project')}</span>
                         </Link>
+                        </Magnetic>
                     </div>
 
                     {/* MOBILE TOGGLE BUTTON */}
@@ -219,7 +224,7 @@ const Navbar = () => {
                                     >
                                         {item.name}
                                     </Link>
-                                    <span className="text-sm text-[#a3e635] font-mono">{item.number}</span>
+                                    <span className="text-lime-gradient text-sm text-[#a3e635] font-mono">{item.number}</span>
                                 </motion.li>
                             ))}
 
@@ -234,7 +239,7 @@ const Navbar = () => {
                                 >
                                     <div className="relative flex items-center">
                                         <div className="relative w-10 h-10 rounded-full overflow-hidden bg-muted">
-                                            <Image src="/assets/team/julian.jpg" alt="Contact" fill className="object-cover" />
+                                            <Image src="/assets/team/julian.jpg" alt="Contact" fill sizes="28px" className="object-cover" />
                                         </div>
                                         <div className="absolute -right-2.5 w-5 h-5 rounded-full bg-[#050505] flex items-center justify-center text-[#a3e635] shadow-sm border border-[#a3e635]/20">
                                             <span className="text-xs font-bold leading-none">+</span>

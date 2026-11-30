@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, Variants } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
+import RevealText from '@/src/components/motion/RevealText';
+import { EASE_OUT } from '@/src/components/motion/constants';
 
 interface ServiceItem {
     id: string;
@@ -27,7 +28,7 @@ const fadeUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
         opacity: 1, y: 0,
-        transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] }
+        transition: { duration: 0.9, ease: EASE_OUT }
     }
 };
 
@@ -149,7 +150,7 @@ export default function Services() {
                                     className="w-1.5 h-1.5 rounded-full animate-pulse"
                                     style={{ background: '#a3e635' }}
                                 />
-                                {t('tag')}
+                                <span className="text-lime-gradient">{t('tag')}</span>
                             </div>
 
                             {/* Section counter */}
@@ -161,29 +162,28 @@ export default function Services() {
                                     [02]
                                 </span>
                                 <span
-                                    className="text-[11px] font-mono tracking-widest"
+                                    className="text-lime-gradient text-[11px] font-mono tracking-widest"
                                     style={{ color: '#a3e635' }}
                                 >
-                                    // SERVICIOS
+                                    {'// SERVICIOS'}
                                 </span>
                             </div>
                         </div>
 
                         {/* Huge Title Container (Hero Style) */}
                         <div className="w-full flex flex-col mb-8 overflow-hidden">
-                            <h2
-                                className="text-[clamp(3.5rem,10vw,14rem)] font-bold tracking-tighter leading-[0.85] uppercase"
-                                style={{ color: '#ffffff' }}
-                            >
-                                {t('title_part1')}
-                            </h2>
+                            <RevealText
+                                as="h2"
+                                text={t('title_part1')}
+                                className="text-[clamp(3.5rem,10vw,14rem)] font-bold tracking-tighter leading-[0.85] uppercase text-white"
+                            />
                             <div className="flex items-start">
-                                <span
+                                <RevealText
+                                    text={t('title_part2')}
+                                    delay={0.12}
                                     className="text-[clamp(3.5rem,10vw,14rem)] font-bold tracking-tighter leading-[0.85] italic uppercase"
-                                    style={{ color: '#a3e635' }}
-                                >
-                                    {t('title_part2')}
-                                </span>
+                                    pieceClassName="text-lime-gradient-display"
+                                />
                             </div>
                         </div>
 
