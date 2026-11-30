@@ -6,6 +6,7 @@ import { getMessages } from 'next-intl/server';
 import SmoothScroll from "@/src/components/layout/SmoothScroll";
 import Preloader from "@/src/components/ui/Preloader";
 import CustomCursor from "@/src/components/ui/CustomCursor";
+import CursorGlow from "@/src/components/ui/CursorGlow";
 import SceneBackground from "@/src/components/3d/SceneBackground";
 import Navbar from "@/src/components/layout/Navbar";
 import Footer from "@/src/components/sections/Footer";
@@ -24,6 +25,7 @@ const geistMono = Geist_Mono({
 
 import { getTranslations } from 'next-intl/server';
 import LocalSchema from "@/src/components/seo/LocalSchema";
+import ConsoleSignature from "@/src/components/seo/ConsoleSignature";
 
 export async function generateMetadata({
   params
@@ -92,7 +94,8 @@ export default async function RootLayout({
             <Footer />
           </SmoothScroll>
 
-          {/* 3. Cursor interactivo */}
+          {/* 3. Cursor interactivo + luz que lo sigue (solo escritorio) */}
+          <CursorGlow />
           <CustomCursor />
           
           {/* 4. Banner de Cookies */}
@@ -100,6 +103,9 @@ export default async function RootLayout({
           
           {/* 5. Analíticas */}
           <Analytics />
+
+          {/* 6. Firma en la consola (solo producción, sin interfaz) */}
+          <ConsoleSignature />
 
         </NextIntlClientProvider>
       </body>
