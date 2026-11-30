@@ -23,10 +23,7 @@
     "hero_location_title": "LOCAL TALENT",
     "hero_location_text": "We build world-class technological solutions directly from Pitalito, Huila.",
     "based_in": "Based in Colombia",
-    "rating_text": "Based on",
-    "projects_text": "projects",
     "team_text": "Founding Team",
-    "stat1_value": "+50",
     "slider_texts": [
       "EVERY PRODUCT STARTS AS AN IDEA.",
       "EVERY IDEA STARTS WITH A DECISION.",
@@ -40,7 +37,15 @@
       "Mobile Applications",
       "SaaS Platforms",
       "UI/UX Design"
-    ]
+    ],
+    "live_projects": [
+      "Antojo",
+      "FonoSalud",
+      "PrimeCredit",
+      "Freedom Oficial",
+      "Dulce Martina"
+    ],
+    "live_label": "In production"
   },
   "About": {
     "tag": "About Scryved",
@@ -147,119 +152,156 @@
     "learn_more": "Learn More"
   },
   "Portfolio": {
-    "tag": "Our Work",
-    "title_part1": "Featured",
-    "title_part2": "Projects",
-    "subtitle": "Explore our high-performance SaaS platforms, administrative systems, and websites.",
-    "view_project": "View Project",
-    "global": "Global",
-    "loading": "Loading Interface...",
-    "key_features": "Key Features",
-    "tabs": {
-      "saas": "SaaS Platforms",
-      "admin": "Admin Systems",
-      "web": "Websites & Landings"
-    },
-    "projects": [
+    "tag": "Our work",
+    "counter": "// PORTFOLIO",
+    "title_part1": "Projects",
+    "title_part2": "live now",
+    "subtitle": "Real products that businesses in Colombia and Peru use today. Explore them and see them running.",
+    "live": "Live",
+    "live_count": "{count} projects in production",
+    "view_case": "Explore",
+    "visit": "Visit site",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "key_features": "What it does",
+    "scope": "What we built",
+    "want_similar": "I want something like this",
+    "want_similar_msg": "Hi Scryved 👋 I saw the {project} project on your website and I want something similar for my business.",
+    "archive_tag": "// ALSO LIVE",
+    "archive_title": "More live projects",
+    "archive_subtitle": "Platforms, custom systems and websites still running for our clients.",
+    "featured": [
+      {
+        "id": "antojo",
+        "title": "Antojo",
+        "category": "SaaS · Restaurants",
+        "tagline": "Scryved's own product",
+        "location": "Colombia",
+        "description": "QR digital menu and software for restaurants, bars and cafés: table ordering, live floor view, kitchen screen, payments and reports in one system.",
+        "features": [
+          "QR menu, nothing to install",
+          "Table ordering and live floor view",
+          "Kitchen screen and printed tickets",
+          "Bre-B payments, cash register and reports"
+        ],
+        "chip": "New order! · Table M5",
+        "scope": "Full SaaS product: design, development, servers and operation."
+      },
       {
         "id": "fonosalud",
-        "category": "saas",
         "title": "FonoSalud",
-        "tagline": "Occupational Health",
+        "category": "SaaS · Health",
+        "tagline": "Clinical software for speech therapists",
         "location": "Colombia",
-        "flag": "co",
-        "description": "SaaS platform for health and resource management.",
+        "description": "Cloud platform for speech therapists: office and home-visit scheduling, AI-assisted clinical records and RIPS export under Colombia's Resolution 2275.",
         "features": [
-          "Comprehensive management",
-          "Medical records",
-          "Billing"
-        ]
+          "Scheduling with Google Calendar and reminders",
+          "Home-visit routes without overlaps",
+          "Clinical records with ICD-10 and CUPS codes",
+          "RIPS JSON export and receivables"
+        ],
+        "chip": "RIPS 2275 · Validated",
+        "scope": "SaaS platform: website, user sign-up and clinical dashboard."
       },
       {
-        "id": "osmarpay",
-        "category": "saas",
-        "title": "OsmarPay",
-        "tagline": "Fintech SaaS",
-        "location": "Colombia",
-        "flag": "co",
-        "description": "Administrative software for mobile device financing.",
-        "features": [
-          "Sales control",
-          "Credits",
-          "Financial metrics"
-        ]
-      },
-      {
-        "id": "finanlock",
-        "category": "saas",
-        "title": "FinanLock",
-        "tagline": "Financing Management",
+        "id": "primecredit",
+        "title": "PrimeCredit",
+        "category": "Fintech · Peru",
+        "tagline": "Phones sold on credit",
         "location": "Peru",
-        "flag": "pe",
-        "description": "Mobile management and financing system.",
+        "description": "Platform for phone stores in Peru: credit simulator, collections, inventory per seller, Android device control and a customer portal.",
         "features": [
-          "Inventory control",
-          "Remote locking",
-          "Dashboard"
-        ]
-      },
-      {
-        "id": "smartpay",
-        "category": "saas",
-        "title": "SmartPay",
-        "tagline": "Premium Financing",
-        "location": "Peru",
-        "flag": "pe",
-        "description": "Financing platform with real-time tracking.",
-        "features": [
-          "Geolocation",
-          "Metrics",
-          "Branches"
-        ]
-      },
-      {
-        "id": "gestor-studio",
-        "category": "admin",
-        "title": "Gestor Studio",
-        "tagline": "POS System",
-        "location": "Colombia",
-        "flag": "co",
-        "description": "Centralized Point of Sale (POS) and administrative panel.",
-        "features": [
-          "Sales management",
-          "Reports",
-          "Metrics"
-        ]
-      },
-      {
-        "id": "medusa",
-        "category": "web",
-        "title": "Medusa",
-        "description": "Technology landing page"
+          "Weekly, biweekly or monthly installment simulator",
+          "Account statements and payment records",
+          "Warehouse and field inventory",
+          "Customer portal with the next installment"
+        ],
+        "chip": "Next installment · S/ 74.00",
+        "scope": "Web platform: admin dashboard, device management and customer portal."
       },
       {
         "id": "freedom",
-        "category": "web",
-        "title": "Freedom",
-        "description": "Corporate website"
+        "title": "Freedom Oficial",
+        "category": "E-commerce · Fashion",
+        "tagline": "Streetwear from Garzón, Huila",
+        "location": "Colombia",
+        "description": "Streetwear online store with collections, cart and order tracking. A brand with purpose: its mascot Freddy supports the adoption of homeless animals.",
+        "features": [
+          "Catalog by collection, size and color",
+          "Cart and order tracking",
+          "Dashboard for products and categories",
+          "Shipping across Colombia"
+        ],
+        "chip": "Shipping across Colombia",
+        "scope": "Online store: brand website and admin dashboard."
+      },
+      {
+        "id": "dulcemartina",
+        "title": "Dulce Martina",
+        "category": "Website · Bakery",
+        "tagline": "Artisan bakery in Pitalito",
+        "location": "Colombia",
+        "description": "Website for an artisan bakery: product showcase by category and a cake builder that prepares the order and sends it ready on WhatsApp.",
+        "features": [
+          "Product showcase by category",
+          "Custom cake builder",
+          "Order sent straight to WhatsApp",
+          "Brand's own visual identity"
+        ],
+        "chip": "Order ready → WhatsApp",
+        "scope": "Website with catalog and WhatsApp orders."
+      }
+    ],
+    "archive": [
+      {
+        "id": "finanlock",
+        "title": "FinanLock",
+        "category": "Fintech · SaaS",
+        "location": "Peru",
+        "description": "Phone financing: receivables, remote device locking and inventory for distributors."
+      },
+      {
+        "id": "osmarpay",
+        "title": "OsmarPay",
+        "category": "Fintech · SaaS",
+        "location": "Colombia",
+        "description": "Software for phone stores that finance devices: sales, credits and device control."
+      },
+      {
+        "id": "smartpay",
+        "title": "SmartPay",
+        "category": "Fintech",
+        "location": "Peru",
+        "description": "Financing platform with device tracking and branch management."
+      },
+      {
+        "id": "gestor-studio",
+        "title": "Gestor Studio",
+        "category": "Custom software",
+        "location": "Colombia",
+        "description": "Administrative system: invoicing, staff, services, payroll settlements, inventory and warehouses."
+      },
+      {
+        "id": "medusa",
+        "title": "Medusa",
+        "category": "Web · Digital menu",
+        "location": "Colombia",
+        "description": "QR digital menu with product management and admin dashboard."
       },
       {
         "id": "hotel",
-        "category": "web",
         "title": "Hotel Condado Pisco",
-        "description": "Website for reservations and hospitality"
+        "category": "Web · Hospitality",
+        "location": "Peru",
+        "description": "Website showcasing rooms, bookings and the hotel experience."
       },
       {
         "id": "urbano",
-        "category": "web",
         "title": "Urbano Exotic Fruits",
-        "description": "Landing page for exotic products"
-      },
-      {
-        "id": "aion",
-        "category": "web",
-        "title": "Aion Engineering",
-        "description": "Corporate website for engineering firm"
+        "category": "Landing page",
+        "location": "Colombia",
+        "description": "Landing page to promote and sell exotic fruits."
       }
     ]
   },
@@ -349,7 +391,7 @@
       },
       {
         "id": "nicolas",
-        "name": "Nicolas PeÃ±afiel",
+        "name": "Nicolas Peñafiel",
         "role": "Semi Sr. Full Stack Developer",
         "profession": "Technologist"
       },
@@ -377,7 +419,7 @@
     "tag": "About the Founder",
     "ceo": "// CEO",
     "photo_name": "Julian Palomares",
-    "photo_role": "CEO & Founder Â· Scryved",
+    "photo_role": "CEO & Founder · Scryved",
     "years_num": "4+",
     "years_text": "years exp.",
     "name_part1": "JULIAN",
@@ -437,21 +479,35 @@
         "message": "Your Message",
         "budget": "Budget"
       },
-      "button": "Send Message",
+      "button": "Send on WhatsApp",
       "success": "Thank you! We will get back to you.",
-      "error": "There was an error sending."
+      "error": "There was an error sending.",
+      "hint": "WhatsApp will open with your message ready to send.",
+      "wa_greeting": "Hi Scryved 👋 I'm {name}.",
+      "placeholders": {
+        "name": "Your name",
+        "email": "you@email.com (optional)",
+        "message": "Tell us what you need"
+      }
     },
     "info": {
       "title": "Information",
       "phone": "+57 314 302 5929",
       "email": "scryved@gmail.com",
-      "address": "Pitalito, Huila, Colombia"
-    }
+      "address": "Pitalito, Huila, Colombia",
+      "email_label": "Email",
+      "location_label": "Location"
+    },
+    "follow": "Follow us"
   },
   "Footer": {
     "brand_description": "Custom software development solutions for businesses of all sizes. We turn ideas into reality.",
     "services": {
-      "title": "Services"
+      "title": "Services",
+      "web": "Web development",
+      "mobile": "Mobile apps",
+      "uiux": "UI/UX design",
+      "maintenance": "Computer maintenance"
     },
     "company": {
       "title": "Company"
@@ -462,7 +518,14 @@
     "email": "scryved@gmail.com",
     "copyright": "All rights reserved.",
     "privacy": "Privacy Policy",
-    "terms": "Terms & Conditions"
+    "terms": "Terms & Conditions",
+    "legal": "Scryved is a brand of {company} · Tax ID (NIT) {nit}",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "services": "Services",
+      "portfolio": "Portfolio"
+    }
   },
   "FinanLock": {
     "section_tag": "Our Flagship Product",
@@ -514,16 +577,24 @@
     "marquee": "SOFTWARE DEVELOPMENT   MOBILE APPLICATIONS   CLOUD ARCHITECTURE   UI/UX DESIGN   ",
     "section_id": "[01]",
     "section_title": "// DIGITAL EXCELLENCE",
-    "year": "Â© 2026",
-    "score": "9.8",
-    "score_max": "/10.0",
-    "statement": "OVER 3 YEARS BUILDING HIGH-PERFORMANCE DIGITAL PRODUCTS, SCALABLE SYSTEMS, AND CONVERSION-FOCUSED EXPERIENCES.",
-    "stat1_value": "320%",
-    "stat1_label": "AVERAGE PERFORMANCE INCREASE",
-    "stat2_value": "42%",
-    "stat2_label": "REDUCTION IN DEVELOPMENT TIMES",
-    "stat3_value": "+50",
-    "stat3_label": "SUCCESSFULLY DEPLOYED SYSTEMS"
+    "year": "© 2026",
+    "score": "12",
+    "score_max": "/ LIVE",
+    "statement": "WE BUILD DIGITAL PRODUCTS THAT ARE ALREADY IN USE: SAAS PLATFORMS, ONLINE STORES, CREDIT SYSTEMS AND WEBSITES THAT SELL.",
+    "stat1_value": "2",
+    "stat1_label": "COUNTRIES WITH ACTIVE PLATFORMS: COLOMBIA AND PERU",
+    "stat2_value": "14",
+    "stat2_label": "PEOPLE ON THE TEAM",
+    "stat3_value": "360°",
+    "stat3_label": "DESIGN, DEVELOPMENT, SERVERS AND SUPPORT",
+    "score_label": "Projects live today. The latest:",
+    "live_projects": [
+      "Antojo",
+      "FonoSalud",
+      "PrimeCredit",
+      "Freedom Oficial",
+      "Dulce Martina"
+    ]
   },
   "Pricing": {
     "tag": "Plans & Pricing",
@@ -531,7 +602,7 @@
     "title_highlight": "Investment.",
     "subtitle": "Technology solutions tailored to every stage of your business. All plans include domain, hosting and support for 1 year.",
     "cta_label": "Custom quote via WhatsApp",
-    "note": "All prices exclude VAT. Custom quotes available based on project scope.",
+    "note": "Prices in Colombian pesos. Custom quotes based on project scope.",
     "featured_badge": "Most Popular",
     "from": "From",
     "currency": "COP",
@@ -644,21 +715,19 @@
       {
         "id": "support",
         "category": "support",
-        "name": "PC Maintenance",
-        "tagline": "Your equipment like new",
-        "price": "50.000",
-        "promo_message": "Don't lose time to breakdowns. Priority support in Pitalito to get your equipment running instantly.",
+        "name": "Computer Maintenance",
+        "tagline": "A cooler, faster computer",
+        "price": "80.000",
+        "promo_message": "Preventive maintenance in Pitalito so your computer runs cooler and lasts longer.",
         "featured": false,
         "features": [
-          "Internal and external cleaning",
-          "Operating system updates",
-          "Licensed Office 365 for 1 year",
-          "Virus and malware removal",
-          "Performance optimization",
-          "Complete diagnostic"
+          "Internal and external physical cleaning",
+          "Thermal paste replacement",
+          "General cleaning of the computer"
         ]
       }
-    ]
+    ],
+    "whatsapp_message": "Hi Scryved 👋 I'm interested in *{plan}* and would like more information."
   },
   "CookieBanner": {
     "title": "We Use Cookies",
@@ -733,9 +802,9 @@
     ]
   },
   "Gracias": {
-    "title": "Message",
-    "title_highlight": "Sent!",
-    "description": "We have successfully received your request. Our team will contact you in the next few hours to discuss your project details.",
+    "title": "Almost",
+    "title_highlight": "there!",
+    "description": "We opened WhatsApp with your message ready. Just tap send and we will reply as soon as possible. If it didn't open, use the WhatsApp button on the page.",
     "back_home": "Back to Home",
     "view_portfolio": "View our Portfolio"
   }

@@ -23,10 +23,7 @@
     "hero_location_title": "TALENTO LABOYANO",
     "hero_location_text": "Desarrollamos soluciones tecnológicas de clase mundial directamente desde Pitalito, Huila.",
     "based_in": "Con sede en Colombia",
-    "rating_text": "Basado en",
-    "projects_text": "proyectos",
     "team_text": "Equipo Fundador",
-    "stat1_value": "+50",
     "slider_texts": [
       "TODO PRODUCTO COMIENZA COMO UNA IDEA.",
       "TODA IDEA COMIENZA CON UNA DECISION.",
@@ -40,7 +37,15 @@
       "Aplicaciones Móviles",
       "Plataformas SaaS",
       "Diseño UI/UX"
-    ]
+    ],
+    "live_projects": [
+      "Antojo",
+      "FonoSalud",
+      "PrimeCredit",
+      "Freedom Oficial",
+      "Dulce Martina"
+    ],
+    "live_label": "En producción"
   },
   "About": {
     "tag": "Sobre Scryved",
@@ -147,113 +152,156 @@
     "learn_more": "Saber Más"
   },
   "Portfolio": {
-    "tag": "Nuestro Trabajo",
+    "tag": "Nuestro trabajo",
+    "counter": "// PORTAFOLIO",
     "title_part1": "Proyectos",
-    "title_part2": "Destacados",
-    "subtitle": "Explora nuestras plataformas SaaS, sistemas administrativos y sitios web.",
-    "view_project": "Ver Proyecto",
-    "global": "Global",
-    "loading": "Cargando Interfaz...",
-    "key_features": "Características Principales",
-    "tabs": {
-      "saas": "Plataformas SaaS",
-      "admin": "Administrativos",
-      "web": "Sitios Web & Landings"
-    },
-    "projects": [
+    "title_part2": "en línea",
+    "subtitle": "Productos reales que hoy usan negocios en Colombia y Perú. Tócalos, recórrelos y entra a verlos funcionando.",
+    "live": "En línea",
+    "live_count": "{count} proyectos en producción",
+    "view_case": "Explorar",
+    "visit": "Visitar sitio",
+    "close": "Cerrar",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "key_features": "Lo que hace",
+    "scope": "Qué construimos",
+    "want_similar": "Quiero algo así",
+    "want_similar_msg": "Hola Scryved 👋 Vi el proyecto {project} en su página y quiero algo similar para mi negocio.",
+    "archive_tag": "// TAMBIÉN EN LÍNEA",
+    "archive_title": "Más proyectos en línea",
+    "archive_subtitle": "Plataformas, sistemas a medida y sitios web que siguen funcionando para nuestros clientes.",
+    "featured": [
+      {
+        "id": "antojo",
+        "title": "Antojo",
+        "category": "SaaS · Restaurantes",
+        "tagline": "Producto propio de Scryved",
+        "location": "Colombia",
+        "description": "Carta digital con QR y software para restaurantes, bares y cafés: pedidos desde la mesa, salón en vivo, cocina, cobros y reportes en un solo sistema.",
+        "features": [
+          "Carta con QR sin instalar nada",
+          "Pedidos desde la mesa y salón en vivo",
+          "Pantalla de cocina y comandas impresas",
+          "Cobros con Bre-B, caja y reportes"
+        ],
+        "chip": "¡Pedido nuevo! · Mesa M5",
+        "scope": "Producto SaaS completo: diseño, desarrollo, servidores y operación."
+      },
       {
         "id": "fonosalud",
-        "category": "saas",
         "title": "FonoSalud",
-        "tagline": "Salud Ocupacional",
+        "category": "SaaS · Salud",
+        "tagline": "Software clínico para fonoaudiólogos",
         "location": "Colombia",
-        "flag": "co",
-        "description": "Plataforma SaaS para la gestión de la salud y recursos.",
+        "description": "Plataforma en la nube para fonoaudiólogos: agenda en consultorio y domicilio, historias clínicas con apoyo de IA y exportación de RIPS según la Resolución 2275.",
         "features": [
-          "Gestión integral",
-          "Historial clínico",
-          "Facturación"
-        ]
+          "Agenda con Google Calendar y recordatorios",
+          "Rutas domiciliarias sin cruces de horario",
+          "Historias clínicas con CIE-10 y CUPS",
+          "RIPS JSON y control de cartera"
+        ],
+        "chip": "RIPS 2275 · Validado",
+        "scope": "Plataforma SaaS: sitio, registro de usuarios y panel clínico."
       },
       {
-        "id": "osmarpay",
-        "category": "saas",
-        "title": "OsmarPay",
-        "tagline": "Fintech SaaS",
-        "location": "Colombia",
-        "flag": "co",
-        "description": "Software administrativo para financiamiento de dispositivos móviles.",
-        "features": [
-          "Control de ventas",
-          "Créditos",
-          "Métricas financieras"
-        ]
-      },
-      {
-        "id": "finanlock",
-        "category": "saas",
-        "title": "FinanLock",
-        "tagline": "Gestión de Financiamiento",
+        "id": "primecredit",
+        "title": "PrimeCredit",
+        "category": "Fintech · Perú",
+        "tagline": "Venta de celulares a crédito",
         "location": "Perú",
-        "flag": "pe",
-        "description": "Sistema de gestión y financiamiento móvil.",
+        "description": "Plataforma para tiendas de celulares en Perú: simulador de crédito, cobranza, inventario por vendedor, control de equipos Android y un portal para el cliente.",
         "features": [
-          "Control de inventario",
-          "Bloqueo remoto",
-          "Dashboard"
-        ]
-      },
-      {
-        "id": "smartpay",
-        "category": "saas",
-        "title": "SmartPay",
-        "tagline": "Financiamiento Premium",
-        "location": "Perú",
-        "flag": "pe",
-        "description": "Plataforma de financiamiento con rastreo en tiempo real.",
-        "features": [
-          "Geolocalización",
-          "Métricas",
-          "Sucursales"
-        ]
-      },
-      {
-        "id": "gestor-studio",
-        "category": "admin",
-        "title": "Gestor Studio",
-        "tagline": "Sistema POS",
-        "location": "Colombia",
-        "flag": "co",
-        "description": "Sistema de Punto de Venta (POS) y panel de control centralizado.",
-        "features": [
-          "Gestión de ventas",
-          "Reportes",
-          "Métricas"
-        ]
+          "Simulador de cuotas semanales, quincenales o mensuales",
+          "Estado de cuenta y registro de abonos",
+          "Inventario en bodega y en ruta",
+          "Portal del cliente con su próxima cuota"
+        ],
+        "chip": "Próxima cuota · S/ 74.00",
+        "scope": "Plataforma web: panel administrativo, gestión de equipos y portal de clientes."
       },
       {
         "id": "freedom",
-        "category": "admin",
-        "title": "Freedom",
-        "description": "Sitio web corporativo"
+        "title": "Freedom Oficial",
+        "category": "E-commerce · Moda",
+        "tagline": "Ropa urbana desde Garzón, Huila",
+        "location": "Colombia",
+        "description": "Tienda en línea de ropa urbana con colecciones, carrito y rastreo de pedidos. Una marca con propósito: su mascota Freddy apoya la adopción de animales sin hogar.",
+        "features": [
+          "Catálogo por colecciones, tallas y colores",
+          "Carrito y rastreo de pedidos",
+          "Panel para productos y categorías",
+          "Envíos a todo Colombia"
+        ],
+        "chip": "Envíos a todo Colombia",
+        "scope": "Tienda en línea: sitio de la marca y panel administrativo."
+      },
+      {
+        "id": "dulcemartina",
+        "title": "Dulce Martina",
+        "category": "Sitio web · Repostería",
+        "tagline": "Pastelería artesanal en Pitalito",
+        "location": "Colombia",
+        "description": "Sitio para una pastelería artesanal: vitrina de productos por categorías y un configurador que arma el pedido del pastel y lo envía listo por WhatsApp.",
+        "features": [
+          "Vitrina de productos por categorías",
+          "Configurador de pasteles personalizados",
+          "Pedido armado directo a WhatsApp",
+          "Identidad visual propia de la marca"
+        ],
+        "chip": "Pedido listo → WhatsApp",
+        "scope": "Sitio web con catálogo y pedidos por WhatsApp."
+      }
+    ],
+    "archive": [
+      {
+        "id": "finanlock",
+        "title": "FinanLock",
+        "category": "Fintech · SaaS",
+        "location": "Perú",
+        "description": "Financiamiento de celulares: cartera, bloqueo remoto de equipos e inventario para distribuidores."
+      },
+      {
+        "id": "osmarpay",
+        "title": "OsmarPay",
+        "category": "Fintech · SaaS",
+        "location": "Colombia",
+        "description": "Software para tiendas de telefonía que financian equipos: ventas, créditos y control de dispositivos."
+      },
+      {
+        "id": "smartpay",
+        "title": "SmartPay",
+        "category": "Fintech",
+        "location": "Perú",
+        "description": "Plataforma de financiamiento con seguimiento de equipos y gestión por sucursales."
+      },
+      {
+        "id": "gestor-studio",
+        "title": "Gestor Studio",
+        "category": "Software a medida",
+        "location": "Colombia",
+        "description": "Sistema administrativo: facturación, personal, servicios, liquidaciones, inventario y bodegas."
       },
       {
         "id": "medusa",
-        "category": "web",
         "title": "Medusa",
-        "description": "Landing page de tecnología"
+        "category": "Web · Menú digital",
+        "location": "Colombia",
+        "description": "Menú digital con QR, gestión de productos y panel administrativo."
       },
       {
         "id": "hotel",
-        "category": "web",
         "title": "Hotel Condado Pisco",
-        "description": "Sitio web para reservas y hospitalidad"
+        "category": "Web · Hospitalidad",
+        "location": "Perú",
+        "description": "Sitio web para presentar habitaciones, reservas y la experiencia del hotel."
       },
       {
         "id": "urbano",
-        "category": "web",
         "title": "Urbano Frutas Exóticas",
-        "description": "Landing page para productos exóticos"
+        "category": "Landing page",
+        "location": "Colombia",
+        "description": "Landing para la promoción y venta de frutas exóticas."
       }
     ]
   },
@@ -431,21 +479,35 @@
         "message": "Tu Mensaje",
         "budget": "Presupuesto"
       },
-      "button": "Enviar Mensaje",
+      "button": "Enviar por WhatsApp",
       "success": "¡Gracias! Nos pondremos en contacto.",
-      "error": "Hubo un error al enviar."
+      "error": "Hubo un error al enviar.",
+      "hint": "Se abrirá WhatsApp con tu mensaje listo para enviar.",
+      "wa_greeting": "Hola Scryved 👋 Soy {name}.",
+      "placeholders": {
+        "name": "Tu nombre",
+        "email": "tu@correo.com (opcional)",
+        "message": "Cuéntanos qué necesitas"
+      }
     },
     "info": {
       "title": "Información",
       "phone": "+57 314 302 5929",
       "email": "scryved@gmail.com",
-      "address": "Pitalito, Huila, Colombia"
-    }
+      "address": "Pitalito, Huila, Colombia",
+      "email_label": "Correo",
+      "location_label": "Ubicación"
+    },
+    "follow": "Síguenos"
   },
   "Footer": {
     "brand_description": "Soluciones de desarrollo de software a medida para empresas de todos los tamaños. Transformamos ideas en realidad.",
     "services": {
-      "title": "Servicios"
+      "title": "Servicios",
+      "web": "Desarrollo web",
+      "mobile": "Apps móviles",
+      "uiux": "Diseño UI/UX",
+      "maintenance": "Mantenimiento de equipos"
     },
     "company": {
       "title": "Empresa"
@@ -456,7 +518,14 @@
     "email": "scryved@gmail.com",
     "copyright": "Todos los derechos reservados.",
     "privacy": "Política de Privacidad",
-    "terms": "Términos y Condiciones"
+    "terms": "Términos y Condiciones",
+    "legal": "Scryved es una marca de {company} · NIT {nit}",
+    "nav": {
+      "home": "Inicio",
+      "about": "Nosotros",
+      "services": "Servicios",
+      "portfolio": "Portafolio"
+    }
   },
   "FinanLock": {
     "section_tag": "Nuestro Producto Estrella",
@@ -509,15 +578,23 @@
     "section_id": "[01]",
     "section_title": "// EXCELENCIA DIGITAL",
     "year": "© 2026",
-    "score": "9.8",
-    "score_max": "/10.0",
-    "statement": "MÁS DE 3 AÑOS CONSTRUYENDO PRODUCTOS DIGITALES DE ALTO RENDIMIENTO, SISTEMAS ESCALABLES Y EXPERIENCIAS ENFOCADAS EN LA CONVERSIÓN.",
-    "stat1_value": "320%",
-    "stat1_label": "INCREMENTO PROMEDIO EN RENDIMIENTO",
-    "stat2_value": "42%",
-    "stat2_label": "REDUCCIÓN EN TIEMPOS DE DESARROLLO",
-    "stat3_value": "+50",
-    "stat3_label": "SISTEMAS DESPLEGADOS CON ÉXITO"
+    "score": "12",
+    "score_max": "/ EN LÍNEA",
+    "statement": "CONSTRUIMOS PRODUCTOS DIGITALES QUE YA ESTÁN EN USO: PLATAFORMAS SAAS, TIENDAS EN LÍNEA, SISTEMAS DE CRÉDITO Y SITIOS QUE VENDEN.",
+    "stat1_value": "2",
+    "stat1_label": "PAÍSES CON PLATAFORMAS ACTIVAS: COLOMBIA Y PERÚ",
+    "stat2_value": "14",
+    "stat2_label": "PERSONAS EN EL EQUIPO",
+    "stat3_value": "360°",
+    "stat3_label": "DISEÑO, DESARROLLO, SERVIDORES Y SOPORTE",
+    "score_label": "Proyectos en línea hoy. Los más recientes:",
+    "live_projects": [
+      "Antojo",
+      "FonoSalud",
+      "PrimeCredit",
+      "Freedom Oficial",
+      "Dulce Martina"
+    ]
   },
   "Pricing": {
     "tag": "Planes y Precios",
@@ -525,7 +602,7 @@
     "title_highlight": "Transparente.",
     "subtitle": "Soluciones tecnológicas adaptadas a cada etapa de tu negocio. Todos los planes incluyen dominio, alojamiento y soporte por 1 año.",
     "cta_label": "Cotización personalizada por WhatsApp",
-    "note": "Todos los precios son sin IVA. Cotizaciones personalizadas disponibles según el alcance del proyecto.",
+    "note": "Precios en pesos colombianos. Cotizaciones personalizadas según el alcance del proyecto.",
     "featured_badge": "Más Popular",
     "from": "Desde",
     "currency": "COP",
@@ -639,21 +716,19 @@
       {
         "id": "support",
         "category": "support",
-        "name": "Servicio Técnico Especializado",
-        "tagline": "Reparación y mantenimiento de equipos",
-        "price": "50.000",
-        "promo_message": "No dejes morir tu equipo. Diagnóstico rápido, honesto y con garantía de satisfacción.",
+        "name": "Mantenimiento de Computadores",
+        "tagline": "Tu equipo más fresco y rápido",
+        "price": "80.000",
+        "promo_message": "Mantenimiento preventivo en Pitalito para que tu computador trabaje más fresco y dure más.",
         "featured": false,
         "features": [
-          "Limpieza interna y externa de equipos",
-          "Instalación de programas y antivirus",
-          "Recuperación de información perdida",
-          "Reparación de hardware (Discos, Memorias)",
-          "Formateo y actualización de Windows",
-          "Soporte remoto o presencial"
+          "Limpieza física interna y externa",
+          "Cambio de pasta térmica",
+          "Limpieza general del equipo"
         ]
       }
-    ]
+    ],
+    "whatsapp_message": "Hola Scryved 👋 Me interesa el servicio de *{plan}* y quisiera más información."
   },
   "CookieBanner": {
     "title": "Usamos Cookies",
@@ -728,9 +803,9 @@
     ]
   },
   "Gracias": {
-    "title": "¡Mensaje",
-    "title_highlight": "Enviado!",
-    "description": "Hemos recibido tu solicitud correctamente. Nuestro equipo se pondrá en contacto contigo en las próximas horas para discutir los detalles de tu proyecto.",
+    "title": "¡Ya casi",
+    "title_highlight": "está!",
+    "description": "Abrimos WhatsApp con tu mensaje listo. Solo toca enviar y te respondemos lo antes posible. Si no se abrió, usa el botón de WhatsApp de la página.",
     "back_home": "Volver al Inicio",
     "view_portfolio": "Ver nuestro Portafolio"
   }

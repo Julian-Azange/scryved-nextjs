@@ -1,0 +1,32 @@
+/**
+ * Datos de contacto y legales de Scryved.
+ * Fuente única: cualquier componente, schema o enlace de WhatsApp debe leer de aquí.
+ */
+export const SITE = {
+    name: 'Scryved',
+    url: 'https://scryved.com',
+    email: 'scryved@gmail.com',
+    phoneDisplay: '+57 314 302 5929',
+    phoneE164: '+573143025929',
+    whatsappNumber: '573143025929',
+    city: 'Pitalito',
+    region: 'Huila',
+    country: 'CO',
+    legal: {
+        companyName: 'AION INGENIERIA ST S.A.S.',
+        nit: '901919969',
+        address: 'Carrera 1A # 3-26, Barrio Centro, Pitalito, Huila, Colombia',
+        streetAddress: 'Carrera 1A # 3-26, Barrio Centro',
+    },
+    social: {
+        instagram: 'https://www.instagram.com/scryved',
+        facebook: 'https://www.facebook.com/scryved',
+        tiktok: 'https://www.tiktok.com/@scryved',
+    },
+} as const;
+
+/** Enlace de WhatsApp con mensaje opcional ya escrito. */
+export function whatsappLink(message?: string) {
+    const base = `https://wa.me/${SITE.whatsappNumber}`;
+    return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}

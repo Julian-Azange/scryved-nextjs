@@ -36,7 +36,7 @@ export default function GraciasPage() {
                     </div>
                     
                     <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tighter">
-                        {t('title')} <span className="text-[#a3e635]">{t('title_highlight')}</span>
+                        {t('title')} <span className="text-lime-gradient text-[#a3e635]">{t('title_highlight')}</span>
                     </h1>
                     
                     <p className="text-white/60 text-lg md:text-xl leading-relaxed mb-10">

@@ -34,7 +34,7 @@ export default function PrivacyPage() {
                         <Shield className="w-8 h-8 text-[#a3e635]" />
                     </div>
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 tracking-tighter">
-                        {t('title')} <span className="text-[#a3e635]">{t('title_highlight')}</span>
+                        {t('title')} <span className="text-lime-gradient text-[#a3e635]">{t('title_highlight')}</span>
                     </h1>
                     <p className="text-white/50 text-lg">{t('updated')}{new Date().toLocaleDateString()}</p>
                 </div>

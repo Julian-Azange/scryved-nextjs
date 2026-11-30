@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
-import { Target, Lightbulb, Compass, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
-import Image from 'next/image';
+import { Target, Lightbulb, Compass, Sparkles, CheckCircle2 } from 'lucide-react';
 import Team from '@/src/components/sections/Team';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -94,10 +93,10 @@ export default function AboutPage() {
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.2em] uppercase mb-6"
                             style={{ border: '1px solid rgba(163,230,53,0.2)', background: 'rgba(163,230,53,0.05)', color: '#a3e635' }}>
                             <Compass className="w-3 h-3" />
-                            {t('tag')}
+                            <span className="text-lime-gradient">{t('tag')}</span>
                         </div>
                         <h1 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter uppercase text-white mb-4">
-                            {t('title_part1')} <span className="text-[#a3e635] italic text-glow">{t('title_part2')}</span>
+                            {t('title_part1')} <span className="text-lime-gradient text-[#a3e635] italic text-glow">{t('title_part2')}</span>
                         </h1>
                     </div>
 
@@ -120,7 +119,7 @@ export default function AboutPage() {
                             </div>
                             <div className="mt-8 pt-6 border-t border-white/5 relative z-10 flex gap-3 items-start">
                                 <div className="mt-1 w-2 h-2 rounded-full bg-[#a3e635] flex-shrink-0" />
-                                <p className="text-white/90 font-semibold italic">"{t('quote')}"</p>
+                                <p className="text-white/90 font-semibold italic">&quot;{t('quote')}&quot;</p>
                             </div>
                         </div>
 
@@ -131,7 +130,7 @@ export default function AboutPage() {
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-[#a3e635]/10 border border-[#a3e635]/20 group-hover:scale-110 transition-transform">
                                     <Target className="w-6 h-6 text-[#a3e635]" />
                                 </div>
-                                <h3 className="text-sm font-bold text-white mb-2 uppercase tracking-[0.2em] text-[#a3e635]">{t('mission_title')}</h3>
+                                <h3 className="text-lime-gradient text-sm font-bold text-white mb-2 uppercase tracking-[0.2em] text-[#a3e635]">{t('mission_title')}</h3>
                                 <p className="text-white/60 text-sm leading-relaxed font-medium">{t('mission')}</p>
                             </div>
 
@@ -140,7 +139,7 @@ export default function AboutPage() {
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-[#a3e635]/10 border border-[#a3e635]/20 group-hover:scale-110 transition-transform">
                                     <Lightbulb className="w-6 h-6 text-[#a3e635]" />
                                 </div>
-                                <h3 className="text-sm font-bold text-white mb-2 uppercase tracking-[0.2em] text-[#a3e635]">{t('vision_title')}</h3>
+                                <h3 className="text-lime-gradient text-sm font-bold text-white mb-2 uppercase tracking-[0.2em] text-[#a3e635]">{t('vision_title')}</h3>
                                 <p className="text-white/60 text-sm leading-relaxed font-medium">{t('vision')}</p>
                             </div>
                         </div>

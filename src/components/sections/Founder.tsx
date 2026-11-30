@@ -93,11 +93,11 @@ export default function Founder() {
                             style={{ border: '1px solid rgba(163,230,53,0.2)', background: 'rgba(163,230,53,0.05)', color: '#a3e635' }}
                         >
                             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#a3e635' }} />
-                            {t('tag')}
+                            <span className="text-lime-gradient">{t('tag')}</span>
                         </div>
                         <div className="hidden md:flex flex-col items-end gap-1">
                             <span className="text-[11px] font-mono tracking-widest uppercase" style={{ color: 'rgba(255,255,255,0.25)' }}>[07]</span>
-                            <span className="text-[11px] font-mono tracking-widest" style={{ color: '#a3e635' }}>{t('ceo')}</span>
+                            <span className="text-lime-gradient text-[11px] font-mono tracking-widest" style={{ color: '#a3e635' }}>{t('ceo')}</span>
                         </div>
                     </motion.div>
 
@@ -140,7 +140,7 @@ export default function Founder() {
                                     }}
                                 >
                                     <p className="text-white font-black text-sm md:text-base tracking-tight leading-none">{t('photo_name')}</p>
-                                    <p className="font-mono tracking-widest uppercase text-[10px] mt-1" style={{ color: '#a3e635' }}>{t('photo_role')}</p>
+                                    <p className="text-lime-gradient font-mono tracking-widest uppercase text-[10px] mt-1" style={{ color: '#a3e635' }}>{t('photo_role')}</p>
                                 </div>
 
                                 {/* Experience badge — top-right */}
@@ -183,7 +183,7 @@ export default function Founder() {
                                 <h2 className="text-[clamp(2.5rem,6vw,8rem)] font-black tracking-tighter leading-[0.85] uppercase text-white">
                                     {t('name_part1')}
                                 </h2>
-                                <span className="text-[clamp(2.5rem,6vw,8rem)] font-black tracking-tighter leading-[0.85] italic uppercase" style={{ color: '#a3e635' }}>
+                                <span className="text-lime-gradient-display text-[clamp(2.5rem,6vw,8rem)] font-black tracking-tighter leading-[0.85] italic uppercase" style={{ color: '#a3e635' }}>
                                     {t('name_part2')}
                                 </span>
                             </motion.div>
@@ -205,13 +205,13 @@ export default function Founder() {
                                 }}
                             >
                                 <p className="text-white text-base md:text-lg font-medium leading-relaxed">
-                                    "{t('quote_part1')}<span style={{ color: '#a3e635' }} className="font-bold">{t('quote_brand')}</span>{t('quote_part2')}"
+                                    "{t('quote_part1')}<span style={{ color: '#a3e635' }} className="text-lime-gradient font-bold">{t('quote_brand')}</span>{t('quote_part2')}"
                                 </p>
                             </motion.div>
 
                             {/* Credentials list */}
                             <motion.div variants={stagger} className="flex flex-col gap-0">
-                                <p className="text-[11px] font-mono tracking-[0.2em] uppercase mb-4" style={{ color: '#a3e635' }}>
+                                <p className="text-lime-gradient text-[11px] font-mono tracking-[0.2em] uppercase mb-4" style={{ color: '#a3e635' }}>
                                     {t('exp_tag')}
                                 </p>
                                 {credentials.map(({ id, label, years }) => {
@@ -232,7 +232,7 @@ export default function Founder() {
                                             <span className="flex-1 text-sm md:text-base font-medium text-white/70 group-hover:text-white transition-colors duration-300">
                                                 {label}
                                             </span>
-                                            <span className="text-xs font-mono tracking-widest" style={{ color: '#a3e635' }}>
+                                            <span className="text-lime-gradient text-xs font-mono tracking-widest" style={{ color: '#a3e635' }}>
                                                 {years}
                                             </span>
                                         </motion.div>

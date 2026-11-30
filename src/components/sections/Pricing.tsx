@@ -1,13 +1,17 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, useInView, Variants, AnimatePresence } from 'framer-motion';
+import { whatsappLink } from '@/src/lib/site';
+import RevealText from '@/src/components/motion/RevealText';
+import Magnetic from '@/src/components/motion/Magnetic';
+import { EASE_OUT } from '@/src/components/motion/constants';
 
 /* ─── Animation Variants ─── */
 const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT } }
 };
 
 const stagger: Variants = {
@@ -31,15 +35,6 @@ const WhatsAppIcon = () => (
 );
 
 /* ─── Format price to abbreviated string ─── */
-function abbreviatePrice(price: string): string {
-    const clean = price.replace(/\./g, '');
-    const num = parseInt(clean, 10);
-    if (isNaN(num)) return price;
-    if (num >= 1_000_000) return `${num / 1_000_000}M`;
-    if (num >= 1_000) return `${num / 1_000}K`;
-    return price;
-}
-
 type Category = {
     id: string;
     label: string;
@@ -64,23 +59,11 @@ export default function Pricing() {
     const categories = t.raw('categories') as Category[];
     const plans = t.raw('plans') as Plan[];
     
-    // Set default active tab securely
-    const [activeTab, setActiveTab] = useState<string>('web');
-    
-    useEffect(() => {
-        if (categories && categories.length > 0) {
-            setActiveTab(categories[0].id);
-        }
-    }, [categories]);
+    // Pestaña inicial: la primera categoría (antes se fijaba con setState en un efecto).
+    const [activeTab, setActiveTab] = useState<string>(() => categories?.[0]?.id ?? 'web');
 
-    const whatsappNumber = '573143025929';
-
-    const buildWhatsAppLink = (planName: string) => {
-        const msg = encodeURIComponent(
-            `Hola Scryved! 👋 Me interesa el servicio de *${planName}* y quisiera más información sobre detalles y costos.`
-        );
-        return `https://wa.me/${whatsappNumber}?text=${msg}`;
-    };
+    const buildWhatsAppLink = (planName: string) =>
+        whatsappLink(t('whatsapp_message', { plan: planName }));
 
     const filteredPlans = plans.filter(p => p.category === activeTab);
 
@@ -119,15 +102,15 @@ export default function Pricing() {
                             style={{ border: '1px solid rgba(163,230,53,0.2)', background: 'rgba(163,230,53,0.05)', color: '#a3e635' }}
                         >
                             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#a3e635' }} />
-                            {t('tag')}
+                            <span className="text-lime-gradient">{t('tag')}</span>
                         </span>
                         <span className="hidden md:block text-[11px] font-mono tracking-widest text-white/20">[05]</span>
                     </motion.div>
 
-                    <motion.h2 variants={fadeUp} className="text-[clamp(3rem,9vw,11rem)] font-black tracking-tighter leading-[0.85] uppercase text-white mb-5">
-                        {t('title')}{' '}
-                        <span className="text-[#a3e635] italic">{t('title_highlight')}</span>
-                    </motion.h2>
+                    <h2 className="text-[clamp(2.5rem,9vw,11rem)] font-black tracking-tighter leading-[0.85] uppercase text-white mb-5">
+                        <RevealText text={t('title')} />{' '}
+                        <RevealText text={t('title_highlight')} delay={0.12} className="text-[#a3e635] italic" />
+                    </h2>
 
                     <motion.p variants={fadeUp} className="text-base md:text-lg text-white/45 max-w-2xl leading-relaxed">
                         {t('subtitle')}
@@ -182,7 +165,7 @@ export default function Pricing() {
                                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                                 animate={{ opacity: 1, scale: 1, y: 0 }}
                                 exit={{ opacity: 0, scale: 0.95, y: -20 }}
-                                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                                transition={{ duration: 0.4, ease: EASE_OUT }}
                                 className={`relative flex flex-col rounded-[2rem] overflow-hidden w-full sm:max-w-[360px] md:max-w-[380px] backdrop-blur-2xl`}
                                 style={{
                                     background: plan.featured
@@ -223,7 +206,7 @@ export default function Pricing() {
                                                 <p className="text-[10px] font-mono tracking-widest uppercase text-white/40 mb-1">{t('from')}</p>
                                             )}
                                             <div className="flex items-end gap-1">
-                                                <p className={`font-black tracking-tighter leading-none text-3xl md:text-4xl ${plan.featured ? 'text-[#a3e635]' : 'text-white'}`}>
+                                                <p className={`font-black tracking-tighter leading-none text-3xl md:text-4xl ${plan.featured ? 'text-[#a3e635] text-lime-gradient' : 'text-white'}`}>
                                                     {plan.price === 'Cotizar' || plan.price === 'Get Quote' ? plan.price : `$${plan.price}`}
                                                 </p>
                                             </div>
@@ -236,7 +219,7 @@ export default function Pricing() {
                                     {/* ── Promo Message ── */}
                                     {plan.promo_message && (
                                         <div className="bg-[#a3e635]/10 border border-[#a3e635]/20 rounded-xl p-3 mt-1">
-                                            <p className="text-[#a3e635] text-[12px] font-medium leading-relaxed">
+                                            <p className="text-lime-gradient text-[#a3e635] text-[12px] font-medium leading-relaxed">
                                                 {plan.promo_message}
                                             </p>
                                         </div>
@@ -256,12 +239,13 @@ export default function Pricing() {
                                     </div>
 
                                     {/* ── CTA ── */}
+                                    <Magnetic strength={0.12} className="flex w-full mt-6">
                                     <a
                                         href={buildWhatsAppLink(plan.name)}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`Cotizar ${plan.name} por WhatsApp`}
-                                        className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-[13px] tracking-wide transition-all duration-300 mt-6"
+                                        className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-[13px] tracking-wide transition-all duration-300"
                                         style={plan.featured ? {
                                             background: '#a3e635',
                                             color: '#050505',
@@ -299,6 +283,7 @@ export default function Pricing() {
                                         <WhatsAppIcon />
                                         {t('ask_price')}
                                     </a>
+                                    </Magnetic>
                                 </div>
                             </motion.div>
                         ))}

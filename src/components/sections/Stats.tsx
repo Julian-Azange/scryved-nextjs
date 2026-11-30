@@ -2,7 +2,10 @@
 
 import { useTranslations } from 'next-intl';
 import { motion, Variants } from 'framer-motion';
-import { Star } from 'lucide-react';
+import CountUp from '@/src/components/motion/CountUp';
+import RevealText from '@/src/components/motion/RevealText';
+import VelocityMarquee from '@/src/components/motion/VelocityMarquee';
+import { EASE_OUT } from '@/src/components/motion/constants';
 
 /* ─── Animation Variants ─── */
 const containerVariants: Variants = {
@@ -17,7 +20,7 @@ const fadeUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
         opacity: 1, y: 0,
-        transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] }
+        transition: { duration: 0.9, ease: EASE_OUT }
     }
 };
 
@@ -25,7 +28,7 @@ const scaleIn: Variants = {
     hidden: { opacity: 0, scale: 0.85 },
     visible: {
         opacity: 1, scale: 1,
-        transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] }
+        transition: { duration: 1.2, ease: EASE_OUT }
     }
 };
 
@@ -48,18 +51,14 @@ const statsStyles = `
 `;
 
 /* ─── Counter Animation Hook ─── */
-function AnimatedStat({ value, suffix = '' }: { value: string; suffix?: string }) {
-    // Extract numeric part for potential animation
-    const numericMatch = value.match(/^([+]?)(\d+\.?\d*)/);
-    const prefix = value.replace(/[\d.]+.*/, '');
-    
+function AnimatedStat({ value }: { value: string }) {
     return (
         <motion.span
             variants={scaleIn}
-            className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold tracking-tighter leading-none"
+            className="text-lime-gradient inline-block text-[clamp(2.5rem,5vw,4.5rem)] font-bold tracking-tighter leading-none"
             style={{ color: '#a3e635' }}
         >
-            {value}
+            <CountUp value={value} />
         </motion.span>
     );
 }
@@ -67,8 +66,8 @@ function AnimatedStat({ value, suffix = '' }: { value: string; suffix?: string }
 export default function Stats() {
     const t = useTranslations('Stats');
 
-    // For the continuous marquee
-    const marqueeText = t('marquee').repeat(5);
+    // Marquee continuo (acelera con la velocidad del scroll)
+    const marqueeText = t('marquee').repeat(3);
 
     return (
         <>
@@ -76,22 +75,18 @@ export default function Stats() {
             <section className="relative overflow-hidden" style={{ background: '#050505' }}>
 
                 {/* ═══ MARQUEE BAR ═══ */}
-                <div
-                    className="w-full py-3 md:py-4 overflow-hidden flex whitespace-nowrap relative z-10"
-                    style={{
-                        background: 'linear-gradient(90deg, #a3e635, #65a30d, #a3e635)',
-                    }}
+                <VelocityMarquee
+                    speed={70}
+                    className="w-full py-3 md:py-4 whitespace-nowrap relative z-10"
+                    style={{ background: 'linear-gradient(90deg, #a3e635, #65a30d, #a3e635)' }}
                 >
-                    <motion.div
-                        animate={{ x: [0, -1000] }}
-                        transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-                        className="flex font-bold text-sm md:text-base uppercase tracking-widest items-center"
+                    <span
+                        className="shrink-0 pr-[0.35em] font-bold text-sm md:text-base uppercase tracking-widest"
                         style={{ color: '#050505' }}
                     >
-                        <span className="shrink-0">{marqueeText}</span>
-                        <span className="shrink-0">{marqueeText}</span>
-                    </motion.div>
-                </div>
+                        {marqueeText}
+                    </span>
+                </VelocityMarquee>
 
                 {/* ═══ MAIN CONTENT — fits in viewport ═══ */}
                 <div className="relative min-h-[calc(100vh-52px)] flex flex-col">
@@ -206,7 +201,7 @@ export default function Stats() {
                             }}
                         >
                             <span>{t('section_id')}</span>
-                            <span style={{ color: '#a3e635' }}>{t('section_title')}</span>
+                            <span className="text-lime-gradient" style={{ color: '#a3e635' }}>{t('section_title')}</span>
                             <span>{t('year')}</span>
                         </motion.div>
 
@@ -219,12 +214,12 @@ export default function Stats() {
                                 className="col-span-1 lg:col-span-4 flex flex-col items-start lg:items-center"
                             >
                                 <div className="flex items-baseline mb-4">
-                                    <span
+                                    <CountUp
+                                        value={t('score')}
+                                        duration={1.8}
                                         className="text-[clamp(4rem,14vw,9rem)] font-bold tracking-tighter leading-none"
                                         style={{ color: '#ffffff' }}
-                                    >
-                                        {t('score')}
-                                    </span>
+                                    />
                                     <span
                                         className="text-xl lg:text-3xl font-bold tracking-tighter ml-2"
                                         style={{ color: 'rgba(255,255,255,0.25)' }}
@@ -232,17 +227,27 @@ export default function Stats() {
                                         {t('score_max')}
                                     </span>
                                 </div>
-                                <div className="flex gap-1.5 md:gap-2">
-                                    {[...Array(10)].map((_, i) => (
-                                        <motion.div
-                                            key={i}
-                                            initial={{ opacity: 0, scale: 0 }}
-                                            whileInView={{ opacity: 1, scale: 1 }}
+                                <p
+                                    className="text-[10px] md:text-xs font-mono uppercase tracking-[0.2em] mb-3 lg:text-center"
+                                    style={{ color: 'rgba(255,255,255,0.35)' }}
+                                >
+                                    {t('score_label')}
+                                </p>
+                                <div className="flex flex-wrap gap-1.5 md:gap-2 lg:justify-center max-w-sm">
+                                    {(t.raw('live_projects') as string[]).map((name, i) => (
+                                        <motion.a
+                                            key={name}
+                                            href="#portfolio"
+                                            initial={{ opacity: 0, y: 8 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
                                             viewport={{ once: true }}
-                                            transition={{ delay: 0.3 + i * 0.06, duration: 0.4, ease: "easeOut" }}
+                                            transition={{ delay: 0.3 + i * 0.08, duration: 0.4, ease: 'easeOut' }}
+                                            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] md:text-xs font-semibold transition-colors hover:bg-[#a3e635] hover:text-[#050505]"
+                                            style={{ borderColor: 'rgba(163,230,53,0.25)', color: 'rgba(255,255,255,0.75)' }}
                                         >
-                                            <Star className="w-3.5 h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5" style={{ color: '#a3e635', fill: '#a3e635' }} />
-                                        </motion.div>
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#a3e635]" />
+                                            {name}
+                                        </motion.a>
                                     ))}
                                 </div>
                             </motion.div>
@@ -252,12 +257,12 @@ export default function Stats() {
                                 variants={fadeUp}
                                 className="col-span-1 lg:col-span-8 flex flex-col justify-center"
                             >
-                                <h2
-                                    className="text-[clamp(1.3rem,3.2vw,2.8rem)] font-bold leading-[0.95] tracking-tighter uppercase mb-6 md:mb-8 lg:mb-10"
-                                    style={{ color: 'rgba(255,255,255,0.9)' }}
-                                >
-                                    {t('statement')}
-                                </h2>
+                                <RevealText
+                                    as="h2"
+                                    text={t('statement')}
+                                    stagger={0.035}
+                                    className="text-[clamp(1.3rem,3.2vw,2.8rem)] font-bold leading-[0.95] tracking-tighter uppercase mb-6 md:mb-8 lg:mb-10 text-white/90"
+                                />
 
                                 {/* Stats Row */}
                                 <div

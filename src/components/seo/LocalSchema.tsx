@@ -1,37 +1,43 @@
+import { SITE } from '@/src/lib/site';
+
 export default function LocalSchema() {
+    const address = {
+        "@type": "PostalAddress",
+        "streetAddress": SITE.legal.streetAddress,
+        "addressLocality": SITE.city,
+        "addressRegion": SITE.region,
+        "addressCountry": SITE.country
+    };
+
     const orgSchema = {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "Scryved",
-        "url": "https://scryved.com",
-        "logo": "https://scryved.com/assets/logos/LOGO.png",
-        "description": "Desarrollo de software a medida, aplicaciones móviles y soluciones tecnológicas empresariales.",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Pitalito",
-            "addressRegion": "Huila",
-            "addressCountry": "CO"
-        },
+        "name": SITE.name,
+        "legalName": SITE.legal.companyName,
+        "taxID": SITE.legal.nit,
+        "url": SITE.url,
+        "logo": `${SITE.url}/assets/logos/LOGO.png`,
+        "email": SITE.email,
+        "description": "Desarrollo de software a medida, aplicaciones web y móviles, plataformas SaaS y mantenimiento de computadores en Pitalito, Huila.",
+        "address": address,
+        "sameAs": [SITE.social.instagram, SITE.social.facebook, SITE.social.tiktok],
         "contactPoint": {
             "@type": "ContactPoint",
-            "telephone": "+57-322-245-5334",
-            "contactType": "customer service"
+            "telephone": SITE.phoneE164,
+            "contactType": "customer service",
+            "availableLanguage": ["Spanish", "English"]
         }
     };
 
     const localBusinessSchema = {
         "@context": "https://schema.org",
-        "@type": ["LocalBusiness", "ComputerStore", "ProfessionalService"],
+        "@type": ["LocalBusiness", "ProfessionalService"],
         "name": "Scryved - Desarrollo de Software y Soporte Técnico",
-        "image": "https://scryved.com/assets/logos/ICONO.png",
-        "url": "https://scryved.com",
-        "telephone": "+573222455334",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Pitalito",
-            "addressRegion": "Huila",
-            "addressCountry": "CO"
-        },
+        "image": `${SITE.url}/assets/logos/ICONO.png`,
+        "url": SITE.url,
+        "telephone": SITE.phoneE164,
+        "email": SITE.email,
+        "address": address,
         "areaServed": {
             "@type": "City",
             "name": "Pitalito"
@@ -51,16 +57,18 @@ export default function LocalSchema() {
             },
             {
                 "@type": "Offer",
+                "price": "80000",
+                "priceCurrency": "COP",
                 "itemOffered": {
                     "@type": "Service",
-                    "name": "Mantenimiento y Formateo de Computadores"
+                    "name": "Mantenimiento de Computadores"
                 }
             },
             {
                 "@type": "Offer",
                 "itemOffered": {
                     "@type": "Service",
-                    "name": "Desarrollo de Aplicaciones Móviles"
+                    "name": "Desarrollo de Aplicaciones Web y Móviles"
                 }
             }
         ],

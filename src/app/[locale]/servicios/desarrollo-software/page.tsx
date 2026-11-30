@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { Code, Smartphone, Database, ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+import { whatsappLink } from '@/src/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
@@ -28,7 +28,7 @@ export default async function DesarrolloSoftwarePage({ params }: { params: Promi
         <main className="min-h-screen pt-28 pb-20 px-6 md:px-12 lg:px-20 mx-auto max-w-[1920px] text-white" style={{ background: '#050505' }}>
             <div className="flex items-center gap-4 mb-8">
                 <div className="h-px flex-1 max-w-16" style={{ background: 'rgba(163,230,53,0.3)' }} />
-                <span className="text-[11px] font-mono tracking-[0.2em] uppercase" style={{ color: '#a3e635' }}>
+                <span className="text-lime-gradient text-[11px] font-mono tracking-[0.2em] uppercase" style={{ color: '#a3e635' }}>
                     {isEs ? 'Servicios de Ingeniería' : 'Engineering Services'}
                 </span>
                 <div className="h-px flex-1" style={{ background: 'rgba(255,255,255,0.06)' }} />
@@ -36,7 +36,7 @@ export default async function DesarrolloSoftwarePage({ params }: { params: Promi
 
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter uppercase mb-6 leading-none">
                 {isEs ? 'Desarrollo de' : 'Software'} <br />
-                <span style={{ color: '#a3e635' }}>{isEs ? 'Software en Pitalito' : 'Development in Pitalito'}</span>
+                <span className="text-lime-gradient" style={{ color: '#a3e635' }}>{isEs ? 'Software en Pitalito' : 'Development in Pitalito'}</span>
             </h1>
 
             <p className="text-lg md:text-xl max-w-3xl mb-16" style={{ color: 'rgba(255,255,255,0.6)' }}>
@@ -76,7 +76,7 @@ export default async function DesarrolloSoftwarePage({ params }: { params: Promi
                 <p className="mb-8" style={{ color: 'rgba(255,255,255,0.7)' }}>
                     {isEs ? 'Escríbenos y agendemos una consultoría técnica gratuita en Pitalito o por videollamada.' : 'Contact us for a free technical consultation.'}
                 </p>
-                <a href="https://wa.me/573222455334" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-black transition-all hover:opacity-90" style={{ background: '#a3e635' }}>
+                <a href={whatsappLink(isEs ? 'Hola Scryved, quiero cotizar un proyecto de software.' : 'Hi Scryved, I would like a quote for a software project.')} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-black transition-all hover:opacity-90" style={{ background: '#a3e635' }}>
                     {isEs ? 'Contactar a un Ingeniero' : 'Contact an Engineer'} <ArrowRight className="w-5 h-5" />
                 </a>
             </div>

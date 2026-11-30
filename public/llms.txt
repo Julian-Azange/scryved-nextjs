@@ -1,18 +1,26 @@
-# Scryved - Premium Software Solutions
+# Scryved — Desarrollo de software en Pitalito, Huila (Colombia)
 
-Scryved is a software development and digital transformation studio based in Pitalito, Huila, Colombia. We specialize in custom software, mobile applications, electronic security, and UI/UX design.
+Scryved es un estudio de desarrollo de software con sede en Pitalito, Huila, Colombia. Es una marca de AION INGENIERIA ST S.A.S. (NIT 901919969).
 
-## Core Services
-- **Custom Software:** Scalable platforms built for enterprise needs.
-- **Mobile Apps:** Native and cross-platform applications for iOS and Android.
-- **Electronic Security:** CCTV, biometric access, and advanced infrastructure security.
-- **UI/UX Design:** User-centric design for digital products.
+## Servicios
+- Desarrollo web y plataformas SaaS
+- Aplicaciones móviles
+- Software a la medida (sistemas administrativos, inventarios, facturación)
+- Diseño UI/UX
+- Infraestructura, despliegue y soporte
+- Mantenimiento de computadores en Pitalito: $80.000 COP (limpieza física, cambio de pasta térmica y limpieza general)
 
-## Contact Information
-- Email: hello@scryved.com
-- Phone: +57 322 245 5334
-- Location: Pitalito, Huila, Colombia
-- Website: https://scryved.com
+## Proyectos en producción
+- Antojo (https://antojo.com.co): carta digital con QR y software para restaurantes. Producto propio de Scryved.
+- FonoSalud (https://fonosalud.com.co): software clínico en la nube para fonoaudiólogos en Colombia.
+- PrimeCredit (https://primecredit.pe): plataforma para tiendas de celulares en Perú que venden a crédito.
+- Freedom Oficial (https://freedomoficial.com): tienda en línea de ropa urbana de Garzón, Huila.
+- Dulce Martina (https://dulcemartina.com): sitio de una pastelería artesanal en Pitalito con pedidos por WhatsApp.
+- Otros proyectos en línea: FinanLock, OsmarPay, SmartPay, Gestor Studio, Medusa, Hotel Condado Pisco y Urbano Frutas Exóticas.
 
-## Technology Stack
-We build with modern technologies including Next.js, React, TailwindCSS, Node.js, and TypeScript.
+## Contacto
+- WhatsApp: +57 314 302 5929 (https://wa.me/573143025929)
+- Correo: scryved@gmail.com
+- Instagram, Facebook y TikTok: @scryved
+- Dirección: Carrera 1A # 3-26, Barrio Centro, Pitalito, Huila, Colombia
+- Sitio: https://scryved.com
