@@ -1,36 +1,61 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 /**
  * Perfil de movimiento del dispositivo, igual para todas las primitivas:
  * - reduce: prefers-reduced-motion → sin movimiento (todo visible).
  * - mobile: pantallas < 768 px → animaciones más cortas, sin parallax ni desenfoque.
- * - finePointer: ratón/trackpad → efectos que siguen al cursor (magnético).
- * En SSR y en el primer render cliente vale { mobile:false, finePointer:false } para no
- * romper la hidratación; se corrige en el efecto.
+ * - finePointer: ratón/trackpad → efectos que siguen al cursor (magnético, inclinación).
+ *
+ * Un solo store compartido (useSyncExternalStore): un par de listeners para toda la página y sin
+ * el render extra que causaba un setState en un efecto por cada instancia. En SSR vale
+ * { mobile:false, finePointer:false } para no romper la hidratación.
  */
+
+type Flags = { mobile: boolean; finePointer: boolean };
+
+const SERVER: Flags = { mobile: false, finePointer: false };
+let snapshot: Flags = SERVER;
+let initialized = false;
+const listeners = new Set<() => void>();
+
+function read(): Flags {
+    return {
+        mobile: window.matchMedia('(max-width: 767px)').matches,
+        finePointer: window.matchMedia('(hover: hover) and (pointer: fine)').matches,
+    };
+}
+
+function init() {
+    if (initialized || typeof window === 'undefined') return;
+    initialized = true;
+    snapshot = read();
+    const update = () => {
+        const next = read();
+        if (next.mobile === snapshot.mobile && next.finePointer === snapshot.finePointer) return;
+        snapshot = next;
+        listeners.forEach((l) => l());
+    };
+    window.matchMedia('(max-width: 767px)').addEventListener('change', update);
+    window.matchMedia('(hover: hover) and (pointer: fine)').addEventListener('change', update);
+}
+
+function subscribe(cb: () => void) {
+    init();
+    listeners.add(cb);
+    return () => listeners.delete(cb);
+}
+
+const getSnapshot = () => {
+    init();
+    return snapshot;
+};
+const getServerSnapshot = () => SERVER;
+
 export function useMotionProfile() {
     const reduce = useReducedMotion() ?? false;
-    const [mobile, setMobile] = useState(false);
-    const [finePointer, setFinePointer] = useState(false);
-
-    useEffect(() => {
-        const mqMobile = window.matchMedia('(max-width: 767px)');
-        const mqFine = window.matchMedia('(hover: hover) and (pointer: fine)');
-        const update = () => {
-            setMobile(mqMobile.matches);
-            setFinePointer(mqFine.matches);
-        };
-        update();
-        mqMobile.addEventListener('change', update);
-        mqFine.addEventListener('change', update);
-        return () => {
-            mqMobile.removeEventListener('change', update);
-            mqFine.removeEventListener('change', update);
-        };
-    }, []);
-
+    const { mobile, finePointer } = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     return { reduce, mobile, finePointer };
 }

@@ -72,7 +72,39 @@
     "vision": "To be a recognized technology brand for turning complexity into clarity and ideas into solutions that generate impact. We want to build products that endure, brands that inspire trust, and technology capable of improving the way people work, create, and grow.",
     "mission_title": "Our mission",
     "mission": "To discover opportunities, design solutions, and develop technology that helps people and companies move forward with confidence into the future.",
-    "quote": "\"We build tools that drive businesses, connect people, and make new opportunities possible.\""
+    "quote": "\"We build tools that drive businesses, connect people, and make new opportunities possible.\"",
+    "meta_title": "About | Scryved — Software studio in Pitalito, Huila",
+    "meta_description": "We are a technology studio in Pitalito, Huila, that designs, develops and builds digital solutions with purpose. Meet our philosophy and our team.",
+    "hero_title_1": "We design",
+    "hero_title_2": "with intention",
+    "location": "Pitalito, Huila · Colombia",
+    "scroll_hint": "Scroll",
+    "manifesto_tag": "Manifesto",
+    "identity_tag": "Identity",
+    "stats_tag": "In numbers",
+    "stats": [
+      {
+        "value": "14",
+        "label": "People on the team"
+      },
+      {
+        "value": "12",
+        "label": "Projects live"
+      },
+      {
+        "value": "2",
+        "label": "Countries: Colombia and Peru"
+      }
+    ],
+    "work_tag": "Portfolio",
+    "work_title": "Work that speaks for us",
+    "work_cta": "See all projects",
+    "work_live": "Live",
+    "cta_tag": "Next step",
+    "cta_title_1": "Shall we build",
+    "cta_title_2": "something together?",
+    "cta_subtitle": "Tell us your idea and we will turn it into a real product.",
+    "cta_button": "Let's talk"
   },
   "Services": {
     "tag": "Our Services",
@@ -339,69 +371,95 @@
         "id": "luis",
         "name": "Luis Montoya",
         "role": "Sr. Web Developer",
-        "profession": "Systems Engineer"
+        "profession": "Systems Engineer",
+        "area": "web"
       },
       {
         "id": "juan",
         "name": "Juan Tobon",
         "role": "Sr. Mobile Developer",
-        "profession": "Systems Engineer"
+        "profession": "Systems Engineer",
+        "area": "mobile"
       },
       {
         "id": "orlando",
         "name": "Orlando Daza",
         "role": "Semi Sr. Full Stack Developer",
-        "profession": "Systems Engineer"
+        "profession": "Systems Engineer",
+        "area": "fullstack"
       },
       {
         "id": "cristian",
         "name": "Cristian Aviles",
         "role": "Semi Sr. Full Stack Developer",
-        "profession": "Systems Engineer"
+        "profession": "Systems Engineer",
+        "area": "fullstack"
       },
       {
         "id": "felipe",
         "name": "Felipe Facundo",
         "role": "Sr. Backend Developer",
-        "profession": "Electronics Engineer"
+        "profession": "Electronics Engineer",
+        "area": "backend"
       },
       {
         "id": "hector",
         "name": "Hector Estrada",
         "role": "Sr. Full Stack Developer",
-        "profession": "Mechatronics Engineer"
+        "profession": "Mechatronics Engineer",
+        "area": "fullstack"
       },
       {
         "id": "andres",
         "name": "Andres Velez",
         "role": "Digital Marketing",
-        "profession": "Journalist"
+        "profession": "Journalist",
+        "area": "marketing"
       },
       {
         "id": "daniel",
         "name": "Daniel Murillo",
         "role": "Sr. Mobile Developer",
-        "profession": "Systems Engineer"
+        "profession": "Systems Engineer",
+        "area": "mobile"
       },
       {
         "id": "alex",
         "name": "Alex Cotrino",
         "role": "Sr. Full Stack Developer",
-        "profession": "Electronics Engineer"
+        "profession": "Electronics Engineer",
+        "area": "fullstack"
       },
       {
         "id": "nicolas",
         "name": "Nicolas Peñafiel",
         "role": "Semi Sr. Full Stack Developer",
-        "profession": "Technologist"
+        "profession": "Technologist",
+        "area": "fullstack"
       },
       {
         "id": "yamson",
         "name": "Yamson Calapzu",
         "role": "Database Expert",
-        "profession": "Systems Engineer"
+        "profession": "Systems Engineer",
+        "area": "data"
       }
-    ]
+    ],
+    "leadership_tag": "Leadership",
+    "crew_tag": "The team",
+    "filters_label": "Filter by area",
+    "filters": {
+      "all": "All",
+      "web": "Web development",
+      "mobile": "Mobile",
+      "fullstack": "Full stack",
+      "backend": "Backend",
+      "data": "Data",
+      "marketing": "Marketing"
+    },
+    "linkedin_label": "{name}'s LinkedIn",
+    "photo_alt": "{name}, {role} at Scryved",
+    "join_whatsapp_msg": "Hi Scryved! I'd like to join the team. Here is a bit about me:"
   },
   "Gallery": {
     "tag": "Project Gallery",
@@ -733,7 +791,8 @@
     "title": "We Use Cookies",
     "description": "We use cookies to improve your experience, analyze our traffic, and personalize content.",
     "privacy_link": "Privacy Policy",
-    "accept": "Accept"
+    "accept": "Accept",
+    "close": "Close cookie notice"
   },
   "Privacy": {
     "title": "Privacy",

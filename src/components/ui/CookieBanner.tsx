@@ -73,6 +73,7 @@ export default function CookieBanner() {
 
                             <button 
                                 onClick={() => setIsVisible(false)}
+                                aria-label={t('close')}
                                 className="absolute -top-2 -right-2 p-1.5 text-white/40 hover:text-white/80 hover:bg-white/5 rounded-full transition-colors"
                             >
                                 <X className="w-4 h-4" />

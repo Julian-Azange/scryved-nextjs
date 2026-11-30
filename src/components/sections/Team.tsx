@@ -1,422 +1,340 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { motion, Variants } from 'framer-motion';
 import Image from 'next/image';
-import { Plus, Linkedin, Quote, Compass } from 'lucide-react';
+import { AnimatePresence, LayoutGroup, MotionConfig, motion, useSpring, type Variants } from 'framer-motion';
+import { Linkedin, MessageCircle } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
-import { Link } from '@/src/i18n/routing';
+import { whatsappLink } from '@/src/lib/site';
+import RevealText from '@/src/components/motion/RevealText';
+import EntranceWords from '@/src/components/motion/EntranceWords';
+import Magnetic from '@/src/components/motion/Magnetic';
+import { DURATION, EASE_OUT, STAGGER, VIEWPORT } from '@/src/components/motion/constants';
+import { useMotionProfile } from '@/src/components/motion/useMotionProfile';
 
-const teamStyles = `
-@keyframes team-orb-float {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(30px, -40px) scale(1.08); }
-}
-`;
+/**
+ * Equipo (se usa en /about y en /team).
+ * - Liderazgo: CEO & Fundador, CO-CEO y CTO en tarjetas 4:5 con foto a sangre, escala de grises → color
+ *   al pasar el cursor (solo en dispositivos con hover) e inclinación 3D que sigue al cursor (puntero fino).
+ * - Resto: filtros por área (campo `area` de los mensajes, derivado del cargo) con animación de layout.
+ * - Sin foto: avatar con iniciales y degradado de marca. Fotos en /assets/team/web (WebP recortado).
+ * - Reduced motion: sin inclinación ni animaciones de layout (MotionConfig "user" + CSS [data-motion]).
+ */
 
-const imageMap: Record<string, string> = {
-    julian: '/assets/team/julian.jpg',
-    fabian: '/assets/team/fabian.jpeg',
-    hector: '/assets/team/hector.jpeg',
-    luis: '/assets/team/luis.jpeg',
-    daniel: '/assets/team/daniel.jpg',
-    alex: '/assets/team/alex.jpg',
-    orlando: '/assets/team/orlandas.jpg',
-    cristian: '/assets/team/cristian.jpg',
-    felipe: '/assets/team/default.jpeg',
-    tobias: '/assets/team/tobias.jpg',
-    nicolas: '/assets/team/nicolas.jpg',
-    yamson: '/assets/team/default.jpeg',
-    andres: '/assets/team/andres.jpeg',
-    juan: '/assets/team/juan.jpg'
-};
+type Member = { id: string; name: string; role: string; profession: string; linkedin?: string; area?: string };
 
-interface TeamMember {
-    id: string;
-    name: string;
-    role: string;
-    profession: string;
-    linkedin?: string;
-}
+const LEADERS = ['julian', 'fabian', 'tobias'];
+const WITH_PHOTO = new Set(['julian', 'fabian', 'tobias', 'luis', 'juan', 'orlando', 'cristian', 'hector', 'andres', 'daniel', 'alex', 'nicolas']);
+const AREAS = ['all', 'web', 'mobile', 'fullstack', 'backend', 'data', 'marketing'] as const;
+type Area = (typeof AREAS)[number];
 
-const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: { staggerChildren: 0.08, delayChildren: 0.1 },
-    },
-};
+const photo = (id: string, portrait = false) =>
+    WITH_PHOTO.has(id) ? `/assets/team/web/${id}${portrait ? '-portrait' : ''}.webp` : null;
+
+const initials = (name: string) =>
+    name
+        .split(' ')
+        .slice(0, 2)
+        .map((p) => p[0])
+        .join('')
+        .toUpperCase();
 
 const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-        opacity: 1, y: 0,
-        transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
-    }
+    hidden: { opacity: 0, y: 32 },
+    visible: { opacity: 1, y: 0, transition: { duration: DURATION.base, ease: EASE_OUT } },
 };
 
-const cardVariant: Variants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { 
-        opacity: 1, y: 0, 
-        transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } 
-    },
-};
+// Escala de grises solo donde existe hover; en táctil las fotos van a color.
+const PHOTO_TREATMENT =
+    '[@media(hover:hover)]:grayscale [@media(hover:hover)]:contrast-[1.05] transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-focus-within:grayscale-0';
 
-export default function Team() {
-    const t = useTranslations('Team');
-    const tFounder = useTranslations('Founder');
-    const members = t.raw('members') as TeamMember[];
-    const leadership = members.slice(0, 3);
-    const restOfTeam = members.slice(3);
+function LinkedInButton({ href, label, className }: { href: string; label: string; className?: string }) {
+    return (
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            title={label}
+            className={cn(
+                'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white backdrop-blur-md transition-colors hover:border-[#a3e635] hover:bg-[#a3e635] hover:text-[#050505] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]',
+                className,
+            )}
+        >
+            <Linkedin aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+        </a>
+    );
+}
+
+/* ─── Liderazgo ─── */
+function LeaderCard({ member, alt, linkedinLabel }: { member: Member; alt: string; linkedinLabel: string }) {
+    const ref = useRef<HTMLDivElement>(null);
+    const { reduce, finePointer } = useMotionProfile();
+    const tilt = finePointer && !reduce;
+    const rx = useSpring(0, { stiffness: 160, damping: 18, mass: 0.4 });
+    const ry = useSpring(0, { stiffness: 160, damping: 18, mass: 0.4 });
+
+    const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+        const r = ref.current?.getBoundingClientRect();
+        if (!r) return;
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        rx.set(-py * 7);
+        ry.set(px * 9);
+    };
+    const onLeave = () => {
+        rx.set(0);
+        ry.set(0);
+    };
+    const src = photo(member.id, true);
 
     return (
-        <>
-            <style dangerouslySetInnerHTML={{ __html: teamStyles }} />
-            <section
-                id="team"
-                className="relative overflow-hidden"
-                style={{ background: '#050505' }}
+        <motion.div data-motion variants={fadeUp}>
+            <motion.article
+                ref={ref}
+                onPointerMove={tilt ? onMove : undefined}
+                onPointerLeave={tilt ? onLeave : undefined}
+                style={tilt ? { rotateX: rx, rotateY: ry, transformPerspective: 1000 } : undefined}
+                className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-[#0d0f0d]"
             >
-                {/* ═══ Animated Background ═══ */}
-                <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                    <div
-                        className="absolute"
-                        style={{
-                            top: '10%',
-                            right: '-5%',
-                            width: '45vw',
-                            height: '45vw',
-                            maxWidth: '600px',
-                            maxHeight: '600px',
-                            borderRadius: '50%',
-                            background: 'radial-gradient(circle, rgba(163, 230, 53, 0.06) 0%, transparent 60%)',
-                            filter: 'blur(90px)',
-                            animation: 'team-orb-float 22s ease-in-out infinite',
-                        }}
+                {src ? (
+                    <Image
+                        src={src}
+                        alt={alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className={cn('object-cover group-hover:scale-[1.03]', PHOTO_TREATMENT)}
                     />
-                    <div
-                        className="absolute"
-                        style={{
-                            bottom: '15%',
-                            left: '-10%',
-                            width: '40vw',
-                            height: '40vw',
-                            maxWidth: '500px',
-                            maxHeight: '500px',
-                            borderRadius: '50%',
-                            background: 'radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 50%)',
-                            filter: 'blur(80px)',
-                            animation: 'team-orb-float 28s ease-in-out infinite reverse',
-                        }}
-                    />
-                    {/* Noise Texture */}
-                    <div
-                        className="absolute inset-0"
-                        style={{
-                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E")`,
-                            opacity: 0.4,
-                        }}
-                    />
-                    {/* Top accent */}
-                    <div
-                        className="absolute top-0 left-0 right-0 h-px"
-                        style={{ background: 'linear-gradient(90deg, transparent, rgba(163, 230, 53, 0.1), transparent)' }}
-                    />
-                </div>
+                ) : (
+                    <InitialsAvatar name={member.name} className="absolute inset-0 text-7xl" />
+                )}
+                {/* Degradado inferior para leer el texto + luz lima en el borde al pasar el cursor */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent" />
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-[1.75rem] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    style={{ boxShadow: 'inset 0 0 0 1px rgba(163,230,53,0.45), inset 0 -80px 120px -60px rgba(163,230,53,0.25)' }}
+                />
 
-                {/* ═══ Content ═══ */}
-                <div className="container mx-auto px-6 md:px-12 py-24 md:py-32 relative z-10">
-                    
-                    {/* ─── Header ─── */}
-                    <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center justify-between mb-24 md:mb-32 relative">
-                        {/* Background Glow for Header */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[150%] max-w-4xl bg-[#a3e635]/5 blur-[120px] rounded-full pointer-events-none z-[-1]" />
-                        
-                        {/* Left: Title & Subtitle */}
-                        <motion.div
-                            variants={fadeUp}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, margin: "-100px" }}
-                            className="flex-1 flex flex-col"
-                        >
-                            {/* Eyebrow Tag (Pill Style) */}
-                            <div className="flex items-center justify-center lg:justify-start mb-6">
-                                <div className="border border-[#a3e635]/20 bg-[#a3e635]/5 rounded-full px-4 py-1.5 flex items-center gap-2">
-                                    <Compass className="w-3.5 h-3.5 text-[#a3e635]" />
-                                    <span className="text-lime-gradient text-[10px] font-bold tracking-[0.2em] uppercase text-[#a3e635]">
-                                        {t('tag')}
-                                    </span>
-                                </div>
-                            </div>
-
-                            {/* Massive Title (Styled like NUESTRA FILOSOFIA) */}
-                            <div className="w-full mb-8 text-center lg:text-left">
-                                <h2 className="text-[clamp(2.5rem,5vw,5rem)] font-black tracking-tighter leading-[1] uppercase flex flex-wrap justify-center lg:justify-start gap-x-4">
-                                    <span className="text-white">{t('title_part1')}</span>
-                                    <span className="text-lime-gradient-display text-[#a3e635] italic drop-shadow-[0_0_25px_rgba(163,230,53,0.35)]">
-                                        {t('title_part2')}
-                                    </span>
-                                </h2>
-                            </div>
-
-                            {/* Subtitle */}
-                            <p className="text-[clamp(1rem,1.5vw,1.15rem)] font-medium max-w-md mx-auto lg:mx-0 leading-relaxed text-white/70 text-center lg:text-left">
-                                {t('subtitle')}
-                            </p>
-                        </motion.div>
-
-                        {/* Right: Founder Highlight Card */}
-                        <motion.div
-                            variants={fadeUp}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, margin: "-100px" }}
-                            className="flex-1 w-full max-w-2xl relative"
-                        >
-                            <div className="absolute -top-4 -left-4 w-20 h-20 bg-[#a3e635]/20 blur-3xl rounded-full" />
-                            <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-[#a3e635]/10 blur-3xl rounded-full" />
-                            
-                            <div className="relative p-8 md:p-12 rounded-[2rem] overflow-hidden group" style={{ background: 'rgba(255,255,255,0.02)', backdropFilter: 'blur(20px)', border: '1px solid rgba(163,230,53,0.15)', boxShadow: '0 20px 40px rgba(0,0,0,0.4)' }}>
-                                
-                                {/* Glass reflection */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                                
-                                <Quote className="w-10 h-10 md:w-12 md:h-12 mb-6 text-[#a3e635] opacity-50 drop-shadow-[0_0_15px_rgba(163,230,53,0.5)]" />
-                                
-                                <p className="text-[clamp(1.05rem,1.5vw,1.35rem)] font-medium leading-relaxed relative z-10" style={{ color: 'rgba(255,255,255,0.9)' }}>
-                                    {tFounder('quote_part1')}
-                                    <span className="text-lime-gradient font-bold text-[#a3e635] drop-shadow-[0_0_8px_rgba(163,230,53,0.4)]"> {tFounder('quote_brand')} </span>
-                                    {tFounder('quote_part2')}
-                                </p>
-                                
-                                <div className="mt-8 pt-6 flex items-center gap-4 relative z-10" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-                                    <div className="w-12 h-12 rounded-full overflow-hidden border border-white/20 relative shrink-0">
-                                        <Image src="/assets/team/julian.jpg" alt="CEO" fill sizes="48px" className="object-cover" />
-                                    </div>
-                                    <div className="flex flex-col">
-                                        <span className="text-sm font-bold text-white tracking-tight">{tFounder('photo_name')}</span>
-                                        <span className="text-lime-gradient text-[10px] font-mono uppercase tracking-widest text-[#a3e635]">{tFounder('tag')}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-7">
+                    <div className="min-w-0">
+                        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.25em]">
+                            <span className="text-lime-gradient">{member.role}</span>
+                        </p>
+                        <h3 className="text-[clamp(1.75rem,2.6vw,2.6rem)] font-bold leading-[0.95] tracking-tighter text-white">{member.name}</h3>
+                        <p className="mt-2 text-sm font-medium text-white/60">{member.profession}</p>
                     </div>
-
-                    {/* ─── Leadership Grid (Top 3) ─── */}
-                    <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-50px" }}
-                        className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 items-center"
-                    >
-                        {leadership.map((member, index) => (
-                            <motion.div
-                                key={member.id}
-                                variants={cardVariant}
-                                whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                                className={cn(
-                                    "group relative cursor-default overflow-hidden rounded-2xl w-full border border-white/10 transition-all duration-500",
-                                    index === 1 ? "h-[450px] md:h-[560px] lg:h-[640px] z-10 shadow-2xl shadow-[#a3e635]/5" : "h-[400px] md:h-[480px] lg:h-[540px] opacity-90 hover:opacity-100"
-                                )}
-                                style={{ background: '#111' }}
-                            >
-                                {/* Background Image */}
-                                <Image
-                                    src={imageMap[member.id] || '/assets/team/default.jpeg'}
-                                    alt={member.name}
-                                    fill
-                                    sizes="(max-width: 768px) 100vw, 33vw"
-                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                />
-                                
-                                {/* Gradient Overlay for text legibility */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent pointer-events-none transition-opacity duration-500" />
-                                
-
-                                {/* Bottom Content */}
-                                <div className="absolute bottom-5 left-5 right-5 flex justify-between items-end z-10">
-                                    <div className="flex flex-col gap-1">
-                                        <h3 className={cn(
-                                            "text-2xl md:text-3xl font-bold tracking-tight leading-none transition-colors duration-300",
-                                            index === 1 ? "text-[#a3e635]" : "text-white group-hover:text-[#a3e635]"
-                                        )}>
-                                            {member.name}
-                                        </h3>
-                                        <p className="text-white/60 text-xs md:text-sm font-medium tracking-wide mb-1.5">
-                                            {member.role}
-                                        </p>
-                                        <div className="inline-block px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-white/80 text-[10px] font-semibold tracking-widest uppercase w-max">
-                                            {member.profession}
-                                        </div>
-                                    </div>
-                                    
-                                    <a
-                                        href={member.linkedin || `https://linkedin.com/search/results/all/?keywords=${encodeURIComponent(member.name + ' Scryved')}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-12 h-12 rounded-full flex items-center justify-center bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:scale-105 transition-all duration-300 shadow-lg z-20 shrink-0 group/link"
-                                        title={`LinkedIn de ${member.name}`}
-                                    >
-                                        <Linkedin className="w-5 h-5 text-white group-hover/link:text-white" fill="currentColor" />
-                                    </a>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </motion.div>
-
-                    {/* ─── Grid (Rest of Team) ─── */}
-                    <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-50px" }}
-                        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6"
-                    >
-                        {restOfTeam.map((member) => (
-                            <motion.div
-                                key={member.id}
-                                variants={cardVariant}
-                                whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                                className="group relative cursor-default h-full"
-                            >
-                                <div
-                                    className="relative flex flex-col items-center text-center p-6 md:p-8 rounded-xl md:rounded-2xl transition-all duration-500 ease-out overflow-hidden h-full"
-                                    style={{
-                                        background: 'rgba(255,255,255,0.02)',
-                                        backdropFilter: 'blur(16px)',
-                                        WebkitBackdropFilter: 'blur(16px)',
-                                        border: '1px solid rgba(255,255,255,0.05)',
-                                    }}
-                                    onMouseEnter={e => {
-                                        (e.currentTarget as HTMLElement).style.background = 'rgba(163, 230, 53, 0.04)';
-                                        (e.currentTarget as HTMLElement).style.border = '1px solid rgba(163, 230, 53, 0.15)';
-                                        (e.currentTarget as HTMLElement).style.boxShadow = '0 10px 40px -10px rgba(163, 230, 53, 0.15)';
-                                    }}
-                                    onMouseLeave={e => {
-                                        (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.02)';
-                                        (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,255,255,0.05)';
-                                        (e.currentTarget as HTMLElement).style.boxShadow = 'none';
-                                    }}
-                                >
-                                    {/* LinkedIn Icon */}
-                                    <a
-                                        href={member.linkedin || `https://linkedin.com/search/results/all/?keywords=${encodeURIComponent(member.name + ' Scryved')}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center bg-white/5 border border-white/10 opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 hover:bg-[#0A66C2] hover:border-[#0A66C2] text-white transition-all duration-300 z-20 group/link"
-                                        title={`LinkedIn de ${member.name}`}
-                                    >
-                                        <Linkedin className="w-3.5 h-3.5 text-white group-hover/link:text-white" fill="currentColor" />
-                                    </a>
-
-                                    {/* Glass reflection top */}
-                                    <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                                    
-                                    {/* Avatar */}
-                                    <div className="relative mb-6 z-10">
-                                        <div
-                                            className="absolute inset-[-6px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-md"
-                                            style={{ background: 'rgba(163,230,53,0.3)' }}
-                                        />
-                                        <div
-                                            className="relative w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden"
-                                            style={{ border: '1px solid rgba(255,255,255,0.1)' }}
-                                        >
-                                            <Image
-                                                src={imageMap[member.id] || '/assets/team/default.jpeg'}
-                                                alt={member.name}
-                                                fill
-                                                sizes="112px"
-                                                className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    {/* Name */}
-                                    <h3 className="relative z-10 text-lg md:text-xl font-bold text-white mb-1 group-hover:text-[#a3e635] transition-colors duration-300 tracking-tight leading-tight">
-                                        {member.name}
-                                    </h3>
-
-                                    {/* Role */}
-                                    <p className="relative z-10 text-white/50 text-xs md:text-sm font-medium mb-5 tracking-wide leading-snug">
-                                        {member.role}
-                                    </p>
-
-                                    {/* Profession badge */}
-                                    <div className="relative z-10 mt-auto px-4 py-1.5 rounded-full bg-white/5 border border-white/5 group-hover:bg-[#a3e635]/10 group-hover:border-[#a3e635]/20 transition-colors duration-300">
-                                        <p className="text-[#a3e635]/80 group-hover:text-[#a3e635] text-[9px] md:text-[10px] uppercase tracking-widest font-bold transition-colors duration-300">
-                                            {member.profession}
-                                        </p>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-
-                        {/* ─── Join Us ─── */}
-                        <motion.div variants={cardVariant} className="group relative">
-                            <div
-                                className="relative flex flex-col items-center justify-center text-center p-6 md:p-8 rounded-xl md:rounded-2xl cursor-pointer h-full transition-all duration-500 ease-out overflow-hidden"
-                                style={{
-                                    background: 'rgba(163, 230, 53, 0.02)',
-                                    backdropFilter: 'blur(16px)',
-                                    WebkitBackdropFilter: 'blur(16px)',
-                                    border: '1.5px dashed rgba(163, 230, 53, 0.15)',
-                                    minHeight: '200px',
-                                }}
-                                onMouseEnter={e => {
-                                    (e.currentTarget as HTMLElement).style.background = 'rgba(163, 230, 53, 0.05)';
-                                    (e.currentTarget as HTMLElement).style.border = '1.5px dashed rgba(163, 230, 53, 0.3)';
-                                    (e.currentTarget as HTMLElement).style.boxShadow = '0 10px 40px -10px rgba(163, 230, 53, 0.15)';
-                                }}
-                                onMouseLeave={e => {
-                                    (e.currentTarget as HTMLElement).style.background = 'rgba(163, 230, 53, 0.02)';
-                                    (e.currentTarget as HTMLElement).style.border = '1.5px dashed rgba(163, 230, 53, 0.15)';
-                                    (e.currentTarget as HTMLElement).style.boxShadow = 'none';
-                                }}
-                            >
-                                {/* Glass reflection top */}
-                                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#a3e635]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                                <div
-                                    className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-500"
-                                    style={{ background: 'rgba(163,230,53,0.08)', border: '1px solid rgba(163,230,53,0.2)' }}
-                                >
-                                    <Plus className="w-5 h-5 md:w-6 md:h-6" style={{ color: '#a3e635' }} />
-                                </div>
-
-                                <h3 className="text-sm md:text-base font-bold text-white mb-2 tracking-tight leading-tight">
-                                    {t('join_title')}
-                                </h3>
-
-                                <p className="text-white/40 text-xs font-medium mb-5 max-w-[160px] leading-relaxed">
-                                    {t('join_subtitle')}
-                                </p>
-
-                                <Link
-                                    href="/#contact"
-                                    className="rounded-full px-5 py-2 font-bold text-xs transition-all duration-300"
-                                    style={{
-                                        background: '#a3e635',
-                                        color: '#050505',
-                                    }}
-                                    onMouseEnter={e => {
-                                        (e.currentTarget as HTMLElement).style.background = '#ffffff';
-                                        (e.currentTarget as HTMLElement).style.boxShadow = '0 0 20px rgba(163,230,53,0.3)';
-                                    }}
-                                    onMouseLeave={e => {
-                                        (e.currentTarget as HTMLElement).style.background = '#a3e635';
-                                        (e.currentTarget as HTMLElement).style.boxShadow = 'none';
-                                    }}
-                                >
-                                    {t('join_button')}
-                                </Link>
-                            </div>
-                        </motion.div>
-                    </motion.div>
+                    {member.linkedin && <LinkedInButton href={member.linkedin} label={linkedinLabel} />}
                 </div>
-            </section>
-        </>
+            </motion.article>
+        </motion.div>
+    );
+}
+
+/* ─── Avatar con iniciales (integrantes sin foto) ─── */
+function InitialsAvatar({ name, className }: { name: string; className?: string }) {
+    return (
+        <div
+            role="img"
+            aria-label={name}
+            className={cn('flex items-center justify-center font-bold tracking-tighter text-[#050505]', className)}
+            style={{
+                background:
+                    'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.35), transparent 45%), linear-gradient(150deg, #b9f25c 0%, #a3e635 40%, #4d7c0f 100%)',
+            }}
+        >
+            <span aria-hidden="true">{initials(name)}</span>
+        </div>
+    );
+}
+
+/* ─── Resto del equipo ─── */
+function MemberCard({ member, alt, linkedinLabel }: { member: Member; alt: string; linkedinLabel: string }) {
+    const src = photo(member.id);
+    return (
+        <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] transition-colors duration-500 hover:border-[#a3e635]/30 focus-within:border-[#a3e635]/30">
+            <div className="relative aspect-square overflow-hidden">
+                {src ? (
+                    <Image src={src} alt={alt} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw" className={cn('object-cover', PHOTO_TREATMENT)} />
+                ) : (
+                    <InitialsAvatar name={member.name} className="absolute inset-0 text-5xl" />
+                )}
+                {member.linkedin && <LinkedInButton href={member.linkedin} label={linkedinLabel} className="absolute right-3 top-3 h-9 w-9" />}
+            </div>
+            <div className="flex flex-1 flex-col gap-1 p-4 md:p-5">
+                <h4 className="text-base font-bold leading-tight tracking-tight text-white md:text-lg">{member.name}</h4>
+                <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.12em]">
+                    <span className="text-lime-gradient">{member.role}</span>
+                </p>
+                <p className="mt-auto pt-2 text-xs text-white/55">{member.profession}</p>
+            </div>
+        </article>
+    );
+}
+
+function JoinCard({ title, subtitle, cta, href }: { title: string; subtitle: string; cta: string; href: string }) {
+    return (
+        <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-[#a3e635]/35 bg-[#a3e635]/[0.03] p-5 md:p-6">
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full"
+                style={{ background: 'radial-gradient(circle, rgba(163,230,53,0.18), transparent 65%)' }}
+            />
+            <div className="relative">
+                <h4 className="text-lg font-bold leading-tight tracking-tight text-white md:text-xl">{title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-white/55">{subtitle}</p>
+            </div>
+            <Magnetic strength={0.2} className="relative mt-6 self-start">
+                <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#a3e635] px-5 py-2.5 text-sm font-bold text-[#050505] shadow-[0_0_24px_rgba(163,230,53,0.25)] transition-colors hover:bg-[#b9f25c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]"
+                >
+                    <MessageCircle aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+                    {cta}
+                </a>
+            </Magnetic>
+        </div>
+    );
+}
+
+/**
+ * @param standalone En /team el título es la primera pantalla: se usa h1 y la entrada CSS
+ * (EntranceWords, pintada desde el servidor → no retrasa el LCP). En /about es un h2 con RevealText.
+ */
+export default function Team({ standalone = false }: { standalone?: boolean }) {
+    const t = useTranslations('Team');
+    const members = t.raw('members') as Member[];
+    const [area, setArea] = useState<Area>('all');
+
+    const leaders = LEADERS.map((id) => members.find((m) => m.id === id)).filter(Boolean) as Member[];
+    const crew = members.filter((m) => !LEADERS.includes(m.id));
+    const counts: Record<string, number> = { all: crew.length };
+    crew.forEach((m) => {
+        if (m.area) counts[m.area] = (counts[m.area] ?? 0) + 1;
+    });
+    const visible = area === 'all' ? crew : crew.filter((m) => m.area === area);
+
+    const alt = (m: Member) => t('photo_alt', { name: m.name, role: m.role });
+    const liLabel = (m: Member) => t('linkedin_label', { name: m.name });
+
+    return (
+        <section id="team" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#050505' }}>
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-0 h-px w-[min(90%,1100px)] -translate-x-1/2"
+                style={{ background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.35), transparent)' }}
+            />
+            <div className="relative mx-auto w-full max-w-[1920px] px-6 md:px-12 lg:px-16 xl:px-20 2xl:px-28">
+                {/* Encabezado */}
+                <div className="mb-14 grid gap-8 md:mb-20 lg:grid-cols-12 lg:items-end">
+                    <div className="lg:col-span-7">
+                        <span className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#a3e635]/20 bg-[#a3e635]/[0.05] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#a3e635]" />
+                            <span className="text-lime-gradient">{t('tag')}</span>
+                        </span>
+                        {standalone ? (
+                            <h1 className="text-[clamp(3rem,9vw,9.5rem)] font-bold uppercase leading-[0.85] tracking-tighter">
+                                <EntranceWords text={t('title_part1')} className="block text-white" />
+                                <EntranceWords text={t('title_part2')} offset={1} className="block italic" pieceClassName="text-lime-gradient-display" />
+                            </h1>
+                        ) : (
+                            <h2 className="text-[clamp(3rem,9vw,9.5rem)] font-bold uppercase leading-[0.85] tracking-tighter">
+                                <RevealText text={t('title_part1')} className="block text-white" />
+                                <RevealText text={t('title_part2')} delay={0.12} className="block italic" pieceClassName="text-lime-gradient-display" />
+                            </h2>
+                        )}
+                    </div>
+                    <p className="max-w-xl text-[clamp(1rem,1.3vw,1.15rem)] leading-relaxed text-white/55 lg:col-span-5">{t('subtitle')}</p>
+                </div>
+
+                {/* Liderazgo */}
+                <p className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-white/55">
+                    <span className="h-px w-8 bg-[#a3e635]/60" />
+                    {t('leadership_tag')}
+                </p>
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={VIEWPORT}
+                    variants={{ visible: { transition: { staggerChildren: STAGGER.items * 1.5 } } }}
+                    className="mb-20 grid gap-4 md:mb-28 md:grid-cols-3 lg:gap-5"
+                >
+                    {leaders.map((m) => (
+                        <LeaderCard key={m.id} member={m} alt={alt(m)} linkedinLabel={liLabel(m)} />
+                    ))}
+                </motion.div>
+
+                {/* Resto del equipo con filtros */}
+                <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                    <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-white/55">
+                        <span className="h-px w-8 bg-[#a3e635]/60" />
+                        {t('crew_tag')}
+                    </p>
+                    <div role="group" aria-label={t('filters_label')} className="-mx-6 overflow-x-auto px-6 md:mx-0 md:px-0 [scrollbar-width:none]">
+                        <LayoutGroup id="team-filters">
+                            <div className="flex w-max gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] p-1.5">
+                                {AREAS.filter((a) => counts[a]).map((a) => {
+                                    const active = a === area;
+                                    return (
+                                        <button
+                                            key={a}
+                                            type="button"
+                                            aria-pressed={active}
+                                            onClick={() => setArea(a)}
+                                            className={cn(
+                                                'relative whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] md:text-[13px]',
+                                                active ? 'text-[#050505]' : 'text-white/60 hover:text-white',
+                                            )}
+                                        >
+                                            {active && (
+                                                <motion.span
+                                                    layoutId="team-filter-pill"
+                                                    className="absolute inset-0 rounded-full bg-[#a3e635]"
+                                                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                                />
+                                            )}
+                                            <span className="relative">
+                                                {t(`filters.${a}`)}
+                                                <span className={cn('ml-1.5 tabular-nums', active ? 'text-[#050505]/70' : 'text-white/50')}>{counts[a]}</span>
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </LayoutGroup>
+                    </div>
+                </div>
+
+                <MotionConfig reducedMotion="user">
+                    <motion.ul layout className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+                        <AnimatePresence mode="popLayout" initial={false}>
+                            {visible.map((m) => (
+                                <motion.li
+                                    key={m.id}
+                                    layout
+                                    initial={{ opacity: 0, scale: 0.94 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    exit={{ opacity: 0, scale: 0.94 }}
+                                    transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+                                >
+                                    <MemberCard member={m} alt={alt(m)} linkedinLabel={liLabel(m)} />
+                                </motion.li>
+                            ))}
+                            <motion.li key="join" layout transition={{ duration: DURATION.fast, ease: EASE_OUT }} className="col-span-2 sm:col-span-1">
+                                <JoinCard
+                                    title={t('join_title')}
+                                    subtitle={t('join_subtitle')}
+                                    cta={t('join_button')}
+                                    href={whatsappLink(t('join_whatsapp_msg'))}
+                                />
+                            </motion.li>
+                        </AnimatePresence>
+                    </motion.ul>
+                </MotionConfig>
+            </div>
+        </section>
     );
 }

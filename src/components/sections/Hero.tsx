@@ -1,11 +1,11 @@
 'use client';
 
-import { Fragment, useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, Variants, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { MapPin } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import EntranceWords from '@/src/components/motion/EntranceWords';
 import { EASE_OUT } from '@/src/components/motion/constants';
 
 /* ─── Text Slider ─── */
@@ -63,25 +63,6 @@ const glowPulse: Variants = {
         transition: { duration: 2, ease: "easeOut" }
     }
 };
-
-/* ─── Titular: palabras en máscara con entrada CSS ([data-hero-word]) ─── */
-function HeroWords({ text, className, pieceClassName, offset = 0 }: { text: string; className?: string; pieceClassName?: string; offset?: number }) {
-    const words = text.split(' ');
-    return (
-        <span className={className}>
-            {words.map((w, i) => (
-                <Fragment key={i}>
-                    <span className="reveal-mask">
-                        <span data-hero-word={offset + i} className={cn('inline-block', pieceClassName)}>
-                            {w}
-                        </span>
-                    </span>
-                    {i < words.length - 1 ? ' ' : null}
-                </Fragment>
-            ))}
-        </span>
-    );
-}
 
 /* ─── Floating Particles Component ─── */
 // Generador con semilla fija (mulberry32): servidor y cliente producen las mismas partículas
@@ -410,7 +391,7 @@ export default function Hero() {
                                 
                                 {/* Line 1 */}
                                 <div className="flex items-baseline gap-3 md:gap-6" aria-hidden="true">
-                                    <HeroWords
+                                    <EntranceWords
                                         text={t('title_line1')}
                                         className="text-[clamp(2.5rem,8vw,11.5rem)] leading-[0.85] font-bold tracking-[-0.04em] uppercase text-white"
                                     />
@@ -427,7 +408,7 @@ export default function Hero() {
                                 {/* Line 2 — Italic accent */}
                                 <div className="flex flex-col md:flex-row md:items-start md:justify-between w-full flex-wrap gap-4 md:gap-8" aria-hidden="true">
                                     <div className="flex items-start gap-2 md:gap-4 flex-wrap">
-                                        <HeroWords
+                                        <EntranceWords
                                             text={t('title_line2')}
                                             offset={t('title_line1').split(' ').length}
                                             className="text-[clamp(2.5rem,8vw,11.5rem)] leading-[0.85] font-bold tracking-[-0.04em] italic"

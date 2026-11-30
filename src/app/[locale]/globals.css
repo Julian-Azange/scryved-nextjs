@@ -121,6 +121,10 @@ html {
 @keyframes hero-item-in {
   from { opacity: 0; transform: translateY(20px); }
 }
+@keyframes scroll-hint {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(200%); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   [data-motion] {

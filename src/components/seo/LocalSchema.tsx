@@ -12,6 +12,8 @@ export default function LocalSchema() {
     const orgSchema = {
         "@context": "https://schema.org",
         "@type": "Organization",
+        // Mismo @id que AboutSchema: los buscadores unen ambos en una sola entidad.
+        "@id": `${SITE.url}/#organization`,
         "name": SITE.name,
         "legalName": SITE.legal.companyName,
         "taxID": SITE.legal.nit,

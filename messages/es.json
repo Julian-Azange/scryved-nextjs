@@ -72,7 +72,39 @@
     "vision": "Ser una marca tecnológica reconocida por convertir la complejidad en claridad y las ideas en soluciones que generan impacto. Queremos construir productos que perduren, marcas que inspiren confianza y tecnología capaz de mejorar la forma en que las personas trabajan, crean y crecen.",
     "mission_title": "Nuestra misión",
     "mission": "Descubrir oportunidades, diseñar soluciones y desarrollar tecnología que ayude a personas y empresas a avanzar con confianza hacia el futuro.",
-    "quote": "\"Construimos herramientas que impulsan negocios, conectan personas y hacen posible nuevas oportunidades.\""
+    "quote": "\"Construimos herramientas que impulsan negocios, conectan personas y hacen posible nuevas oportunidades.\"",
+    "meta_title": "Nosotros | Scryved — Estudio de software en Pitalito, Huila",
+    "meta_description": "Somos un estudio de tecnología en Pitalito, Huila, que diseña, desarrolla y construye soluciones digitales con propósito. Conoce nuestra filosofía y al equipo.",
+    "hero_title_1": "Diseñamos",
+    "hero_title_2": "con intención",
+    "location": "Pitalito, Huila · Colombia",
+    "scroll_hint": "Desliza",
+    "manifesto_tag": "Manifiesto",
+    "identity_tag": "Identidad",
+    "stats_tag": "En cifras",
+    "stats": [
+      {
+        "value": "14",
+        "label": "Personas en el equipo"
+      },
+      {
+        "value": "12",
+        "label": "Proyectos en línea"
+      },
+      {
+        "value": "2",
+        "label": "Países: Colombia y Perú"
+      }
+    ],
+    "work_tag": "Portafolio",
+    "work_title": "Trabajos que hablan por nosotros",
+    "work_cta": "Ver todos los proyectos",
+    "work_live": "En línea",
+    "cta_tag": "Siguiente paso",
+    "cta_title_1": "¿Construimos algo",
+    "cta_title_2": "juntos?",
+    "cta_subtitle": "Cuéntanos tu idea y la convertimos en un producto real.",
+    "cta_button": "Hablemos"
   },
   "Services": {
     "tag": "Nuestros Servicios",
@@ -339,69 +371,95 @@
         "id": "luis",
         "name": "Luis Montoya",
         "role": "Desarrollador Web Sr.",
-        "profession": "Ing. de Sistemas"
+        "profession": "Ing. de Sistemas",
+        "area": "web"
       },
       {
         "id": "juan",
         "name": "Juan Tobon",
         "role": "Desarrollador Móvil Sr.",
-        "profession": "Ing. de Sistemas"
+        "profession": "Ing. de Sistemas",
+        "area": "mobile"
       },
       {
         "id": "orlando",
         "name": "Orlando Daza",
         "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Ing. de Sistemas"
+        "profession": "Ing. de Sistemas",
+        "area": "fullstack"
       },
       {
         "id": "cristian",
         "name": "Cristian Aviles",
         "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Ing. de Sistemas"
+        "profession": "Ing. de Sistemas",
+        "area": "fullstack"
       },
       {
         "id": "felipe",
         "name": "Felipe Facundo",
         "role": "Desarrollador Backend Sr.",
-        "profession": "Ing. Electrónico"
+        "profession": "Ing. Electrónico",
+        "area": "backend"
       },
       {
         "id": "hector",
         "name": "Hector Estrada",
         "role": "Desarrollador Full Stack Sr.",
-        "profession": "Ing. Mecatrónico"
+        "profession": "Ing. Mecatrónico",
+        "area": "fullstack"
       },
       {
         "id": "andres",
         "name": "Andres Velez",
         "role": "Marketing Digital",
-        "profession": "Periodista"
+        "profession": "Periodista",
+        "area": "marketing"
       },
       {
         "id": "daniel",
         "name": "Daniel Murillo",
         "role": "Desarrollador Móvil Sr.",
-        "profession": "Ing. de Sistemas"
+        "profession": "Ing. de Sistemas",
+        "area": "mobile"
       },
       {
         "id": "alex",
         "name": "Alex Cotrino",
         "role": "Desarrollador Full Stack Sr.",
-        "profession": "Ing. Electrónico"
+        "profession": "Ing. Electrónico",
+        "area": "fullstack"
       },
       {
         "id": "nicolas",
         "name": "Nicolas Peñafiel",
         "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Tecnólogo"
+        "profession": "Tecnólogo",
+        "area": "fullstack"
       },
       {
         "id": "yamson",
         "name": "Yamson Calapzu",
         "role": "Experto Base de Datos",
-        "profession": "Ing. de Sistemas"
+        "profession": "Ing. de Sistemas",
+        "area": "data"
       }
-    ]
+    ],
+    "leadership_tag": "Liderazgo",
+    "crew_tag": "El equipo",
+    "filters_label": "Filtrar por área",
+    "filters": {
+      "all": "Todos",
+      "web": "Desarrollo web",
+      "mobile": "Móvil",
+      "fullstack": "Full stack",
+      "backend": "Backend",
+      "data": "Datos",
+      "marketing": "Marketing"
+    },
+    "linkedin_label": "LinkedIn de {name}",
+    "photo_alt": "{name}, {role} en Scryved",
+    "join_whatsapp_msg": "¡Hola Scryved! Me gustaría ser parte del equipo. Les cuento un poco sobre mí:"
   },
   "Gallery": {
     "tag": "Galería de Proyectos",
@@ -734,7 +792,8 @@
     "title": "Usamos Cookies",
     "description": "Utilizamos cookies para mejorar tu experiencia, analizar nuestro tráfico y personalizar el contenido.",
     "privacy_link": "Política de privacidad",
-    "accept": "Aceptar"
+    "accept": "Aceptar",
+    "close": "Cerrar aviso de cookies"
   },
   "Privacy": {
     "title": "Política de",

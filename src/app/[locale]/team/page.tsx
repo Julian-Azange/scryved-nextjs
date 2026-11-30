@@ -10,8 +10,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
     return {
         title: `Scryved | ${t('tag')}`,
+        description: t('subtitle'),
         alternates: {
             canonical: canonicalUrl,
+            languages: { es: `${baseUrl}/team`, en: `${baseUrl}/en/team`, 'x-default': `${baseUrl}/team` },
         },
         openGraph: {
             url: canonicalUrl,
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default function TeamPage() {
     return (
         <main className="min-h-screen pt-16" style={{ background: '#050505' }}>
-            <Team />
+            <Team standalone />
         </main>
     );
 }
