@@ -1,11 +1,15 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, useInView, Variants } from 'framer-motion';
 import { useRouter } from '@/src/i18n/routing';
-import maplibregl from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
+import { SITE, whatsappLink } from '@/src/lib/site';
+import RevealText from '@/src/components/motion/RevealText';
+import Magnetic from '@/src/components/motion/Magnetic';
+import { EASE_OUT } from '@/src/components/motion/constants';
+import Image from 'next/image';
+import ContactMap from '@/src/components/contact/ContactMap';
 
 /* ─── Animation Variants ─── */
 const fadeUp: Variants = {
@@ -13,7 +17,7 @@ const fadeUp: Variants = {
     visible: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
+        transition: { duration: 0.8, ease: EASE_OUT }
     }
 };
 
@@ -31,25 +35,6 @@ const contactStyles = `
     0%, 100% { transform: translate(0, 0) scale(1); }
     33% { transform: translate(-30px, 50px) scale(1.1); }
     66% { transform: translate(40px, -20px) scale(0.9); }
-}
-@keyframes scryved-pulse {
-    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.7); }
-    70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(163, 230, 53, 0); }
-    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(163, 230, 53, 0); }
-}
-@keyframes scryved-ring {
-    0% { opacity: 0.9; transform: scale(1); }
-    100% { opacity: 0; transform: scale(2.5); }
-}
-.scryved-marker-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 14px;
-    border: 2px solid #a3e635;
-    animation: scryved-ring 1.8s ease-out infinite;
-}
-.scryved-marker-ring-delay {
-    animation-delay: 0.9s;
 }
 .social-btn {
     display: flex;
@@ -107,86 +92,31 @@ const WhatsAppIcon = () => (
     </svg>
 );
 
+const TikTokIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#a3e635"/>
+    </svg>
+);
+
 export default function Contact() {
     const t = useTranslations('Contact');
     const sectionRef = useRef(null);
     const isInView = useInView(sectionRef, { once: true, amount: 0.1 });
     const router = useRouter();
 
-    const mapContainer = useRef<HTMLDivElement>(null);
-    const mapInstance = useRef<maplibregl.Map | null>(null);
-
-    useEffect(() => {
-        if (!mapContainer.current || mapInstance.current) return;
-
-        const lngLat: [number, number] = [-76.035523, 1.850530];
-
-        mapInstance.current = new maplibregl.Map({
-            container: mapContainer.current,
-            // Mapa colorido y vibrante — OpenFreeMap Bright (gratuito, sin API key)
-            style: 'https://tiles.openfreemap.org/styles/bright',
-            center: lngLat,
-            zoom: 15.5,
-            interactive: true,
-            pitch: 40
-        });
-
-        // Wrapper externo con efecto destello/pulso
-        const wrapper = document.createElement('div');
-        wrapper.style.position = 'relative';
-        wrapper.style.width = '52px';
-        wrapper.style.height = '52px';
-        wrapper.style.display = 'flex';
-        wrapper.style.alignItems = 'center';
-        wrapper.style.justifyContent = 'center';
-        wrapper.style.cursor = 'pointer';
-
-        // Anillo pulsante 1
-        const ring1 = document.createElement('div');
-        ring1.className = 'scryved-marker-ring';
-        wrapper.appendChild(ring1);
-
-        // Anillo pulsante 2 (con delay)
-        const ring2 = document.createElement('div');
-        ring2.className = 'scryved-marker-ring scryved-marker-ring-delay';
-        wrapper.appendChild(ring2);
-
-        // Icono de Scryved (imagen)
-        const iconEl = document.createElement('div');
-        iconEl.style.width = '48px';
-        iconEl.style.height = '48px';
-        iconEl.style.borderRadius = '14px';
-        iconEl.style.backgroundImage = 'url(/icon.png)';
-        iconEl.style.backgroundSize = 'cover';
-        iconEl.style.backgroundPosition = 'center';
-        iconEl.style.boxShadow = '0 8px 20px rgba(0,0,0,0.35), 0 0 0 3px #a3e635';
-        iconEl.style.animation = 'scryved-pulse 2.2s ease-out infinite';
-        iconEl.style.flexShrink = '0';
-        wrapper.appendChild(iconEl);
-
-        // Add Marker
-        const marker = new maplibregl.Marker({ element: wrapper, anchor: 'center' })
-            .setLngLat(lngLat)
-            .setPopup(
-                new maplibregl.Popup({ offset: 35, closeButton: false })
-                    .setHTML(`
-                        <div style="text-align:center; font-weight:700; font-family:monospace; font-size:13px; color:#1a1a1a; padding: 4px 8px;">
-                            📍 SCRYVED HQ
-                        </div>
-                    `)
-            )
-            .addTo(mapInstance.current);
-            
-        // Clean up on unmount
-        return () => {
-            mapInstance.current?.remove();
-            mapInstance.current = null;
-        };
-    }, []);
-
-    const handleSubmit = (e: React.FormEvent) => {
+    // El formulario no usa backend: arma el mensaje y abre WhatsApp listo para enviar.
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        // Aquí normalmente iría la lógica para enviar el formulario a un backend
+        const data = new FormData(e.currentTarget);
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const message = String(data.get('message') || '').trim();
+        const lines = [
+            t('form.wa_greeting', { name: name || '—' }),
+            message,
+            email ? `${t('form.fields.email')}: ${email}` : '',
+        ].filter(Boolean);
+        window.open(whatsappLink(lines.join('\n\n')), '_blank', 'noopener,noreferrer');
         router.push('/gracias');
     };
 
@@ -243,20 +173,20 @@ export default function Contact() {
                                     style={{ border: '1px solid rgba(163, 230, 53, 0.2)', background: 'rgba(163, 230, 53, 0.05)', color: '#a3e635' }}
                                 >
                                     <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#a3e635' }} />
-                                    {t('tag')}
+                                    <span className="text-lime-gradient">{t('tag')}</span>
                                 </motion.div>
 
                                 <motion.div variants={fadeUp} className="hidden md:flex flex-col items-end gap-1">
                                     <span className="text-[11px] font-mono tracking-widest uppercase" style={{ color: 'rgba(255,255,255,0.25)' }}>[06]</span>
-                                    <span className="text-[11px] font-mono tracking-widest" style={{ color: '#a3e635' }}>// CONTACTO</span>
+                                    <span className="text-lime-gradient text-[11px] font-mono tracking-widest" style={{ color: '#a3e635' }}>{'// CONTACTO'}</span>
                                 </motion.div>
                             </div>
 
                             {/* Massive Title */}
                             <motion.div variants={fadeUp} className="w-full overflow-hidden">
                                 <h2 className="text-[clamp(3.5rem,11vw,14rem)] font-bold tracking-tighter leading-[0.85] uppercase text-white">
-                                    {t('title').replace('.', '')}
-                                    <span className="text-[#a3e635] italic">.</span>
+                                    <RevealText text={t('title').replace('.', '')} />
+                                    <RevealText text="." delay={0.25} className="italic" pieceClassName="text-lime-gradient-display" />
                                 </h2>
                             </motion.div>
                         </div>
@@ -275,42 +205,48 @@ export default function Contact() {
 
                                 {/* ─── Social Links Block ─── */}
                                 <div className="flex flex-col gap-3">
-                                    <p className="text-[11px] font-mono tracking-[0.2em] uppercase mb-1" style={{ color: '#a3e635' }}>
-                                        Síguenos
+                                    <p className="text-lime-gradient text-[11px] font-mono tracking-[0.2em] uppercase mb-1" style={{ color: '#a3e635' }}>
+                                        {t('follow')}
                                     </p>
                                     
                                     <div className="flex flex-row gap-2 w-full">
-                                        <a href="https://facebook.com/scryved" target="_blank" rel="noopener noreferrer"
+                                        <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer"
                                            className="flex flex-1 items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 hover:bg-[#a3e635]/10 transition-all duration-300 text-white group">
                                             <FacebookIcon />
                                             <span className="text-xs font-medium text-white/50 group-hover:text-white transition-colors">Facebook</span>
                                         </a>
                                         
-                                        <a href="https://instagram.com/scryved" target="_blank" rel="noopener noreferrer"
+                                        <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer"
                                            className="flex flex-1 items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 hover:bg-[#a3e635]/10 transition-all duration-300 text-white group">
                                             <InstagramIcon />
                                             <span className="text-xs font-medium text-white/50 group-hover:text-white transition-colors">Instagram</span>
                                         </a>
                                         
-                                        <a href={`https://wa.me/${t('info.phone').replace(/\s+/g, '').replace('+', '')}`} target="_blank" rel="noopener noreferrer"
+                                        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
                                            className="flex flex-1 items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 hover:bg-[#a3e635]/10 transition-all duration-300 text-white group">
                                             <WhatsAppIcon />
                                             <span className="text-xs font-medium text-white/50 group-hover:text-white transition-colors">WhatsApp</span>
+                                        </a>
+
+                                        <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer"
+                                           className="flex flex-1 items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 hover:bg-[#a3e635]/10 transition-all duration-300 text-white group">
+                                            <TikTokIcon />
+                                            <span className="text-xs font-medium text-white/50 group-hover:text-white transition-colors">TikTok</span>
                                         </a>
                                     </div>
                                 </div>
 
                                 {/* ─── Map Container ─── */}
-                                <div className="w-full mt-2 rounded-3xl overflow-hidden border border-white/10 relative" style={{ height: '300px' }}>
-                                    <div ref={mapContainer} className="w-full h-full" />
-                                    <div className="absolute inset-0 pointer-events-none rounded-3xl shadow-[inset_0_0_30px_rgba(5,5,5,0.15)]" />
+                                <div className="w-full mt-2 relative">
+                                    {/* MapLibre con la identidad de la marca; se carga al acercarse la sección */}
+                                    <ContactMap className="h-[320px] md:h-[380px]" />
                                     
                                     {/* Scryved-branded Open in Maps Button */}
                                     <a 
                                         href="https://maps.app.goo.gl/9M1MGjUNMUoxy2ab9" 
                                         target="_blank" 
                                         rel="noopener noreferrer"
-                                        className="absolute top-3 right-3 z-10 flex items-center gap-2 hover:scale-105 active:scale-95 transition-all duration-200 group"
+                                        className="absolute top-3 right-3 z-[5] flex items-center gap-2 hover:scale-105 active:scale-95 transition-all duration-200 group"
                                         style={{
                                             background: 'rgba(5,5,5,0.85)',
                                             backdropFilter: 'blur(12px)',
@@ -321,9 +257,9 @@ export default function Contact() {
                                         }}
                                     >
                                         {/* Scryved mini logo */}
-                                        <img src="/icon.png" alt="S" style={{ width: 22, height: 22, borderRadius: 6, flexShrink: 0 }} />
+                                        <Image src="/icon.png" alt="S" width={22} height={22} style={{ borderRadius: 6, flexShrink: 0 }} />
                                         <div className="flex flex-col leading-none">
-                                            <span style={{ fontSize: 10, fontWeight: 800, color: '#a3e635', letterSpacing: '0.18em', fontFamily: 'monospace', textTransform: 'uppercase' }}>Scryved</span>
+                                            <span className="text-lime-gradient" style={{ fontSize: 10, fontWeight: 800, color: '#a3e635', letterSpacing: '0.18em', fontFamily: 'monospace', textTransform: 'uppercase' }}>Scryved</span>
                                             <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.5)', fontFamily: 'monospace', letterSpacing: '0.1em' }}>Ver en Maps →</span>
                                         </div>
                                     </a>
@@ -338,32 +274,40 @@ export default function Contact() {
                                     onSubmit={handleSubmit}
                                 >
                                     <div className="group">
-                                        <label className="block text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-2 text-[#a3e635]/80">{t('form.fields.name')}</label>
+                                        <label className="text-lime-gradient block text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-2 text-[#a3e635]/80">{t('form.fields.name')}</label>
                                         <input
                                             type="text"
-                                            placeholder="John Doe"
+                                            name="name"
+                                            required
+                                            autoComplete="name"
+                                            placeholder={t('form.placeholders.name')}
                                             className="w-full bg-transparent border-b border-white/10 pb-3 md:pb-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#a3e635] transition-colors text-base md:text-xl"
                                         />
                                     </div>
 
                                     <div className="group">
-                                        <label className="block text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-2 text-[#a3e635]/80">{t('form.fields.email')}</label>
+                                        <label className="text-lime-gradient block text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-2 text-[#a3e635]/80">{t('form.fields.email')}</label>
                                         <input
                                             type="email"
-                                            placeholder="john@empresa.com"
+                                            name="email"
+                                            autoComplete="email"
+                                            placeholder={t('form.placeholders.email')}
                                             className="w-full bg-transparent border-b border-white/10 pb-3 md:pb-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#a3e635] transition-colors text-base md:text-xl"
                                         />
                                     </div>
 
                                     <div className="group">
-                                        <label className="block text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-2 text-[#a3e635]/80">{t('form.fields.message')}</label>
+                                        <label className="text-lime-gradient block text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mb-2 text-[#a3e635]/80">{t('form.fields.message')}</label>
                                         <textarea
-                                            placeholder={t('subtitle')}
-                                            rows={1}
+                                            name="message"
+                                            required
+                                            placeholder={t('form.placeholders.message')}
+                                            rows={2}
                                             className="w-full bg-transparent border-b border-white/10 pb-3 md:pb-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#a3e635] transition-colors text-base md:text-xl resize-none"
                                         />
                                     </div>
 
+                                    <Magnetic strength={0.1} className="flex w-full">
                                     <button
                                         type="submit"
                                         className="group relative w-full overflow-hidden py-4 md:py-5 rounded-2xl font-bold tracking-wide text-sm md:text-base transition-all duration-300"
@@ -390,18 +334,20 @@ export default function Contact() {
                                     >
                                         {t('form.button')}
                                     </button>
+                                    </Magnetic>
+                                    <p className="text-xs text-white/35 -mt-2">{t('form.hint')}</p>
                                 </form>
 
                                 {/* Contact Details */}
                                 <div className="flex flex-col sm:flex-row gap-6 sm:gap-12 w-full max-w-xl">
                                     <div className="border-l-2 border-[#a3e635]/30 pl-4">
-                                        <h3 className="text-white/50 text-xs font-mono tracking-widest uppercase mb-1">Email</h3>
+                                        <h3 className="text-white/50 text-xs font-mono tracking-widest uppercase mb-1">{t('info.email_label')}</h3>
                                         <a href={`mailto:${t('info.email')}`} className="text-white font-medium hover:text-[#a3e635] transition-colors text-sm md:text-base">
                                             {t('info.email')}
                                         </a>
                                     </div>
                                     <div className="border-l-2 border-[#a3e635]/30 pl-4">
-                                        <h3 className="text-white/50 text-xs font-mono tracking-widest uppercase mb-1">Ubicación</h3>
+                                        <h3 className="text-white/50 text-xs font-mono tracking-widest uppercase mb-1">{t('info.location_label')}</h3>
                                         <p className="text-white font-medium text-sm md:text-base">{t('info.address')}</p>
                                     </div>
                                 </div>
