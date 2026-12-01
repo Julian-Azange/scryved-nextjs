@@ -84,17 +84,22 @@ const Navbar = () => {
                 initial={{ y: -100 }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                // Padding constante: al compactarse con el scroll solo cambian fondo y un transform del contenido
+                // (antes se animaba el padding, lo que movía el layout y sumaba CLS en todas las páginas).
                 className={cn(
-                    "fixed w-full z-50 transition-all duration-500 text-white",
-                    isOpen 
-                        ? 'bg-transparent py-6 md:py-8'
-                        : scrolled
-                            ? 'bg-[#050505]/40 backdrop-blur-xl py-4 shadow-2xl border-b border-white/5'
-                            : 'bg-transparent py-6 md:py-8'
+                    "fixed w-full z-50 py-4 transition-[background-color,box-shadow,border-color] duration-500 text-white",
+                    !isOpen && scrolled
+                        ? 'bg-[#050505]/40 backdrop-blur-xl shadow-2xl border-b border-white/5'
+                        : 'bg-transparent border-b border-transparent'
                 )}
             >
                 {/* Mismos paddings y max-width que el Hero */}
-                <div className="w-full relative flex justify-between items-center px-6 md:px-12 lg:px-16 xl:px-20 2xl:px-28 mx-auto max-w-[1920px]">
+                <div
+                    className={cn(
+                        "w-full relative flex justify-between items-center px-6 md:px-12 lg:px-16 xl:px-20 2xl:px-28 mx-auto max-w-[1920px] transition-transform duration-500",
+                        isOpen || !scrolled ? 'translate-y-2 md:translate-y-4' : 'translate-y-0'
+                    )}
+                >
 
                     {/* LOGO */}
                     <Link href="/" className="relative z-50 flex items-center">
