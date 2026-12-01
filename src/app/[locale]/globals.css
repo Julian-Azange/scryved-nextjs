@@ -274,39 +274,37 @@ html {
 }
 @keyframes disclosure-in { from { opacity: 0; transform: translateY(6px); } }
 
-/* Misión: código → interfaz (ciclo de 7 s) */
-.mv-code-line, .mv-ui-block, .mv-wave { transform-box: fill-box; }
-.mv-code-line { transform-origin: left center; }
-.mv-ui-block { opacity: 0.12; }
-.mv[data-live="true"] .mv-code-line { animation: mv-type 7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.12s) infinite; }
-.mv[data-live="true"] .mv-ui-block { animation: mv-build 7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.15s) infinite; }
-.mv[data-live="true"] .mv-arrow { animation: mv-arrow 7s ease-in-out infinite; }
-@keyframes mv-type {
-  0% { transform: scaleX(0); opacity: 0.9; }
-  25%, 55% { transform: scaleX(1); opacity: 0.9; }
-  70%, 100% { transform: scaleX(1); opacity: 0.25; }
+/* Misión y visión (editorial): palabras que se encienden con el scroll, descripción con fade,
+ * ilustraciones de línea que se dibujan una vez. Sin JS o con reduced motion: todo visible y estático. */
+.mv2-word[data-key] {
+  color: #a3e635;
+  background-image: linear-gradient(160deg, #b9f25c 0%, #a3e635 45%, #5f9a17 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.06em;
+  margin-right: -0.06em;
 }
-@keyframes mv-build {
-  0%, 42% { opacity: 0.12; transform: translateY(6px); }
-  58%, 92% { opacity: 1; transform: none; }
-  100% { opacity: 0.12; transform: translateY(6px); }
-}
-@keyframes mv-arrow {
-  0%, 35% { opacity: 0.2; transform: translateX(-4px); }
-  45%, 90% { opacity: 1; transform: none; }
-  100% { opacity: 0.2; }
-}
-/* Visión: ondas que se expanden desde el horizonte */
-.mv-wave { transform-origin: center; opacity: 0; }
-.mv[data-live="true"] .mv-wave { animation: mv-wave 6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 1.5s) infinite; }
-@keyframes mv-wave {
-  0% { transform: scale(0.35); opacity: 0.9; }
-  100% { transform: scale(2.3); opacity: 0; }
-}
+/* Gris "apagado" con contraste ≥ 3:1 (texto grande, WCAG AA) */
+.mv2-root[data-scroll="on"] .mv2-word { color: #6b6f6b; transition: color 0.45s ease, -webkit-text-fill-color 0.45s ease; }
+.mv2-root[data-scroll="on"] .mv2-word[data-key]:not([data-on]) { -webkit-text-fill-color: #6b6f6b; }
+.mv2-root[data-scroll="on"] .mv2-word[data-on]:not([data-key]) { color: #fff; }
+.mv2-fade { transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.mv2-root[data-scroll="on"] .mv2:not([data-inview="true"]) .mv2-fade { opacity: 0; transform: translateY(10px); }
+.mv2-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.mv2-sun, .mv2-pulse { transform-box: fill-box; transform-origin: center; }
+.mv2-root[data-scroll="on"] .mv2:not([data-inview="true"]) .mv2-draw { stroke-dashoffset: 1; }
+.mv2-root[data-scroll="on"] .mv2:not([data-inview="true"]) .mv2-sun { transform: translateY(42px); }
+.mv2-root[data-scroll="on"] .mv2[data-inview="true"] .mv2-draw { animation: mv2-draw 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.mv2-root[data-scroll="on"] .mv2[data-inview="true"] .mv2-draw--late { animation-delay: 0.9s; }
+.mv2-root[data-scroll="on"] .mv2[data-inview="true"] .mv2-sun { animation: mv2-sun 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+.mv2[data-live="true"] .mv2-pulse { animation: mv2-pulse 2.4s ease-out infinite; }
+.mv2-pulse { opacity: 0; }
+@keyframes mv2-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mv2-sun { from { transform: translateY(42px); } to { transform: none; } }
+@keyframes mv2-pulse { 0% { opacity: 0.8; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.6); } }
 @media (prefers-reduced-motion: reduce) {
-  .mv-code-line, .mv-arrow { animation: none !important; opacity: 0.9; transform: none; }
-  .mv-ui-block { animation: none !important; opacity: 1; transform: none; }
-  .mv-wave { animation: none !important; opacity: 0.35; transform: scale(calc(0.8 + var(--i) * 0.45)); }
+  .mv2-pulse { animation: none !important; opacity: 0.5; transform: none; }
 }
 
 /* Bento "Lo que somos": borde con degradado verde, profundidad y spotlight */

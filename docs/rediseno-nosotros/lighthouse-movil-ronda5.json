@@ -1,0 +1,46 @@
+{
+  "home antes": {
+    "runs": 9,
+    "perf_median": 46,
+    "perf_mean": 46.4,
+    "perf_all": "46,44,46,42,49,49,50,45,47",
+    "a11y": 95,
+    "LCP": 6145,
+    "LCPobs": 1512,
+    "TBT": 973,
+    "CLS": 0
+  },
+  "home despues": {
+    "runs": 9,
+    "perf_median": 46,
+    "perf_mean": 46.8,
+    "perf_all": "43,45,41,49,55,47,46,46,49",
+    "a11y": 95,
+    "LCP": 6125,
+    "LCPobs": 1562,
+    "TBT": 960,
+    "CLS": 0
+  },
+  "about antes": {
+    "runs": 9,
+    "perf_median": 52,
+    "perf_mean": 53.2,
+    "perf_all": "50,50,56,50,52,52,60,55,54",
+    "a11y": 100,
+    "LCP": 5922,
+    "LCPobs": 1083,
+    "TBT": 730,
+    "CLS": 0
+  },
+  "about despues": {
+    "runs": 9,
+    "perf_median": 55,
+    "perf_mean": 53.1,
+    "perf_all": "51,48,55,54,58,56,55,57,44",
+    "a11y": 100,
+    "LCP": 6021,
+    "LCPobs": 1143,
+    "TBT": 637,
+    "CLS": 0
+  }
+}

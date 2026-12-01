@@ -1,155 +1,192 @@
+'use client';
+
+import { Fragment, useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import AnimScope from '@/src/components/motion/AnimScope';
-import Disclosure from '@/src/components/about/Disclosure';
-import { cn } from '@/src/lib/utils';
 
 /**
- * Misión y visión: dos tarjetas con ilustración animada (SVG + CSS en globals.css, bloque .mv),
- * titular de una frase, texto recortado a 2 líneas y "Ver más" con el texto completo (el de siempre).
+ * Misión y visión sin tarjetas (estilo editorial):
+ * - Columna izquierda (sticky en escritorio): número grande verde ("01"/"02") + etiqueta mono.
+ * - Titular grande que se enciende PALABRA POR PALABRA con el scroll (gris → blanco); la última palabra
+ *   ("avanzar." / "claridad.") termina en verde.
+ * - Descripción completa en gris pequeño que aparece con fade; ilustración de líneas finas que se dibuja
+ *   una sola vez al entrar (misión: línea que avanza hacia una flecha con un origen que late; visión:
+ *   horizonte con un sol de contorno que sale y líneas de perspectiva).
+ * - Separador fino con un punto verde que se desplaza según el scroll.
+ * Rendimiento: UN listener de scroll pasivo + requestAnimationFrame que escribe atributos/transform en el
+ * DOM (sin re-render, sin animar layout). Reduced motion: todo encendido y estático (CSS, bloque .mv2).
  */
 
-/** Misión: líneas de código que se convierten en una interfaz. */
-function CodeToUI() {
-    const lines = [
-        { x: 0, w: 62 },
-        { x: 12, w: 88 },
-        { x: 12, w: 54 },
-        { x: 24, w: 70 },
-        { x: 12, w: 40 },
-        { x: 0, w: 30 },
-    ];
+function Headline({ text, id }: { text: string; id: string }) {
+    const words = text.split(' ');
     return (
-        <svg viewBox="0 0 260 150" className="h-full w-full" aria-hidden="true">
-            {/* Código */}
-            <g className="mv-code" transform="translate(16 22)">
-                {lines.map((l, i) => (
-                    <g key={i} transform={`translate(${l.x} ${i * 18})`} style={{ ['--i' as string]: i }}>
-                        <rect width="8" height="7" rx="2" fill="#050505" opacity="0.35" />
-                        <rect x="12" width={l.w} height="7" rx="3.5" fill="#050505" className="mv-code-line" />
-                    </g>
-                ))}
-            </g>
-            {/* Flecha */}
-            <path d="M128 75 h18 m-6 -6 l6 6 l-6 6" fill="none" stroke="#050505" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mv-arrow" />
-            {/* Interfaz */}
-            <g className="mv-ui" transform="translate(158 18)">
-                <rect width="88" height="114" rx="10" fill="none" stroke="#050505" strokeWidth="2" />
-                <rect x="0" y="0" width="88" height="16" rx="8" fill="#050505" opacity="0.15" />
-                <circle cx="10" cy="8" r="2.5" fill="#050505" />
-                <circle cx="18" cy="8" r="2.5" fill="#050505" opacity="0.6" />
-                <rect x="10" y="26" width="68" height="30" rx="5" fill="#050505" className="mv-ui-block" style={{ ['--i' as string]: 0 }} />
-                <rect x="10" y="64" width="44" height="6" rx="3" fill="#050505" className="mv-ui-block" style={{ ['--i' as string]: 1 }} />
-                <rect x="10" y="76" width="60" height="6" rx="3" fill="#050505" opacity="0.5" className="mv-ui-block" style={{ ['--i' as string]: 2 }} />
-                <rect x="10" y="92" width="34" height="12" rx="6" fill="#050505" className="mv-ui-block" style={{ ['--i' as string]: 3 }} />
-            </g>
+        <h2 id={id} data-mv-headline className="text-[clamp(2rem,5.4vw,5.25rem)] font-bold leading-[1.02] tracking-[-0.035em]">
+            {words.map((w, i) => (
+                <Fragment key={i}>
+                    <span className="mv2-word" data-key={i === words.length - 1 ? '' : undefined}>
+                        {w}
+                    </span>
+                    {i < words.length - 1 ? ' ' : null}
+                </Fragment>
+            ))}
+        </h2>
+    );
+}
+
+/** Misión: línea que avanza y termina en flecha; punto de origen que late. */
+function MissionLine() {
+    return (
+        <svg viewBox="0 0 320 120" className="h-auto w-full max-w-[320px]" aria-hidden="true">
+            <circle cx="18" cy="72" r="10" className="mv2-pulse" fill="none" stroke="#a3e635" strokeWidth="1" />
+            <circle cx="18" cy="72" r="3.5" fill="#a3e635" />
+            <path d="M18 72 C 80 72, 96 30, 156 38 S 236 82, 292 56" fill="none" stroke="#a3e635" strokeWidth="1.25" strokeLinecap="round" pathLength={1} className="mv2-draw" />
+            <path d="M279 50 L293 56 L283 67" fill="none" stroke="#a3e635" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="mv2-draw mv2-draw--late" />
         </svg>
     );
 }
 
-/** Visión: un horizonte con ondas que se expanden y una cuadrícula en perspectiva. */
-function Horizon() {
+/** Visión: horizonte, sol de contorno que sale y líneas de perspectiva tenues. */
+function HorizonLine() {
     return (
-        <svg viewBox="0 0 260 150" className="h-full w-full" aria-hidden="true">
+        <svg viewBox="0 0 320 120" className="h-auto w-full max-w-[320px]" aria-hidden="true">
             <defs>
-                <linearGradient id="mv-sky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="rgba(163,230,53,0)" />
-                    <stop offset="100%" stopColor="rgba(163,230,53,0.18)" />
-                </linearGradient>
-                <clipPath id="mv-clip">
-                    <rect width="260" height="96" />
+                <clipPath id="mv2-sky">
+                    <rect x="0" y="0" width="320" height="80" />
                 </clipPath>
             </defs>
-            <rect width="260" height="96" fill="url(#mv-sky)" />
-            <g clipPath="url(#mv-clip)" fill="none" stroke="#a3e635">
-                {[0, 1, 2, 3].map((i) => (
-                    <circle key={i} cx="130" cy="96" r="60" strokeWidth="1.2" className="mv-wave" style={{ ['--i' as string]: i }} />
-                ))}
-                <circle cx="130" cy="96" r="22" fill="#a3e635" stroke="none" opacity="0.9" />
-            </g>
-            <line x1="0" y1="96" x2="260" y2="96" stroke="#a3e635" strokeWidth="1.5" />
-            {/* Cuadrícula en perspectiva */}
-            <g stroke="rgba(163,230,53,0.35)" strokeWidth="1" className="mv-grid">
-                {[-120, -70, -30, 0, 30, 70, 120].map((d) => (
-                    <line key={d} x1={130 + d * 0.2} y1="96" x2={130 + d * 1.6} y2="150" />
-                ))}
-                {[104, 114, 128, 146].map((y) => (
-                    <line key={y} x1="0" y1={y} x2="260" y2={y} />
+            <g stroke="rgba(163,230,53,0.28)" strokeWidth="1" fill="none">
+                {[-150, -90, -40, 0, 40, 90, 150].map((d) => (
+                    <line key={d} x1={160 + d * 0.15} y1="80" x2={160 + d * 1.1} y2="120" pathLength={1} className="mv2-draw mv2-draw--late" />
                 ))}
             </g>
+            <g clipPath="url(#mv2-sky)">
+                <circle cx="160" cy="80" r="30" fill="none" stroke="#a3e635" strokeWidth="1.25" className="mv2-sun" />
+            </g>
+            <line x1="8" y1="80" x2="312" y2="80" stroke="#a3e635" strokeWidth="1.25" strokeLinecap="round" pathLength={1} className="mv2-draw" />
         </svg>
     );
 }
 
-function Card({
-    variant,
-    kicker,
+function Row({
+    n,
+    label,
     headline,
     body,
-    more,
-    less,
-    illustration,
+    art,
+    hid,
 }: {
-    variant: 'solid' | 'glass';
-    kicker: string;
+    n: string;
+    label: string;
     headline: string;
     body: string;
-    more: string;
-    less: string;
-    illustration: React.ReactNode;
+    art: React.ReactNode;
+    hid: string;
 }) {
-    const solid = variant === 'solid';
     return (
-        <article
-            className={cn(
-                'relative isolate flex flex-col overflow-hidden rounded-[1.75rem] p-6 md:p-8',
-                solid ? 'bg-[#a3e635] text-[#050505]' : 'border border-white/[0.08] bg-[#0b0d0b] text-white',
-            )}
-        >
-            <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-0 h-px"
-                style={{ background: solid ? 'linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent)' : 'linear-gradient(90deg, transparent, rgba(163,230,53,0.7), transparent)' }}
-            />
-            <AnimScope className={cn('mv mb-6 aspect-[26/15] w-full overflow-hidden rounded-2xl', solid ? 'bg-[#050505]/[0.06]' : 'bg-[#a3e635]/[0.04]')}>
-                {illustration}
-            </AnimScope>
-            <p className={cn('mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.25em]', solid ? 'text-[#050505]/75' : 'text-[#a3e635]')}>{kicker}</p>
-            <h2 className="mb-3 text-[clamp(1.5rem,2.4vw,2.1rem)] font-bold leading-[1.05] tracking-tight">{headline}</h2>
-            <Disclosure
-                openLabel={more}
-                closeLabel={less}
-                buttonClassName={solid ? 'text-[#050505] focus-visible:outline-[#050505]' : undefined}
-                preview={<p className={cn('line-clamp-2 text-[15px] leading-relaxed', solid ? 'text-[#050505]/80' : 'text-white/70')}>{body}</p>}
-            >
-                <p className={cn('text-[15px] leading-relaxed', solid ? 'text-[#050505]/85' : 'text-white/75')}>{body}</p>
-            </Disclosure>
-        </article>
+        <AnimScope as="article" aria-labelledby={hid} className="mv2 grid gap-6 lg:grid-cols-12 lg:gap-10">
+            {/* Número + etiqueta: en línea en móvil, columna sticky en escritorio */}
+            <div className="lg:col-span-3">
+                <div className="flex items-baseline gap-4 lg:sticky lg:top-28 lg:block">
+                    <p aria-hidden="true" className="text-lime-gradient text-[clamp(2.75rem,6vw,6rem)] font-bold leading-none tracking-tighter">
+                        {n}
+                    </p>
+                    <p className="mt-0 font-mono text-[11px] uppercase tracking-[0.3em] text-white/60 lg:mt-4">{label}</p>
+                </div>
+            </div>
+            <div className="lg:col-span-9">
+                <Headline text={headline} id={hid} />
+                <div className="mt-8 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:gap-12">
+                    <p className="mv2-fade max-w-xl text-[15px] leading-relaxed text-white/60 md:text-base">{body}</p>
+                    <div className="mv2-art">{art}</div>
+                </div>
+            </div>
+        </AnimScope>
     );
 }
 
 export default function MissionVision() {
     const t = useTranslations('About');
+    const rootRef = useRef<HTMLElement>(null);
+    const dotRef = useRef<HTMLSpanElement>(null);
+    const trackRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!root) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // CSS lo deja todo encendido
+
+        const headlines = Array.from(root.querySelectorAll<HTMLElement>('[data-mv-headline]')).map((h) => ({
+            el: h,
+            words: Array.from(h.querySelectorAll<HTMLElement>('.mv2-word')),
+            lit: -1,
+        }));
+        let trackWidth = trackRef.current?.offsetWidth ?? 0;
+        let raf = 0;
+
+        const update = () => {
+            raf = 0;
+            const vh = window.innerHeight;
+            for (const h of headlines) {
+                const r = h.el.getBoundingClientRect();
+                // Se enciende entre que el titular entra al 85 % de la pantalla y llega al 40 %
+                const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.45 + r.height * 0.5)));
+                const lit = Math.round(p * h.words.length);
+                if (lit !== h.lit) {
+                    h.words.forEach((w, i) => (i < lit ? w.setAttribute('data-on', '') : w.removeAttribute('data-on')));
+                    h.lit = lit;
+                }
+            }
+            // Punto del separador: progreso de toda la sección
+            const s = root.getBoundingClientRect();
+            const sp = Math.min(1, Math.max(0, (vh * 0.8 - s.top) / (s.height + vh * 0.2)));
+            if (dotRef.current) dotRef.current.style.transform = `translate3d(${(sp * Math.max(0, trackWidth - 10)).toFixed(1)}px,0,0)`;
+        };
+        const onScroll = () => {
+            if (!raf) raf = requestAnimationFrame(update);
+        };
+        const onResize = () => {
+            trackWidth = trackRef.current?.offsetWidth ?? 0;
+            onScroll();
+        };
+
+        root.dataset.scroll = 'on'; // activa el gris inicial solo con JS (sin JS el texto queda legible en blanco)
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onResize, { passive: true });
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onResize);
+        };
+    }, []);
+
     return (
-        <section className="relative py-16 md:py-24">
-            <div className="mx-auto grid w-full max-w-[1920px] gap-5 px-6 md:grid-cols-2 md:px-12 lg:px-16 xl:px-20 2xl:px-28">
-                <Card
-                    variant="solid"
-                    kicker={t('mission_title')}
-                    headline={t('mission_headline')}
-                    body={t('mission')}
-                    more={t('see_more')}
-                    less={t('see_less')}
-                    illustration={<CodeToUI />}
-                />
-                <Card
-                    variant="glass"
-                    kicker={t('vision_title')}
-                    headline={t('vision_headline')}
-                    body={t('vision')}
-                    more={t('see_more')}
-                    less={t('see_less')}
-                    illustration={<Horizon />}
-                />
+        <section ref={rootRef} className="mv2-root relative py-20 md:py-32">
+            {/* Cuadrícula muy sutil que se desvanece */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                    backgroundImage:
+                        'linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px)',
+                    backgroundSize: '64px 64px',
+                    WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 50%, #000 15%, transparent 75%)',
+                    maskImage: 'radial-gradient(ellipse 75% 65% at 50% 50%, #000 15%, transparent 75%)',
+                }}
+            />
+            <div className="relative mx-auto w-full max-w-[1920px] px-6 md:px-12 lg:px-16 xl:px-20 2xl:px-28">
+                <Row n="01" label={t('mission_title')} headline={t('mission_headline')} body={t('mission')} art={<MissionLine />} hid="mv2-mision" />
+
+                {/* Separador con punto verde que avanza con el scroll */}
+                <div ref={trackRef} aria-hidden="true" className="relative my-16 h-px bg-white/10 md:my-24">
+                    <span
+                        ref={dotRef}
+                        className="absolute -top-[4.5px] left-0 h-2.5 w-2.5 rounded-full bg-[#a3e635]"
+                        style={{ boxShadow: '0 0 12px 2px rgba(163,230,53,0.7)' }}
+                    />
+                </div>
+
+                <Row n="02" label={t('vision_title')} headline={t('vision_headline')} body={t('vision')} art={<HorizonLine />} hid="mv2-vision" />
             </div>
         </section>
     );
