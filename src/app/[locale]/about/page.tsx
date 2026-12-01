@@ -1,12 +1,13 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import AboutHero from '@/src/components/about/AboutHero';
-import Identity from '@/src/components/about/Identity';
+import MissionVision from '@/src/components/about/MissionVision';
+import ValuesBento from '@/src/components/about/ValuesBento';
+import AllySection from '@/src/components/about/AllySection';
 import AboutStats from '@/src/components/about/AboutStats';
 import AboutWork from '@/src/components/about/AboutWork';
 import AboutCTA from '@/src/components/about/AboutCTA';
 import AboutSchema from '@/src/components/seo/AboutSchema';
-import Manifesto from '@/src/components/about/Manifesto';
 import Team from '@/src/components/sections/Team';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,9 +32,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     };
 }
 
-// La frase del manifiesto que se pinta en verde (la última: "…diseñada con intención").
-const MANIFESTO_HIGHLIGHT = 6;
-
 export default function AboutPage() {
     const t = useTranslations('About');
     const locale = useLocale();
@@ -42,10 +40,15 @@ export default function AboutPage() {
         <main className="relative overflow-hidden text-white" style={{ background: '#050505' }}>
             <AboutSchema locale={locale} title={t('meta_title')} description={t('meta_description')} />
             <AboutHero />
-            <Manifesto sentences={t.raw('philosophy') as string[]} tag={t('manifesto_tag')} highlightIndex={MANIFESTO_HIGHLIGHT} />
-            <Identity />
             <AboutStats />
-            <Team />
+            <MissionVision />
+            <ValuesBento
+                tag={t('values_tag')}
+                title={t('what_we_are_title')}
+                lead={(t.raw('what_we_are') as string[])[1]}
+                values={t.raw('values') as { id: string; title: string; line: string }[]}
+            />
+            <Team afterLeaders={<AllySection />} />
             <AboutWork />
             <AboutCTA />
         </main>

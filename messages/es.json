@@ -79,17 +79,18 @@
     "hero_title_2": "con intención",
     "location": "Pitalito, Huila · Colombia",
     "scroll_hint": "Desliza",
-    "manifesto_tag": "Manifiesto",
-    "identity_tag": "Identidad",
-    "stats_tag": "En cifras",
     "stats": [
       {
-        "value": "14",
-        "label": "Personas en el equipo"
+        "value": "5",
+        "label": "Productos en producción"
       },
       {
         "value": "12",
         "label": "Proyectos en línea"
+      },
+      {
+        "value": "14",
+        "label": "Personas en el equipo"
       },
       {
         "value": "2",
@@ -104,7 +105,46 @@
     "cta_title_1": "¿Construimos algo",
     "cta_title_2": "juntos?",
     "cta_subtitle": "Cuéntanos tu idea y la convertimos en un producto real.",
-    "cta_button": "Hablemos"
+    "cta_button": "Hablemos",
+    "story_open": "Leer nuestra historia",
+    "story_close": "Ocultar historia",
+    "graph_title": "De Pitalito al mundo",
+    "graph_center": "Scryved · Pitalito, Huila",
+    "graph_hint": "Toca o pasa el cursor sobre un proyecto",
+    "graph_cta": "Ver en el portafolio",
+    "graph_label": "Mapa de proyectos en producción conectados con Scryved en Pitalito, Huila",
+    "mission_headline": "Tecnología que te ayuda a avanzar.",
+    "vision_headline": "Convertir la complejidad en claridad.",
+    "see_more": "Ver más",
+    "see_less": "Ver menos",
+    "values_tag": "Cómo trabajamos",
+    "values": [
+      {
+        "id": "strategy",
+        "title": "Estrategia",
+        "line": "Entendemos el problema antes de escribir código."
+      },
+      {
+        "id": "design",
+        "title": "Diseño con intención",
+        "line": "Cada solución se diseña para su contexto, nunca genérica."
+      },
+      {
+        "id": "engineering",
+        "title": "Ingeniería",
+        "line": "Productos escalables, intuitivos y sostenibles."
+      },
+      {
+        "id": "together",
+        "title": "Junto a ti",
+        "line": "Con empresas, emprendedores y organizaciones."
+      },
+      {
+        "id": "impact",
+        "title": "Impacto real",
+        "line": "Herramientas que impulsan negocios y conectan personas."
+      }
+    ]
   },
   "Services": {
     "tag": "Nuestros Servicios",
@@ -350,99 +390,85 @@
         "id": "fabian",
         "name": "Fabian Ramos",
         "role": "CO-CEO",
-        "profession": "Ing. de Software",
-        "linkedin": "https://www.linkedin.com/in/fabian-ramos-dev"
+        "profession": "Ing. de Software"
       },
       {
         "id": "julian",
         "name": "Julian Palomares",
         "role": "CEO & Fundador",
-        "profession": "Ing. de Sistemas",
-        "linkedin": "https://www.linkedin.com/in/julianazange"
+        "profession": "Ing. de Sistemas"
       },
       {
         "id": "tobias",
         "name": "Tobias Lozano",
         "role": "CTO",
-        "profession": "Ing. Electrónico",
-        "linkedin": "https://www.linkedin.com/in/tobias-lozano-florez"
+        "profession": "Ing. Electrónico"
       },
       {
         "id": "luis",
         "name": "Luis Montoya",
         "role": "Desarrollador Web Sr.",
-        "profession": "Ing. de Sistemas",
-        "area": "web"
+        "profession": "Ing. de Sistemas"
       },
       {
         "id": "juan",
         "name": "Juan Tobon",
         "role": "Desarrollador Móvil Sr.",
-        "profession": "Ing. de Sistemas",
-        "area": "mobile"
+        "profession": "Ing. de Sistemas"
       },
       {
         "id": "orlando",
         "name": "Orlando Daza",
         "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Ing. de Sistemas",
-        "area": "fullstack"
+        "profession": "Ing. de Sistemas"
       },
       {
         "id": "cristian",
         "name": "Cristian Aviles",
         "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Ing. de Sistemas",
-        "area": "fullstack"
+        "profession": "Ing. de Sistemas"
       },
       {
         "id": "felipe",
         "name": "Felipe Facundo",
         "role": "Desarrollador Backend Sr.",
-        "profession": "Ing. Electrónico",
-        "area": "backend"
+        "profession": "Ing. Electrónico"
       },
       {
         "id": "hector",
         "name": "Hector Estrada",
         "role": "Desarrollador Full Stack Sr.",
-        "profession": "Ing. Mecatrónico",
-        "area": "fullstack"
+        "profession": "Ing. Mecatrónico"
       },
       {
         "id": "andres",
         "name": "Andres Velez",
         "role": "Marketing Digital",
-        "profession": "Periodista",
-        "area": "marketing"
+        "profession": "Periodista"
       },
       {
         "id": "daniel",
         "name": "Daniel Murillo",
         "role": "Desarrollador Móvil Sr.",
-        "profession": "Ing. de Sistemas",
-        "area": "mobile"
+        "profession": "Ing. de Sistemas"
       },
       {
         "id": "alex",
         "name": "Alex Cotrino",
         "role": "Desarrollador Full Stack Sr.",
-        "profession": "Ing. Electrónico",
-        "area": "fullstack"
+        "profession": "Ing. Electrónico"
       },
       {
         "id": "nicolas",
         "name": "Nicolas Peñafiel",
         "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Tecnólogo",
-        "area": "fullstack"
+        "profession": "Tecnólogo"
       },
       {
         "id": "yamson",
         "name": "Yamson Calapzu",
         "role": "Experto Base de Datos",
-        "profession": "Ing. de Sistemas",
-        "area": "data"
+        "profession": "Ing. de Sistemas"
       }
     ],
     "leadership_tag": "Liderazgo",
@@ -457,9 +483,18 @@
       "data": "Datos",
       "marketing": "Marketing"
     },
-    "linkedin_label": "LinkedIn de {name}",
     "photo_alt": "{name}, {role} en Scryved",
-    "join_whatsapp_msg": "¡Hola Scryved! Me gustaría ser parte del equipo. Les cuento un poco sobre mí:"
+    "join_whatsapp_msg": "¡Hola Scryved! Me gustaría ser parte del equipo. Les cuento un poco sobre mí:",
+    "details_open": "Ver detalles de {name}",
+    "details_close": "Ocultar detalles de {name}",
+    "link_labels": {
+      "linkedin": "LinkedIn de {name}",
+      "github": "GitHub de {name}",
+      "instagram": "Instagram de {name}",
+      "website": "Sitio web de {name}",
+      "whatsapp": "WhatsApp de {name}",
+      "email": "Correo de {name}"
+    }
   },
   "Gallery": {
     "tag": "Galería de Proyectos",
@@ -867,5 +902,17 @@
     "description": "Abrimos WhatsApp con tu mensaje listo. Solo toca enviar y te respondemos lo antes posible. Si no se abrió, usa el botón de WhatsApp de la página.",
     "back_home": "Volver al Inicio",
     "view_portfolio": "Ver nuestro Portafolio"
+  },
+  "Ally": {
+    "tag": "Aliado estratégico",
+    "name": "Geo Amazonía S.A.S.",
+    "descriptor": "Construcción, topografía y geotecnia · Florencia, Caquetá",
+    "line": "Nos acompaña desde la fundación de Scryved como aliado estratégico.",
+    "facebook": "Facebook",
+    "whatsapp": "WhatsApp",
+    "website": "Visitar sitio web",
+    "facebook_label": "Geo Amazonía en Facebook (se abre en una pestaña nueva)",
+    "whatsapp_label": "Escribir a Geo Amazonía por WhatsApp (se abre en una pestaña nueva)",
+    "website_label": "Sitio web de Geo Amazonía (se abre en una pestaña nueva)"
   }
 }

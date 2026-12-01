@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { EASE_IN_OUT, EASE_OUT } from '@/src/components/motion/constants';
 import { HERO_ENTRANCE_CSS, HERO_ENTRANCE_ID, markIntroDone } from '@/src/components/motion/intro';
+import { S_HALF, S_ROTATE } from '@/src/components/brand/sMark';
 
 /**
  * Loader de entrada minimalista (~3.5 s, solo la primera visita de la sesión).
@@ -36,9 +37,6 @@ const DECRYPT_START = 1000;
 const DECRYPT_STEP = 165; // ms entre letras resueltas
 const SCRAMBLE_MS = 60;
 
-// Mitad superior de la "S" (trazada sobre ICONO.png, 927×1312). La inferior es la misma rotada 180°.
-const S_HALF =
-    'M137 127 L660 438 L912 161 C790 40 640 0 490 0 C250 0 0 150 0 390 C0 600 110 730 267 872 L413 711 C250 520 137 350 137 127 Z';
 
 // Corre durante el parseo: si ya se vio la intro en esta sesión, oculta el overlay y arranca
 // la entrada CSS del Hero antes del primer pintado.
@@ -219,7 +217,7 @@ export default function Preloader() {
                                             key={rot}
                                             className="scry-pl-path"
                                             d={S_HALF}
-                                            transform={rot ? 'rotate(180 463.5 656)' : undefined}
+                                            transform={rot ? S_ROTATE : undefined}
                                             stroke="#a3e635"
                                             // Trazo fino constante en pantalla (~1.25 px) sin importar la escala del SVG.
                                             strokeWidth={1.25}

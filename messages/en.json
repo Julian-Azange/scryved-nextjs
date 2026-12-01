@@ -79,17 +79,18 @@
     "hero_title_2": "with intention",
     "location": "Pitalito, Huila · Colombia",
     "scroll_hint": "Scroll",
-    "manifesto_tag": "Manifesto",
-    "identity_tag": "Identity",
-    "stats_tag": "In numbers",
     "stats": [
       {
-        "value": "14",
-        "label": "People on the team"
+        "value": "5",
+        "label": "Products in production"
       },
       {
         "value": "12",
         "label": "Projects live"
+      },
+      {
+        "value": "14",
+        "label": "People on the team"
       },
       {
         "value": "2",
@@ -104,7 +105,46 @@
     "cta_title_1": "Shall we build",
     "cta_title_2": "something together?",
     "cta_subtitle": "Tell us your idea and we will turn it into a real product.",
-    "cta_button": "Let's talk"
+    "cta_button": "Let's talk",
+    "story_open": "Read our story",
+    "story_close": "Hide story",
+    "graph_title": "From Pitalito to the world",
+    "graph_center": "Scryved · Pitalito, Huila",
+    "graph_hint": "Tap or hover over a project",
+    "graph_cta": "See it in the portfolio",
+    "graph_label": "Map of live projects connected to Scryved in Pitalito, Huila",
+    "mission_headline": "Technology that helps you move forward.",
+    "vision_headline": "Turning complexity into clarity.",
+    "see_more": "See more",
+    "see_less": "See less",
+    "values_tag": "How we work",
+    "values": [
+      {
+        "id": "strategy",
+        "title": "Strategy",
+        "line": "We understand the problem before writing code."
+      },
+      {
+        "id": "design",
+        "title": "Design with intention",
+        "line": "Every solution is designed for its context, never generic."
+      },
+      {
+        "id": "engineering",
+        "title": "Engineering",
+        "line": "Scalable, intuitive and sustainable products."
+      },
+      {
+        "id": "together",
+        "title": "Alongside you",
+        "line": "With companies, entrepreneurs and organizations."
+      },
+      {
+        "id": "impact",
+        "title": "Real impact",
+        "line": "Tools that drive businesses and connect people."
+      }
+    ]
   },
   "Services": {
     "tag": "Our Services",
@@ -350,99 +390,85 @@
         "id": "fabian",
         "name": "Fabian Ramos",
         "role": "CO-CEO",
-        "profession": "Software Engineer",
-        "linkedin": "https://www.linkedin.com/in/fabian-ramos-dev"
+        "profession": "Software Engineer"
       },
       {
         "id": "julian",
         "name": "Julian Palomares",
         "role": "CEO & Founder",
-        "profession": "Systems Engineer",
-        "linkedin": "https://www.linkedin.com/in/julianazange"
+        "profession": "Systems Engineer"
       },
       {
         "id": "tobias",
         "name": "Tobias Lozano",
         "role": "CTO",
-        "profession": "Electronics Engineer",
-        "linkedin": "https://www.linkedin.com/in/tobias-lozano-florez"
+        "profession": "Electronics Engineer"
       },
       {
         "id": "luis",
         "name": "Luis Montoya",
         "role": "Sr. Web Developer",
-        "profession": "Systems Engineer",
-        "area": "web"
+        "profession": "Systems Engineer"
       },
       {
         "id": "juan",
         "name": "Juan Tobon",
         "role": "Sr. Mobile Developer",
-        "profession": "Systems Engineer",
-        "area": "mobile"
+        "profession": "Systems Engineer"
       },
       {
         "id": "orlando",
         "name": "Orlando Daza",
         "role": "Semi Sr. Full Stack Developer",
-        "profession": "Systems Engineer",
-        "area": "fullstack"
+        "profession": "Systems Engineer"
       },
       {
         "id": "cristian",
         "name": "Cristian Aviles",
         "role": "Semi Sr. Full Stack Developer",
-        "profession": "Systems Engineer",
-        "area": "fullstack"
+        "profession": "Systems Engineer"
       },
       {
         "id": "felipe",
         "name": "Felipe Facundo",
         "role": "Sr. Backend Developer",
-        "profession": "Electronics Engineer",
-        "area": "backend"
+        "profession": "Electronics Engineer"
       },
       {
         "id": "hector",
         "name": "Hector Estrada",
         "role": "Sr. Full Stack Developer",
-        "profession": "Mechatronics Engineer",
-        "area": "fullstack"
+        "profession": "Mechatronics Engineer"
       },
       {
         "id": "andres",
         "name": "Andres Velez",
         "role": "Digital Marketing",
-        "profession": "Journalist",
-        "area": "marketing"
+        "profession": "Journalist"
       },
       {
         "id": "daniel",
         "name": "Daniel Murillo",
         "role": "Sr. Mobile Developer",
-        "profession": "Systems Engineer",
-        "area": "mobile"
+        "profession": "Systems Engineer"
       },
       {
         "id": "alex",
         "name": "Alex Cotrino",
         "role": "Sr. Full Stack Developer",
-        "profession": "Electronics Engineer",
-        "area": "fullstack"
+        "profession": "Electronics Engineer"
       },
       {
         "id": "nicolas",
         "name": "Nicolas Peñafiel",
         "role": "Semi Sr. Full Stack Developer",
-        "profession": "Technologist",
-        "area": "fullstack"
+        "profession": "Technologist"
       },
       {
         "id": "yamson",
         "name": "Yamson Calapzu",
         "role": "Database Expert",
-        "profession": "Systems Engineer",
-        "area": "data"
+        "profession": "Systems Engineer"
       }
     ],
     "leadership_tag": "Leadership",
@@ -457,9 +483,18 @@
       "data": "Data",
       "marketing": "Marketing"
     },
-    "linkedin_label": "{name}'s LinkedIn",
     "photo_alt": "{name}, {role} at Scryved",
-    "join_whatsapp_msg": "Hi Scryved! I'd like to join the team. Here is a bit about me:"
+    "join_whatsapp_msg": "Hi Scryved! I'd like to join the team. Here is a bit about me:",
+    "details_open": "Show details for {name}",
+    "details_close": "Hide details for {name}",
+    "link_labels": {
+      "linkedin": "{name}'s LinkedIn",
+      "github": "{name}'s GitHub",
+      "instagram": "{name}'s Instagram",
+      "website": "{name}'s website",
+      "whatsapp": "WhatsApp {name}",
+      "email": "Email {name}"
+    }
   },
   "Gallery": {
     "tag": "Project Gallery",
@@ -866,5 +901,17 @@
     "description": "We opened WhatsApp with your message ready. Just tap send and we will reply as soon as possible. If it didn't open, use the WhatsApp button on the page.",
     "back_home": "Back to Home",
     "view_portfolio": "View our Portfolio"
+  },
+  "Ally": {
+    "tag": "Strategic partner",
+    "name": "Geo Amazonía S.A.S.",
+    "descriptor": "Construction, surveying and geotechnics · Florencia, Caquetá",
+    "line": "Has been with Scryved since its founding as a strategic partner.",
+    "facebook": "Facebook",
+    "whatsapp": "WhatsApp",
+    "website": "Visit website",
+    "facebook_label": "Geo Amazonía on Facebook (opens in a new tab)",
+    "whatsapp_label": "Message Geo Amazonía on WhatsApp (opens in a new tab)",
+    "website_label": "Geo Amazonía website (opens in a new tab)"
   }
 }
