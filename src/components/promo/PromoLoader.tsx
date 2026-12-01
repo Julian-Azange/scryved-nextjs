@@ -11,7 +11,8 @@ import type { AntojoPromoProps, PromoCloseReason } from './AntojoPromo';
  *   (legales, /gracias, 404). El contacto de la portada es una sección: mientras está en pantalla no se muestra.
  * - Una vez por sesión; si lo cierran no vuelve en 7 días y si hacen clic en "Conocer Antojo", en 30.
  *   Todo en storage con try/catch: si falla, se comporta como sesión nueva sin romper nada.
- * - El componente del modal se importa en requestIdleCallback (con fallback): cero impacto en LCP/CLS.
+ * - El componente del modal se importa en requestIdleCallback (con fallback), programado 6 s después de
+ *   `load`: cero impacto en LCP/CLS y sin competir con la carga.
  * - Aparece con lo primero de: 12 s en la página, 45 % de scroll o intención de salida (escritorio).
  */
 
@@ -75,9 +76,18 @@ export default function PromoLoader() {
             return loading.current;
         };
 
-        // 1) Importación diferida en tiempo libre
+        // 1) Importación diferida: requestIdleCallback programado 6 s después de `load`, lejos de la carga
+        //    crítica (el modal no puede salir antes de 12 s por tiempo; si el scroll lo pide antes, se importa ahí).
         const hasIdle = typeof window.requestIdleCallback === 'function';
-        const idleId = hasIdle ? window.requestIdleCallback(() => void load(), { timeout: 5000 }) : window.setTimeout(() => void load(), 3000);
+        let idleId = 0;
+        const scheduleIdle = () => {
+            delayId = window.setTimeout(() => {
+                idleId = hasIdle ? window.requestIdleCallback(() => void load(), { timeout: 4000 }) : window.setTimeout(() => void load(), 0);
+            }, 6000);
+        };
+        let delayId = 0;
+        if (document.readyState === 'complete') scheduleIdle();
+        else window.addEventListener('load', scheduleIdle, { once: true });
 
         // 2) Disparadores: lo primero que ocurra
         let retry = 0;
@@ -128,7 +138,9 @@ export default function PromoLoader() {
             done = true;
             cleanup();
             window.clearTimeout(retry);
-            if (hasIdle) window.cancelIdleCallback(idleId);
+            window.removeEventListener('load', scheduleIdle);
+            window.clearTimeout(delayId);
+            if (hasIdle && idleId) window.cancelIdleCallback(idleId);
             else window.clearTimeout(idleId);
         };
     }, [pathname]);
