@@ -16,3 +16,8 @@ export function setLenis(lenis: Lenis | null) {
 export function getScrollVelocity() {
     return instance?.velocity ?? 0;
 }
+
+/** Instancia actual (p. ej. para pausar el scroll suave mientras hay un modal abierto). */
+export function getLenis() {
+    return instance;
+}

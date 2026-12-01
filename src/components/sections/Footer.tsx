@@ -8,6 +8,7 @@ import { SITE, whatsappLink } from '@/src/lib/site';
 import { Link, usePathname } from '@/src/i18n/routing';
 import FooterWordmark from '@/src/components/ui/FooterWordmark';
 import Magnetic from '@/src/components/motion/Magnetic';
+import NewBadge from '@/src/components/promo/NewBadge';
 import { EASE_OUT } from '@/src/components/motion/constants';
 
 const footerStyles = `
@@ -156,6 +157,10 @@ export default function Footer() {
                                     <li><Link href="/#services" onClick={(e) => handleNavClick(e, '/#services')} className="hover:text-[#a3e635] transition-colors">{t('services.mobile')}</Link></li>
                                     <li><Link href="/#services" onClick={(e) => handleNavClick(e, '/#services')} className="hover:text-[#a3e635] transition-colors">{t('services.uiux')}</Link></li>
                                     <li><Link href="/servicios/mantenimiento-equipos" className="hover:text-[#a3e635] transition-colors">{t('services.maintenance')}</Link></li>
+                                    <li className="flex items-center gap-2">
+                                        <span>Antojo</span>
+                                        <NewBadge medium="footer" />
+                                    </li>
                                 </ul>
                             </div>
 

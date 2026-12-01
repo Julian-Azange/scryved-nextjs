@@ -7,6 +7,7 @@ import SmoothScroll from "@/src/components/layout/SmoothScroll";
 import Preloader from "@/src/components/ui/Preloader";
 import CustomCursor from "@/src/components/ui/CustomCursor";
 import CursorGlow from "@/src/components/ui/CursorGlow";
+import PromoLoader from "@/src/components/promo/PromoLoader";
 import SceneBackground from "@/src/components/3d/SceneBackground";
 import Navbar from "@/src/components/layout/Navbar";
 import Footer from "@/src/components/sections/Footer";
@@ -103,6 +104,9 @@ export default async function RootLayout({
           
           {/* 5. Analíticas */}
           <Analytics />
+
+          {/* 5.5 Promo de Antojo: carga diferida (src/data/promos.ts para apagarla) */}
+          <PromoLoader />
 
           {/* 6. Firma en la consola (solo producción, sin interfaz) */}
           <ConsoleSignature />

@@ -913,5 +913,45 @@
     "facebook_label": "Geo Amazonía on Facebook (opens in a new tab)",
     "whatsapp_label": "Message Geo Amazonía on WhatsApp (opens in a new tab)",
     "website_label": "Geo Amazonía website (opens in a new tab)"
+  },
+  "Promo": {
+    "antojo": {
+      "tag": "NEW · A Scryved product",
+      "title": "Have you met Antojo?",
+      "text": "Restaurant software made in Pitalito: your QR digital menu, table ordering, kitchen, checkout and reports in one place.",
+      "points": [
+        "QR digital menu, no app to download",
+        "Orders from the table straight to the kitchen",
+        "Checkout, Bre-B payments and daily reports"
+      ],
+      "offer": "3 months free · Founding Business spots available",
+      "cta": "Discover Antojo",
+      "whatsapp": "Chat on WhatsApp",
+      "whatsapp_msg": "Hola Scryved, quiero saber más de Antojo para mi negocio.",
+      "later": "Not now",
+      "close": "Close",
+      "new_tab": "(opens in a new tab)",
+      "mock_title": "Menu",
+      "mock_items": [
+        {
+          "name": "House platter",
+          "price": "$24.000"
+        },
+        {
+          "name": "Coconut lemonade",
+          "price": "$8.000"
+        },
+        {
+          "name": "Stuffed arepa",
+          "price": "$9.500"
+        }
+      ],
+      "mock_add": "Add",
+      "mock_sent": "Order sent to kitchen ✓",
+      "mock_label": "Example Antojo digital menu with fictional items",
+      "badge": "New",
+      "badge_label": "Antojo, a new Scryved product (opens in a new tab)",
+      "mock_table": "Table 4"
+    }
   }
 }

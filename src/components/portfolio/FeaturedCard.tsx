@@ -9,6 +9,7 @@ import { BrowserFrame, PhoneFrame } from './Frames';
 import RevealImage from '@/src/components/motion/RevealImage';
 import Parallax from '@/src/components/motion/Parallax';
 import { EASE_OUT } from '@/src/components/motion/constants';
+import NewBadge from '@/src/components/promo/NewBadge';
 import ColombiaFlag from '@/src/components/icons/ColombiaFlag';
 import PeruFlag from '@/src/components/icons/PeruFlag';
 
@@ -132,10 +133,13 @@ export default function FeaturedCard({ project, text, index, labels, onOpen }: P
                                 <span className="opacity-40">·</span>
                                 {project.domain}
                             </a>
-                            <span
-                                className={cn('font-mono text-xs md:text-sm tracking-widest', dark ? 'text-white/25' : 'text-black/25')}
-                            >
-                                {String(index + 1).padStart(2, '0')}
+                            <span className="flex items-center gap-3">
+                                {project.id === 'antojo' && <NewBadge medium="portafolio" />}
+                                <span
+                                    className={cn('font-mono text-xs md:text-sm tracking-widest', dark ? 'text-white/25' : 'text-black/25')}
+                                >
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
                             </span>
                         </div>
 

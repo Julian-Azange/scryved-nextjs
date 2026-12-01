@@ -914,5 +914,45 @@
     "facebook_label": "Geo Amazonía en Facebook (se abre en una pestaña nueva)",
     "whatsapp_label": "Escribir a Geo Amazonía por WhatsApp (se abre en una pestaña nueva)",
     "website_label": "Sitio web de Geo Amazonía (se abre en una pestaña nueva)"
+  },
+  "Promo": {
+    "antojo": {
+      "tag": "NUEVO · Un producto de Scryved",
+      "title": "¿Ya conoces Antojo?",
+      "text": "El software para restaurantes hecho en Pitalito: tu carta digital con QR, pedidos desde la mesa, cocina, caja y reportes en un solo lugar.",
+      "points": [
+        "Carta digital con QR, sin descargar apps",
+        "Pedidos desde la mesa directo a la cocina",
+        "Caja, pagos Bre-B y reportes del día"
+      ],
+      "offer": "3 meses gratis · Cupos de Negocio Fundador disponibles",
+      "cta": "Conocer Antojo",
+      "whatsapp": "Hablar por WhatsApp",
+      "whatsapp_msg": "Hola Scryved, quiero saber más de Antojo para mi negocio.",
+      "later": "Ahora no",
+      "close": "Cerrar",
+      "new_tab": "(se abre en una pestaña nueva)",
+      "mock_title": "Carta",
+      "mock_items": [
+        {
+          "name": "Bandeja de la casa",
+          "price": "$24.000"
+        },
+        {
+          "name": "Limonada de coco",
+          "price": "$8.000"
+        },
+        {
+          "name": "Arepa rellena",
+          "price": "$9.500"
+        }
+      ],
+      "mock_add": "Agregar",
+      "mock_sent": "Pedido enviado a cocina ✓",
+      "mock_label": "Ejemplo de carta digital de Antojo con productos ficticios",
+      "badge": "Nuevo",
+      "badge_label": "Antojo, nuevo producto de Scryved (se abre en una pestaña nueva)",
+      "mock_table": "Mesa 4"
+    }
   }
 }

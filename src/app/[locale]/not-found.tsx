@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function NotFound() {
     return (
-        <main className="min-h-[100dvh] flex flex-col items-center justify-center text-center px-6 relative z-10" style={{ background: '#050505', color: 'white' }}>
+        <main data-page="404" className="min-h-[100dvh] flex flex-col items-center justify-center text-center px-6 relative z-10" style={{ background: '#050505', color: 'white' }}>
             <h1 
                 className="text-[clamp(6rem,15vw,12rem)] font-black leading-none tracking-tighter animate-pulse" 
                 style={{ 
