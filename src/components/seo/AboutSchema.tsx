@@ -1,4 +1,5 @@
 import { SITE } from '@/src/lib/site';
+import { team } from '@/src/data/team';
 
 export const ORGANIZATION_ID = `${SITE.url}/#organization`;
 
@@ -23,7 +24,7 @@ export default function AboutSchema({ locale, title, description }: { locale: st
             '@type': 'Organization',
             '@id': ORGANIZATION_ID,
             name: SITE.name,
-            founder: { '@type': 'Person', name: SITE.legal.owner },
+            founder: { '@type': 'Person', name: SITE.legal.owner, jobTitle: locale === 'en' ? 'Founder & Director' : 'Fundador y director' },
             url: SITE.url,
             logo: `${SITE.url}/assets/logos/LOGO.png`,
             email: SITE.email,
@@ -35,7 +36,8 @@ export default function AboutSchema({ locale, title, description }: { locale: st
                 addressRegion: SITE.region,
                 addressCountry: SITE.country,
             },
-            numberOfEmployees: { '@type': 'QuantitativeValue', value: 14 },
+            // Mismo dato que src/data/team.ts (fundador + equipo central).
+            numberOfEmployees: { '@type': 'QuantitativeValue', value: team.length },
             sameAs: [SITE.social.instagram, SITE.social.facebook, SITE.social.tiktok],
         },
     };

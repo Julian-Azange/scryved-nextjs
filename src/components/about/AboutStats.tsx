@@ -3,7 +3,7 @@ import CountUp from '@/src/components/motion/CountUp';
 
 /**
  * Franja de cifras verificadas bajo el inicio (About.stats): 5 productos en producción,
- * 12 proyectos en línea, 14 personas, 2 países. No agregar cifras sin confirmación del dueño.
+ * 12 proyectos en línea, 5 personas, 2 países. No agregar cifras sin confirmación del dueño.
  */
 export default function AboutStats() {
     const t = useTranslations('About');

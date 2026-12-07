@@ -103,20 +103,27 @@ function teamLayout(count: number) {
     const nodes: Node[] = [{ x: 66, y: 32, depth: 0 }];
     const inner = Math.min(6, Math.max(0, count - 1));
     const outer = Math.max(0, count - 1 - inner);
+    // Equipo pequeño (sin anillo exterior): el anillo interior se abre a todo el lienzo como una
+    // órbita alrededor del centro, y sus uniones siguen la elipse (arcos) en vez de líneas rectas.
+    const wide = outer === 0;
+    const rx = wide ? 46 : 25;
+    const ry = wide ? 21 : 14;
+    // Giro de un octavo de vuelta: los nodos no quedan sobre los ejes (se lee como órbita, no como mira).
+    const turn = wide ? -Math.PI / 8 : 0;
     for (let i = 0; i < inner; i++) {
-        const a = (i / inner) * Math.PI * 2 - Math.PI / 2;
-        nodes.push({ x: 66 + Math.cos(a) * 25, y: 32 + Math.sin(a) * 14, depth: 1 });
+        const a = (i / inner) * Math.PI * 2 - Math.PI / 2 + turn;
+        nodes.push({ x: 66 + Math.cos(a) * rx, y: 32 + Math.sin(a) * ry, depth: 1 });
     }
     for (let i = 0; i < outer; i++) {
         const a = (i / outer) * Math.PI * 2 - Math.PI / 2 + Math.PI / outer;
         nodes.push({ x: 66 + Math.cos(a) * 56, y: 32 + Math.sin(a) * 25, depth: 2 });
     }
-    const edges: { a: number; b: number; depth: number }[] = [];
+    const edges: { a: number; b: number; depth: number; arc?: boolean }[] = [];
     const ring1 = nodes.map((n, i) => (n.depth === 1 ? i : -1)).filter((i) => i > 0);
     const ring2 = nodes.map((n, i) => (n.depth === 2 ? i : -1)).filter((i) => i > 0);
     ring1.forEach((i, k) => {
         edges.push({ a: 0, b: i, depth: 1 });
-        if (ring1.length > 2) edges.push({ a: i, b: ring1[(k + 1) % ring1.length], depth: 1 });
+        if (ring1.length > 2) edges.push({ a: i, b: ring1[(k + 1) % ring1.length], depth: 1, arc: wide });
     });
     ring2.forEach((i, k) => {
         // Cada nodo exterior se une al interior más cercano y a su vecino.
@@ -126,17 +133,18 @@ function teamLayout(count: number) {
         edges.push({ a: near, b: i, depth: 2 });
         if (k < ring2.length - 1) edges.push({ a: i, b: ring2[k + 1], depth: 2 });
     });
-    return { nodes, edges };
+    // Con pocos nodos cada avatar se dibuja más grande (misma proporción).
+    return { nodes, edges, rx, ry, scale: wide ? 1.3 : 1 };
 }
 
 export function TeamNetwork({ enabled, className, count }: ArtProps & { count: number }) {
-    const { nodes, edges } = teamLayout(Math.max(1, count));
+    const { nodes, edges, rx, ry, scale: k } = teamLayout(Math.max(1, count));
     return (
         <ArtRoot enabled={enabled} className={className} viewBox="0 0 132 64">
             {edges.map((e, i) => {
                 const A = nodes[e.a];
                 const B = nodes[e.b];
-                const d = `M${A.x.toFixed(1)} ${A.y.toFixed(1)} L${B.x.toFixed(1)} ${B.y.toFixed(1)}`;
+                const d = `M${A.x.toFixed(1)} ${A.y.toFixed(1)} ${e.arc ? `A${rx} ${ry} 0 0 1` : 'L'} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`;
                 return (
                     <g key={i}>
                         <DrawPath anim={at(seq.draw)} style={v({ '--d': 0.08 + e.depth * 0.16 + (i % 4) * 0.02 })} d={d} stroke={STROKE} />
@@ -146,10 +154,10 @@ export function TeamNetwork({ enabled, className, count }: ArtProps & { count: n
             })}
             {nodes.map((n, i) => (
                 <g key={i} className={at(seq.popIn)} style={v({ '--d': n.depth * 0.16 })}>
-                    <circle cx={n.x} cy={n.y} r="4" fill={SURFACE} stroke={i === 0 ? LIME : 'rgba(255,255,255,0.38)'} />
-                    <circle cx={n.x} cy={n.y - 1.1} r="1.1" fill="rgba(255,255,255,0.55)" stroke="none" />
-                    <path d={`M${n.x - 1.9} ${n.y + 2.3} A1.9 1.9 0 0 1 ${n.x + 1.9} ${n.y + 2.3}`} stroke="rgba(255,255,255,0.55)" strokeWidth={0.7} />
-                    <circle className={cx(pieceClass, st.wave)} style={v({ '--depth': n.depth })} cx={n.x} cy={n.y} r="4" stroke={LIME} strokeWidth={1.1} />
+                    <circle cx={n.x} cy={n.y} r={4 * k} fill={SURFACE} stroke={i === 0 ? LIME : 'rgba(255,255,255,0.38)'} />
+                    <circle cx={n.x} cy={n.y - 1.1 * k} r={1.1 * k} fill="rgba(255,255,255,0.55)" stroke="none" />
+                    <path d={`M${n.x - 1.9 * k} ${n.y + 2.3 * k} A${1.9 * k} ${1.9 * k} 0 0 1 ${n.x + 1.9 * k} ${n.y + 2.3 * k}`} stroke="rgba(255,255,255,0.55)" strokeWidth={0.7} />
+                    <circle className={cx(pieceClass, st.wave)} style={v({ '--depth': n.depth })} cx={n.x} cy={n.y} r={4 * k} stroke={LIME} strokeWidth={1.1} />
                 </g>
             ))}
         </ArtRoot>

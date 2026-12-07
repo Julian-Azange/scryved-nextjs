@@ -1,9 +1,15 @@
+'use client';
+
+import { useEffect } from 'react';
 import type { TeamMotif } from '@/src/data/team';
+import { usePlayback } from '@/src/components/tech/usePlayback';
+import { rootClass } from '@/src/components/tech/pieces';
 
 /**
- * Motivos animados de la capa de detalle del equipo (uno por tipo de cargo).
- * SVG puro; las animaciones viven en globals.css (bloque .motif) y solo corren mientras la capa
- * está abierta (hover/foco en escritorio, toque en móvil). Reduced motion: dibujo final estático.
+ * Motivos animados del equipo (uno por área). SVG puro; los keyframes viven en globals.css (bloque
+ * .motif). Base de src/components/tech: arrancan la primera vez que el motivo entra en pantalla,
+ * se pausan fuera de ella y con la pestaña oculta (data-running), y se aceleran al pasar el cursor
+ * por la tarjeta ([data-scene-hover]). Reduced motion: dibujo final estático.
  */
 const S = { stroke: '#a3e635', fill: 'none', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
 
@@ -130,11 +136,20 @@ const MOTIFS: Record<TeamMotif, () => React.JSX.Element> = {
 
 export default function Motif({ kind, className }: { kind: TeamMotif; className?: string }) {
     const Draw = MOTIFS[kind] ?? Spark;
+    const { ref, running, rootProps } = usePlayback<HTMLSpanElement>({ hoverRate: 1.6 });
+
+    // Primera vez en pantalla → arrancan los trazos; después solo se pausan y reanudan (sin reinicios).
+    useEffect(() => {
+        if (running && ref.current) ref.current.dataset.started = 'true';
+    }, [running, ref]);
+
     return (
-        <svg viewBox="0 0 120 80" className={className} aria-hidden="true" focusable="false">
-            <g className="motif">
-                <Draw />
-            </g>
-        </svg>
+        <span {...rootProps} aria-hidden="true" className={`${rootClass} motif-root block ${className ?? ''}`}>
+            <svg viewBox="0 0 120 80" className="h-full w-full" focusable="false">
+                <g className="motif">
+                    <Draw />
+                </g>
+            </svg>
+        </span>
     );
 }

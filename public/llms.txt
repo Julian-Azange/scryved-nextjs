@@ -12,6 +12,13 @@ Scryved es un estudio independiente de ingeniería de software con sede en Pital
 - Cursos de tecnología: clases de programación e introducción a la ingeniería, para personas y grupos
 - Mantenimiento de computadores en Pitalito: $80.000 COP (limpieza física, cambio de pasta térmica y limpieza general)
 
+## Equipo
+- Julián Palomares — Fundador y director (Ing. de Sistemas)
+- Fabián Ramos — Líder de desarrollo (Ing. de Software)
+- Tobías Lozano — Arquitectura e infraestructura (Ing. Electrónico)
+- Luis Montoya — Desarrollador full stack Sr. (Ing. de Sistemas)
+- Juan Tobón — Desarrollador full stack · Móvil (Ing. de Sistemas)
+
 ## Proyectos en producción
 - Antojo (https://antojo.com.co): carta digital con QR y software para restaurantes. Producto propio de Scryved.
 - FonoSalud (https://fonosalud.com.co): software clínico en la nube para fonoaudiólogos en Colombia.

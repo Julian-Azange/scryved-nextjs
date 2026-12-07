@@ -101,7 +101,7 @@ const PARTICLES = (() => {
 const MOBILE_PARTICLES = PARTICLES.slice(0, 14);
 
 const FloatingParticles = () => {
-    const { mobile } = useMotionProfile();
+    const { mobile, reduce } = useMotionProfile();
     const particles = mobile ? MOBILE_PARTICLES : PARTICLES;
 
     return (
@@ -116,13 +116,15 @@ const FloatingParticles = () => {
                         left: `${p.x}%`,
                         top: `${p.y}%`,
                         background: p.id % 3 === 0 ? '#a3e635' : 'rgba(255,255,255,0.4)',
+                        opacity: p.opacity,
                     }}
-                    animate={{
+                    // Con reduced motion quedan quietas (fotograma fijo): sin animación por JS.
+                    animate={reduce ? undefined : {
                         y: [0, -30, 0, 20, 0],
                         x: [0, 15, -10, 5, 0],
                         opacity: [p.opacity, p.opacity * 1.5, p.opacity, p.opacity * 0.5, p.opacity],
                     }}
-                    transition={{
+                    transition={reduce ? undefined : {
                         duration: p.duration,
                         repeat: Infinity,
                         delay: p.delay,
@@ -428,19 +430,19 @@ export default function Hero() {
                                             className="w-7 h-7 md:w-9 md:h-9 rounded-full overflow-hidden relative z-40"
                                             style={{ border: '2px solid rgba(163, 230, 53, 0.4)' }}
                                         >
-                                            <Image src="/assets/team/julian.jpg" alt="Julian CEO" fill sizes="36px" className="object-cover" />
+                                            <Image src="/assets/team/web/julian.webp" alt="Julián Palomares" fill sizes="36px" className="object-cover" />
                                         </div>
                                         <div
                                             className="w-7 h-7 md:w-9 md:h-9 rounded-full overflow-hidden relative z-30"
                                             style={{ border: '2px solid rgba(163, 230, 53, 0.3)' }}
                                         >
-                                            <Image src="/assets/team/fabian.jpeg" alt="Fabian CO-CEO" fill sizes="36px" className="object-cover" />
+                                            <Image src="/assets/team/web/fabian.webp" alt="Fabián Ramos" fill sizes="36px" className="object-cover" />
                                         </div>
                                         <div
                                             className="w-7 h-7 md:w-9 md:h-9 rounded-full overflow-hidden relative z-20"
                                             style={{ border: '2px solid rgba(163, 230, 53, 0.2)' }}
                                         >
-                                            <Image src="/assets/team/tobias.jpg" alt="Tobias CTO" fill sizes="36px" className="object-cover" />
+                                            <Image src="/assets/team/web/tobias.webp" alt="Tobías Lozano" fill sizes="36px" className="object-cover" />
                                         </div>
                                     </div>
                                     <div className="flex flex-col justify-center gap-[1px]">
