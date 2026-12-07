@@ -327,7 +327,7 @@ export default function ContactMap({ className }: { className?: string }) {
             {/* Placeholder mientras carga: cuadrícula tenue, mismo tamaño (sin CLS) */}
             <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-700 ${ready ? 'opacity-0' : 'opacity-100'}`}
+                className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-700 motion-reduce:transition-none ${ready ? 'opacity-0' : 'opacity-100'}`}
                 style={{
                     backgroundImage:
                         'linear-gradient(rgba(163,230,53,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(163,230,53,0.05) 1px, transparent 1px)',

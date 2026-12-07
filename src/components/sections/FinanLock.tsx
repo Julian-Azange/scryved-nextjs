@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { motion, useMotionTemplate, useMotionValue, useInView, Variants } from 'framer-motion';
 import { useRef } from 'react';
 import { CheckCircle2, LayoutGrid, ArrowRight } from 'lucide-react';
-import { Link } from '@/src/i18n/routing';
 import ColombiaFlag from '../icons/ColombiaFlag';
 import PeruFlag from '../icons/PeruFlag';
 import EcuadorFlag from '../icons/EcuadorFlag';
@@ -72,7 +71,7 @@ const ImageCard = ({ src, alt, className = "" }: { src: string, alt: string, cla
 };
 
 // Badge de País
-const CountryBadge = ({ Icon, label }: { Icon: any, label: string }) => (
+const CountryBadge = ({ Icon, label }: { Icon: React.ComponentType<{ className: string }>, label: string }) => (
     <div className="flex items-center space-x-2 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-sm hover:bg-white/10 transition-colors cursor-default select-none">
         <div className="w-5 h-5 rounded-full overflow-hidden shadow-sm relative">
             <Icon className="w-full h-full object-cover" />

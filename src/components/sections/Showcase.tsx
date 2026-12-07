@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 import { motion, Variants } from 'framer-motion';
-import { cn } from '@/src/lib/utils';
 import Image from 'next/image';
 import { QrCode, ShoppingBag, ExternalLink, Sparkles, Check } from 'lucide-react';
 

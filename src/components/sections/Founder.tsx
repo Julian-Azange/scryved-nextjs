@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { motion, useInView, Variants } from 'framer-motion';
 import Image from 'next/image';
-import { BadgeCheck, Code2, Server, Database, Smartphone, Globe } from 'lucide-react';
+import { BadgeCheck, Code2, Server, Database, Smartphone, Globe, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const founderStyles = `
@@ -17,7 +17,7 @@ const founderStyles = `
 }
 `;
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
     software: Code2,
     support: Server,
     data: Database,
@@ -119,7 +119,7 @@ export default function Founder() {
                                 >
                                     <Image
                                         src="/assets/team/julian.jpg"
-                                        alt="Julian Palomares – CEO Scryved"
+                                        alt="Julián Palomares, fundador y director de Scryved"
                                         fill
                                         className="object-cover object-top grayscale hover:grayscale-0 transition-all duration-[1.5s]"
                                     />
@@ -205,7 +205,7 @@ export default function Founder() {
                                 }}
                             >
                                 <p className="text-white text-base md:text-lg font-medium leading-relaxed">
-                                    "{t('quote_part1')}<span style={{ color: '#a3e635' }} className="text-lime-gradient font-bold">{t('quote_brand')}</span>{t('quote_part2')}"
+                                    &ldquo;{t('quote_part1')}<span style={{ color: '#a3e635' }} className="text-lime-gradient font-bold">{t('quote_brand')}</span>{t('quote_part2')}&rdquo;
                                 </p>
                             </motion.div>
 
