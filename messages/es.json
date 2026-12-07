@@ -45,7 +45,17 @@
       "Freedom Oficial",
       "Dulce Martina"
     ],
-    "live_label": "En producción"
+    "live_label": "En producción",
+    "scenes": [
+      "Desarrollo web",
+      "Apps móviles",
+      "Plataformas SaaS",
+      "Diseño UI/UX",
+      "Infraestructura y despliegue",
+      "Soporte y mantenimiento"
+    ],
+    "scenes_label": "Escenas por servicio",
+    "scene_go": "Ver escena {n}: {label}"
   },
   "About": {
     "tag": "Sobre Scryved",
@@ -607,16 +617,16 @@
     "address": "Pitalito, Huila, Colombia",
     "phone": "+57 314 302 5929",
     "email": "scryved@gmail.com",
-    "copyright": "Todos los derechos reservados.",
+    "copyright": "© {year} Scryved · {owner}. Todos los derechos reservados.",
     "privacy": "Política de Privacidad",
     "terms": "Términos y Condiciones",
-    "legal": "Scryved es una marca de {company} · NIT {nit}",
     "nav": {
       "home": "Inicio",
       "about": "Nosotros",
       "services": "Servicios",
       "portfolio": "Portafolio"
-    }
+    },
+    "legal_statement": "Scryved es un estudio independiente de ingeniería de software dirigido por {owner}."
   },
   "FinanLock": {
     "section_tag": "Nuestro Producto Estrella",
@@ -691,100 +701,70 @@
     "tag": "Planes y Precios",
     "title": "Inversión",
     "title_highlight": "Transparente.",
-    "subtitle": "Soluciones tecnológicas adaptadas a cada etapa de tu negocio. Todos los planes incluyen dominio, alojamiento y soporte por 1 año.",
-    "cta_label": "Cotización personalizada por WhatsApp",
-    "note": "Precios en pesos colombianos. Cotizaciones personalizadas según el alcance del proyecto.",
+    "subtitle": "Soluciones tecnológicas adaptadas a cada etapa de tu negocio. Cada plan indica con claridad qué incluye y qué no.",
+    "note": "Precios finales en pesos colombianos. Cotizaciones personalizadas según el alcance del proyecto.",
     "featured_badge": "Más Popular",
     "from": "Desde",
     "currency": "COP",
-    "per_project": "/ proyecto",
-    "includes": "Incluye:",
+    "quote": "Cotizar",
+    "quote_hint": "Precio según tu necesidad",
+    "includes": "Incluye",
+    "ask_price": "Cotizar ahora",
+    "ask_price_label": "Cotizar {plan} por WhatsApp",
     "categories": [
       {
         "id": "web",
-        "label": "Desarrollo Web"
+        "label": "Desarrollo web"
       },
       {
-        "id": "consulting",
-        "label": "Asesoría IT"
+        "id": "advisory",
+        "label": "Asesoría y cursos"
       },
       {
         "id": "cloud",
         "label": "Infraestructura"
-      },
-      {
-        "id": "support",
-        "label": "Soporte Técnico"
       }
     ],
-    "ask_price": "Cotizar ahora",
     "plans": [
-      {
-        "id": "consulting",
-        "category": "consulting",
-        "name": "Asesoría Informática",
-        "tagline": "Toma las mejores decisiones tecnológicas",
-        "price": "Cotizar",
-        "promo_message": "¡Totalmente GRATIS si decides desarrollar tu proyecto con nosotros! Te devolvemos el valor de la asesoría.",
-        "featured": false,
-        "features": [
-          "Diagnóstico de problemas tecnológicos",
-          "Asesoría en compra de equipos o software",
-          "Planificación de transformación digital",
-          "Auditoría de seguridad de la información",
-          "Optimización de recursos IT",
-          "Acompañamiento en proyectos"
-        ]
-      },
-      {
-        "id": "cloud",
-        "category": "cloud",
-        "name": "Infraestructura en la Nube",
-        "tagline": "Servidores y bases de datos seguras",
-        "price": "Cotizar",
-        "promo_message": "Paga solo por lo que usas. Escalabilidad infinita sin comprar costosos servidores físicos.",
-        "featured": false,
-        "features": [
-          "Migración de sistemas a la nube",
-          "Configuración de servidores (AWS, Google)",
-          "Copias de seguridad automáticas (Backups)",
-          "Alta disponibilidad y rapidez",
-          "Monitoreo 24/7 del sistema",
-          "Protección contra ataques web"
-        ]
-      },
       {
         "id": "web",
         "category": "web",
         "name": "Páginas Web",
         "tagline": "Tu presencia digital profesional",
-        "price": "250.000",
-        "promo_message": "Llévalo a tu ritmo: Paga en cómodas cuotas mientras tu página empieza a generar clientes.",
+        "price": "300.000",
+        "from": true,
+        "hosting": {
+          "included": false,
+          "label": "Dominio y hosting no incluidos (se cotizan aparte)"
+        },
+        "promo_message": "Llévalo a tu ritmo: paga en cómodas cuotas mientras tu página empieza a generar clientes.",
         "featured": false,
         "features": [
           "Diseño personalizado y moderno",
           "Adaptable a celulares y tablets",
-          "Dominio y alojamiento (1 año)",
           "Botón de contacto directo a WhatsApp",
-          "Posicionamiento básico en Google (SEO)",
-          "Certificado de seguridad (Candado verde)"
+          "Posicionamiento básico en Google (SEO)"
         ]
       },
       {
         "id": "ecommerce",
         "category": "web",
         "name": "Tiendas en Línea",
-        "tagline": "Vende 24/7 sin intermediarios",
-        "price": "350.000",
-        "promo_message": "Tu negocio abierto 24/7. Págalo a cuotas y recupera tu inversión con tus primeras ventas.",
+        "tagline": "Vende 24/7 directo por WhatsApp",
+        "price": "1.000.000",
+        "from": false,
+        "hosting": {
+          "included": true,
+          "label": "Dominio y hosting por 1 año"
+        },
+        "promo_message": "Tus clientes arman el pedido en la tienda y te llega completo a tu WhatsApp, sin pasarelas ni comisiones por venta.",
         "featured": true,
         "features": [
           "Catálogo autogestionable de productos",
-          "Carrito de compras integrado",
-          "Pagos con tarjeta y transferencias",
-          "Dominio y alojamiento (1 año)",
-          "Panel fácil para administrar ventas",
-          "Optimización para vender más"
+          "Carrito que envía el pedido completo a tu WhatsApp",
+          "Sin pasarelas de pago ni comisiones por venta",
+          "Panel fácil para administrar productos y pedidos",
+          "Adaptable a celulares y tablets"
         ]
       },
       {
@@ -792,7 +772,12 @@
         "category": "web",
         "name": "Sistemas de Gestión",
         "tagline": "Automatiza y controla tu negocio",
-        "price": "350.000",
+        "price": "750.000",
+        "from": true,
+        "hosting": {
+          "included": true,
+          "label": "Dominio y hosting por 1 año"
+        },
         "promo_message": "Págalo en cuotas. El software se adapta a ti, no tú al software. Ahorra cientos de horas automatizando procesos.",
         "featured": false,
         "features": [
@@ -805,21 +790,73 @@
         ]
       },
       {
-        "id": "support",
-        "category": "support",
-        "name": "Mantenimiento de Computadores",
-        "tagline": "Tu equipo más fresco y rápido",
-        "price": "80.000",
-        "promo_message": "Mantenimiento preventivo en Pitalito para que tu computador trabaje más fresco y dure más.",
+        "id": "advisory",
+        "category": "advisory",
+        "layout": "hero",
+        "name": "Asesoría tecnológica",
+        "tagline": "Toma las mejores decisiones tecnológicas",
+        "description": "Te acompañamos desde el diagnóstico hasta la puesta en marcha: qué comprar, qué digitalizar primero y cómo aprovechar mejor lo que ya tienes.",
+        "promo_message": "¡Totalmente GRATIS si desarrollas tu proyecto con Scryved! Te devolvemos el valor de la asesoría.",
         "featured": false,
         "features": [
-          "Limpieza física interna y externa",
-          "Cambio de pasta térmica",
-          "Limpieza general del equipo"
+          "Diagnóstico tecnológico",
+          "Asesoría en compra de equipos y software",
+          "Planificación de la transformación digital",
+          "Optimización de recursos",
+          "Acompañamiento en proyectos"
+        ]
+      },
+      {
+        "id": "courses",
+        "category": "advisory",
+        "layout": "side",
+        "name": "Cursos de tecnología",
+        "tagline": "Aprende con quienes construyen software",
+        "description": "Clases de programación e introducción a la ingeniería, para personas y grupos.",
+        "featured": false,
+        "features": [
+          "Clases de programación",
+          "Introducción a la ingeniería",
+          "Para personas y grupos"
+        ],
+        "cta": "Pedir información",
+        "whatsapp_message": "Hola Scryved 👋 Me interesan los *Cursos de tecnología* (clases de programación e introducción a la ingeniería) y quisiera más información."
+      },
+      {
+        "id": "cloud",
+        "category": "cloud",
+        "name": "Infraestructura en la Nube",
+        "tagline": "Servidores y bases de datos seguras",
+        "promo_message": "Paga solo por lo que usas. Escalabilidad infinita sin comprar costosos servidores físicos.",
+        "featured": false,
+        "features": [
+          "Migración de sistemas a la nube",
+          "Configuración de servidores (AWS, Google)",
+          "Copias de seguridad automáticas (Backups)",
+          "Alta disponibilidad y rapidez",
+          "Monitoreo 24/7 del sistema",
+          "Protección contra ataques web"
         ]
       }
     ],
     "whatsapp_message": "Hola Scryved 👋 Me interesa el servicio de *{plan}* y quisiera más información."
+  },
+  "TechService": {
+    "tag": "Servicio · Pitalito",
+    "title": "Servicio técnico",
+    "description": "Mantenimiento preventivo en Pitalito para que tu computador trabaje más fresco y dure más.",
+    "price": "80.000",
+    "currency": "COP",
+    "includes": "Incluye",
+    "features": [
+      "Limpieza física interna y externa",
+      "Cambio de pasta térmica",
+      "Limpieza general del equipo"
+    ],
+    "cta": "Agendar por WhatsApp",
+    "cta_label": "Agendar servicio técnico por WhatsApp",
+    "details": "Ver detalles del servicio",
+    "whatsapp_message": "Hola Scryved 👋 Quiero agendar el *Servicio técnico* (mantenimiento de computador por $80.000)."
   },
   "CookieBanner": {
     "title": "Usamos Cookies",
@@ -831,49 +868,74 @@
   "Privacy": {
     "title": "Política de",
     "title_highlight": "Privacidad",
-    "updated": "Última actualización: ",
+    "updated": "Última actualización: 6 de diciembre de 2026",
     "sections": [
       {
-        "title": "1. Información que recopilamos",
-        "content": "En Scryved, recopilamos información que usted nos proporciona directamente cuando utiliza nuestros servicios, como cuando completa un formulario de contacto, solicita una cotización o se comunica con nosotros para soporte. Esta información puede incluir su nombre, dirección de correo electrónico, número de teléfono y detalles de su proyecto."
-      },
-      {
-        "title": "2. Uso de la información",
-        "content": "Utilizamos la información que recopilamos para:",
+        "title": "1. Responsable del tratamiento",
+        "content": "El sitio web scryved.com y los servicios de Scryved los presta {owner}, persona natural, con domicilio en Pitalito, Huila (Colombia). {owner} es el responsable del tratamiento de los datos personales que se recogen a través de este sitio, conforme a la Ley 1581 de 2012 y sus decretos reglamentarios.",
         "list": [
-          "Proporcionar, operar y mantener nuestros servicios.",
-          "Mejorar, personalizar y expandir nuestros servicios.",
-          "Comprender y analizar cómo utiliza nuestros servicios.",
-          "Desarrollar nuevos productos, servicios, características y funcionalidades.",
-          "Comunicarnos con usted para servicio al cliente."
+          "Dirección: {address}",
+          "Correo: {email}",
+          "WhatsApp: {phone}"
         ]
       },
       {
-        "title": "3. Archivos de registro",
-        "content": "Scryved sigue un procedimiento estándar de uso de archivos de registro. Estos archivos registran a los visitantes cuando visitan sitios web. La información recopilada incluye direcciones IP, tipo de navegador, proveedor de servicios de Internet (ISP), fecha y hora, y páginas de referencia/salida."
+        "title": "2. Información que recopilamos",
+        "content": "Recopilamos la información que usted nos proporciona directamente cuando utiliza nuestros servicios, por ejemplo al completar el formulario de contacto, solicitar una cotización o escribirnos para recibir soporte. Esta información puede incluir su nombre, correo electrónico, número de teléfono y detalles de su proyecto."
       },
       {
-        "title": "4. Cookies",
-        "content": "Como cualquier otro sitio web, Scryved utiliza 'cookies'. Estas cookies se utilizan para almacenar información, incluidas las preferencias de los visitantes y las páginas a las que accedió. La información se utiliza para optimizar la experiencia de los usuarios personalizando el contenido."
+        "title": "3. Finalidad del tratamiento",
+        "content": "Utilizamos la información que recopilamos para:",
+        "list": [
+          "Proporcionar, operar y mantener nuestros servicios.",
+          "Mejorar, personalizar y ampliar nuestros servicios.",
+          "Comprender y analizar cómo se utilizan nuestros servicios.",
+          "Desarrollar nuevos productos, servicios y funcionalidades.",
+          "Comunicarnos con usted para atención al cliente."
+        ]
       },
       {
-        "title": "5. Contacto",
-        "content": "Si tiene alguna pregunta sobre esta Política de Privacidad, puede contactarnos a: scryved@gmail.com"
+        "title": "4. Archivos de registro",
+        "content": "Scryved sigue un procedimiento estándar de uso de archivos de registro. Estos archivos registran a los visitantes cuando visitan sitios web. La información recopilada incluye direcciones IP, tipo de navegador, proveedor de servicios de Internet (ISP), fecha y hora, y páginas de referencia o salida."
+      },
+      {
+        "title": "5. Cookies",
+        "content": "Como cualquier otro sitio web, Scryved utiliza cookies. Estas cookies se usan para almacenar información, como las preferencias de los visitantes y las páginas visitadas, con el fin de optimizar la experiencia de los usuarios."
+      },
+      {
+        "title": "6. Derechos de los titulares",
+        "content": "De acuerdo con la Ley 1581 de 2012, como titular de los datos usted tiene derecho a:",
+        "list": [
+          "Conocer, actualizar y rectificar sus datos personales.",
+          "Solicitar prueba de la autorización otorgada para el tratamiento.",
+          "Ser informado sobre el uso que se ha dado a sus datos.",
+          "Presentar quejas ante la Superintendencia de Industria y Comercio.",
+          "Revocar la autorización y/o solicitar la supresión de sus datos.",
+          "Acceder de forma gratuita a sus datos personales."
+        ]
+      },
+      {
+        "title": "7. Cómo ejercer sus derechos",
+        "content": "Para consultas, reclamos o para ejercer cualquiera de estos derechos, contacte a {owner} por correo a {email}, por WhatsApp al {phone} o por escrito en {address}. Las consultas se atienden en un plazo máximo de diez (10) días hábiles y los reclamos en un plazo máximo de quince (15) días hábiles, según la Ley 1581 de 2012."
       }
     ]
   },
   "Terms": {
     "title": "Términos y",
     "title_highlight": "Condiciones",
-    "updated": "Última actualización: ",
+    "updated": "Última actualización: 6 de diciembre de 2026",
     "sections": [
       {
-        "title": "1. Introducción",
-        "content": "Estos términos y condiciones describen las reglas y regulaciones para el uso del sitio web y los servicios de Scryved. Al acceder a este sitio web, asumimos que acepta estos términos."
+        "title": "1. Quién presta el servicio",
+        "content": "El sitio web scryved.com y los servicios ofrecidos bajo la marca Scryved los presta {owner}, persona natural, con domicilio en Pitalito, Huila (Colombia). Scryved es la marca con la que {owner} ofrece sus servicios de ingeniería de software."
       },
       {
-        "title": "2. Licencia y Uso",
-        "content": "A menos que se indique lo contrario, Scryved posee los derechos de propiedad intelectual de todo el material en el sitio web y los proyectos desarrollados, según los acuerdos contractuales específicos de cada cliente. Usted no debe:",
+        "title": "2. Aceptación",
+        "content": "Estos términos y condiciones describen las reglas para el uso del sitio web y los servicios de Scryved. Al acceder a este sitio web, usted acepta estos términos."
+      },
+      {
+        "title": "3. Licencia y uso",
+        "content": "A menos que se indique lo contrario, Scryved posee los derechos de propiedad intelectual de todo el material del sitio web y de los proyectos desarrollados, según los acuerdos contractuales específicos de cada cliente. Usted no debe:",
         "list": [
           "Republicar material sin autorización.",
           "Vender, alquilar o sublicenciar material de Scryved.",
@@ -881,16 +943,25 @@
         ]
       },
       {
-        "title": "3. Servicios y Cotizaciones",
-        "content": "Todas las cotizaciones, estimaciones de tiempo y entregables discutidos en este sitio están sujetos a revisión y aprobación final mediante un contrato de desarrollo de software independiente."
+        "title": "4. Servicios y cotizaciones",
+        "content": "Todas las cotizaciones, estimaciones de tiempo y entregables discutidos en este sitio están sujetos a revisión y aprobación final mediante un acuerdo de servicios independiente con cada cliente. Los precios publicados están en pesos colombianos y son de referencia."
       },
       {
-        "title": "4. Exención de responsabilidad",
-        "content": "En la medida máxima permitida por la ley aplicable, excluimos todas las representaciones, garantías y condiciones relacionadas con nuestro sitio web y el uso de este sitio web."
+        "title": "5. Exención de responsabilidad",
+        "content": "En la medida máxima permitida por la ley aplicable, excluimos todas las representaciones, garantías y condiciones relacionadas con nuestro sitio web y su uso."
       },
       {
-        "title": "5. Modificaciones",
-        "content": "Scryved se reserva el derecho de revisar estos Términos en cualquier momento. Al usar este sitio web, se espera que revise estos Términos periódicamente."
+        "title": "6. Modificaciones",
+        "content": "Scryved se reserva el derecho de revisar estos términos en cualquier momento. Al usar este sitio web, se espera que los revise periódicamente."
+      },
+      {
+        "title": "7. Contacto",
+        "content": "Para cualquier consulta sobre estos términos puede escribir a:",
+        "list": [
+          "Dirección: {address}",
+          "Correo: {email}",
+          "WhatsApp: {phone}"
+        ]
       }
     ]
   },

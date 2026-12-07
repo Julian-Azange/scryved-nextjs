@@ -45,7 +45,17 @@
       "Freedom Oficial",
       "Dulce Martina"
     ],
-    "live_label": "In production"
+    "live_label": "In production",
+    "scenes": [
+      "Web development",
+      "Mobile apps",
+      "SaaS platforms",
+      "UI/UX design",
+      "Infrastructure & deployment",
+      "Support & maintenance"
+    ],
+    "scenes_label": "Scenes by service",
+    "scene_go": "Show scene {n}: {label}"
   },
   "About": {
     "tag": "About Scryved",
@@ -607,16 +617,16 @@
     "address": "Pitalito, Huila, Colombia",
     "phone": "+57 314 302 5929",
     "email": "scryved@gmail.com",
-    "copyright": "All rights reserved.",
+    "copyright": "© {year} Scryved · {owner}. All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions",
-    "legal": "Scryved is a brand of {company} · Tax ID (NIT) {nit}",
     "nav": {
       "home": "Home",
       "about": "About",
       "services": "Services",
       "portfolio": "Portfolio"
-    }
+    },
+    "legal_statement": "Scryved is an independent software engineering studio led by {owner}."
   },
   "FinanLock": {
     "section_tag": "Our Flagship Product",
@@ -691,107 +701,132 @@
     "tag": "Plans & Pricing",
     "title": "Transparent",
     "title_highlight": "Investment.",
-    "subtitle": "Technology solutions tailored to every stage of your business. All plans include domain, hosting and support for 1 year.",
-    "cta_label": "Custom quote via WhatsApp",
-    "note": "Prices in Colombian pesos. Custom quotes based on project scope.",
+    "subtitle": "Technology solutions tailored to every stage of your business. Each plan clearly states what it includes and what it doesn’t.",
+    "note": "Final prices in Colombian pesos. Custom quotes based on project scope.",
     "featured_badge": "Most Popular",
     "from": "From",
     "currency": "COP",
-    "per_project": "/ project",
-    "includes": "Includes:",
+    "quote": "Get a quote",
+    "quote_hint": "Priced to your needs",
+    "includes": "Includes",
     "ask_price": "Get a quote",
+    "ask_price_label": "Get a quote for {plan} on WhatsApp",
     "categories": [
       {
         "id": "web",
-        "label": "Web Development"
+        "label": "Web development"
       },
       {
-        "id": "it",
-        "label": "IT Consulting"
+        "id": "advisory",
+        "label": "Consulting & courses"
       },
       {
         "id": "cloud",
-        "label": "Cloud Infrastructure"
-      },
-      {
-        "id": "support",
-        "label": "Tech Support"
+        "label": "Infrastructure"
       }
     ],
     "plans": [
       {
-        "id": "landing",
+        "id": "web",
         "category": "web",
         "name": "Websites",
         "tagline": "Your professional digital presence",
-        "price": "250.000",
-        "promo_message": "Take it at your pace: Pay in comfortable installments while your site starts generating clients.",
+        "price": "300.000",
+        "from": true,
+        "hosting": {
+          "included": false,
+          "label": "Domain and hosting not included (quoted separately)"
+        },
+        "promo_message": "Take it at your pace: pay in comfortable installments while your site starts bringing in clients.",
         "featured": false,
         "features": [
-          "Custom and responsive design",
-          "Custom domain for 1 year",
-          "Web hosting for 1 year",
-          "Contact / WhatsApp section",
-          "Basic SEO optimization",
-          "SSL Certificate (HTTPS)"
+          "Custom, modern design",
+          "Works on phones and tablets",
+          "Direct WhatsApp contact button",
+          "Basic Google positioning (SEO)"
         ]
       },
       {
         "id": "ecommerce",
         "category": "web",
         "name": "Online Stores",
-        "tagline": "Sell 24/7 without intermediaries",
-        "price": "350.000",
-        "promo_message": "Your business open 24/7. Pay in installments and recover your investment with your first sales.",
+        "tagline": "Sell 24/7 straight through WhatsApp",
+        "price": "1.000.000",
+        "from": false,
+        "hosting": {
+          "included": true,
+          "label": "Domain and hosting for 1 year"
+        },
+        "promo_message": "Your customers build their order in the store and it arrives complete on your WhatsApp, with no payment gateways or sales commissions.",
         "featured": true,
         "features": [
-          "Domain and hosting for 1 year",
-          "Product and category management",
-          "Custom multimedia gallery",
-          "Integrated payment gateway",
-          "Admin dashboard",
-          "Advanced SEO for e-commerce"
+          "Self-managed product catalog",
+          "Cart that sends the full order to your WhatsApp",
+          "No payment gateways or sales commissions",
+          "Easy panel to manage products and orders",
+          "Works on phones and tablets"
         ]
       },
       {
         "id": "management",
         "category": "web",
         "name": "Management Systems",
-        "tagline": "Automate and scale your business",
-        "price": "350.000",
-        "promo_message": "Pay in installments. The software adapts to you, not the other way around. Save hundreds of hours automating processes.",
+        "tagline": "Automate and control your business",
+        "price": "750.000",
+        "from": true,
+        "hosting": {
+          "included": true,
+          "label": "Domain and hosting for 1 year"
+        },
+        "promo_message": "Pay in installments. The software adapts to you, not the other way around. Save hundreds of hours by automating processes.",
         "featured": false,
         "features": [
-          "Custom tailored software",
-          "Users and custom roles",
-          "Reports and statistics",
-          "Scalable database",
-          "Technical support included"
+          "Software tailored to your company",
+          "Inventory and invoicing control",
+          "Users with different permissions",
+          "Automatic reports and metrics",
+          "Secure cloud database",
+          "Training and support included"
         ]
       },
       {
-        "id": "it",
-        "category": "it",
-        "name": "IT Consulting",
+        "id": "advisory",
+        "category": "advisory",
+        "layout": "hero",
+        "name": "Technology consulting",
         "tagline": "Make the best technology decisions",
-        "price": "Get Quote",
-        "promo_message": "Totally FREE if you decide to develop your project with us! We refund the consulting fee.",
-        "featured": true,
+        "description": "We guide you from diagnosis to launch: what to buy, what to digitize first and how to get more out of what you already have.",
+        "promo_message": "Totally FREE if you build your project with Scryved! We refund the consulting fee.",
+        "featured": false,
         "features": [
-          "Technology problem diagnosis",
-          "Equipment and software purchasing advice",
+          "Technology diagnosis",
+          "Advice on buying equipment and software",
           "Digital transformation planning",
-          "Information security audit",
-          "IT resource optimization",
+          "Resource optimization",
           "Project guidance"
         ]
+      },
+      {
+        "id": "courses",
+        "category": "advisory",
+        "layout": "side",
+        "name": "Technology courses",
+        "tagline": "Learn from people who build software",
+        "description": "Programming classes and an introduction to engineering, for individuals and groups.",
+        "featured": false,
+        "features": [
+          "Programming classes",
+          "Introduction to engineering",
+          "For individuals and groups"
+        ],
+        "cta": "Ask for details",
+        "whatsapp_message": "Hi Scryved 👋 I'm interested in the *Technology courses* (programming classes and introduction to engineering) and would like more information."
       },
       {
         "id": "cloud",
         "category": "cloud",
         "name": "Cloud Infrastructure",
         "tagline": "Secure servers and databases",
-        "price": "Get Quote",
         "promo_message": "Pay only for what you use. Infinite scalability without buying expensive physical servers.",
         "featured": false,
         "features": [
@@ -802,23 +837,26 @@
           "24/7 system monitoring",
           "Protection against web attacks"
         ]
-      },
-      {
-        "id": "support",
-        "category": "support",
-        "name": "Computer Maintenance",
-        "tagline": "A cooler, faster computer",
-        "price": "80.000",
-        "promo_message": "Preventive maintenance in Pitalito so your computer runs cooler and lasts longer.",
-        "featured": false,
-        "features": [
-          "Internal and external physical cleaning",
-          "Thermal paste replacement",
-          "General cleaning of the computer"
-        ]
       }
     ],
     "whatsapp_message": "Hi Scryved 👋 I'm interested in *{plan}* and would like more information."
+  },
+  "TechService": {
+    "tag": "Service · Pitalito",
+    "title": "Tech service",
+    "description": "Preventive maintenance in Pitalito so your computer runs cooler and lasts longer.",
+    "price": "80.000",
+    "currency": "COP",
+    "includes": "Includes",
+    "features": [
+      "Internal and external physical cleaning",
+      "Thermal paste replacement",
+      "General cleaning of the computer"
+    ],
+    "cta": "Book on WhatsApp",
+    "cta_label": "Book the tech service on WhatsApp",
+    "details": "See service details",
+    "whatsapp_message": "Hi Scryved 👋 I'd like to book the *Tech service* (computer maintenance for $80.000 COP)."
   },
   "CookieBanner": {
     "title": "We Use Cookies",
@@ -830,49 +868,74 @@
   "Privacy": {
     "title": "Privacy",
     "title_highlight": "Policy",
-    "updated": "Last updated: ",
+    "updated": "Last updated: December 6, 2026",
     "sections": [
       {
-        "title": "1. Information We Collect",
-        "content": "At Scryved, we collect information that you provide directly when you use our services, such as when you fill out a contact form, request a quote, or contact us for support. This information may include your name, email address, phone number, and project details."
+        "title": "1. Data controller",
+        "content": "The scryved.com website and Scryved services are provided by {owner}, an individual (sole proprietor) domiciled in Pitalito, Huila (Colombia). {owner} is the controller of the personal data collected through this site, in accordance with Colombian Law 1581 of 2012 and its regulations.",
+        "list": [
+          "Address: {address}",
+          "Email: {email}",
+          "WhatsApp: {phone}"
+        ]
       },
       {
-        "title": "2. Use of Information",
+        "title": "2. Information we collect",
+        "content": "We collect the information you provide directly when you use our services, for example when you fill in the contact form, request a quote or reach out for support. This information may include your name, email address, phone number and project details."
+      },
+      {
+        "title": "3. Purpose of processing",
         "content": "We use the information we collect to:",
         "list": [
-          "Provide, operate, and maintain our services.",
-          "Improve, personalize, and expand our services.",
-          "Understand and analyze how you use our services.",
-          "Develop new products, services, features, and functionality.",
+          "Provide, operate and maintain our services.",
+          "Improve, personalize and expand our services.",
+          "Understand and analyze how our services are used.",
+          "Develop new products, services and features.",
           "Communicate with you for customer service."
         ]
       },
       {
-        "title": "3. Log Files",
-        "content": "Scryved follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected includes IP addresses, browser type, Internet Service Provider (ISP), date and time stamp, and referring/exit pages."
+        "title": "4. Log files",
+        "content": "Scryved follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected includes IP addresses, browser type, Internet Service Provider (ISP), date and time stamp, and referring or exit pages."
       },
       {
-        "title": "4. Cookies",
-        "content": "Like any other website, Scryved uses 'cookies'. These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed. The information is used to optimize the users' experience by customizing content."
+        "title": "5. Cookies",
+        "content": "Like any other website, Scryved uses cookies. These cookies store information such as visitor preferences and the pages visited, in order to optimize the user experience."
       },
       {
-        "title": "5. Contact",
-        "content": "If you have any questions about this Privacy Policy, you can contact us at: scryved@gmail.com"
+        "title": "6. Data subject rights",
+        "content": "Under Law 1581 of 2012, as the data subject you have the right to:",
+        "list": [
+          "Know, update and correct your personal data.",
+          "Request proof of the authorization granted for processing.",
+          "Be informed about how your data has been used.",
+          "File complaints with the Superintendency of Industry and Commerce (SIC).",
+          "Revoke the authorization and/or request deletion of your data.",
+          "Access your personal data free of charge."
+        ]
+      },
+      {
+        "title": "7. How to exercise your rights",
+        "content": "For inquiries, claims or to exercise any of these rights, contact {owner} by email at {email}, on WhatsApp at {phone} or in writing at {address}. Inquiries are answered within ten (10) business days and claims within fifteen (15) business days, as set out in Law 1581 of 2012."
       }
     ]
   },
   "Terms": {
     "title": "Terms and",
     "title_highlight": "Conditions",
-    "updated": "Last updated: ",
+    "updated": "Last updated: December 6, 2026",
     "sections": [
       {
-        "title": "1. Introduction",
-        "content": "These terms and conditions outline the rules and regulations for the use of Scryved's website and services. By accessing this website we assume you accept these terms."
+        "title": "1. Who provides the service",
+        "content": "The scryved.com website and the services offered under the Scryved brand are provided by {owner}, an individual (sole proprietor) domiciled in Pitalito, Huila (Colombia). Scryved is the brand under which {owner} offers software engineering services."
       },
       {
-        "title": "2. License and Use",
-        "content": "Unless otherwise stated, Scryved owns the intellectual property rights for all material on the website and developed projects, according to specific client contractual agreements. You must not:",
+        "title": "2. Acceptance",
+        "content": "These terms and conditions outline the rules for using the Scryved website and services. By accessing this website, you accept these terms."
+      },
+      {
+        "title": "3. License and use",
+        "content": "Unless otherwise stated, Scryved owns the intellectual property rights for all material on the website and the projects developed, according to the specific contractual agreements with each client. You must not:",
         "list": [
           "Republish material without authorization.",
           "Sell, rent or sub-license material from Scryved.",
@@ -880,16 +943,25 @@
         ]
       },
       {
-        "title": "3. Services and Quotes",
-        "content": "All quotes, time estimates, and deliverables discussed on this site are subject to review and final approval through a separate software development contract."
+        "title": "4. Services and quotes",
+        "content": "All quotes, time estimates and deliverables discussed on this site are subject to review and final approval through a separate service agreement with each client. Published prices are in Colombian pesos and are for reference."
       },
       {
-        "title": "4. Disclaimer",
-        "content": "To the maximum extent permitted by applicable law, we exclude all representations, warranties and conditions relating to our website and the use of this website."
+        "title": "5. Disclaimer",
+        "content": "To the maximum extent permitted by applicable law, we exclude all representations, warranties and conditions relating to our website and its use."
       },
       {
-        "title": "5. Modifications",
-        "content": "Scryved reserves the right to revise these Terms at any time. By using this website you are expected to review these Terms on a regular basis."
+        "title": "6. Changes",
+        "content": "Scryved reserves the right to revise these terms at any time. By using this website, you are expected to review them periodically."
+      },
+      {
+        "title": "7. Contact",
+        "content": "For any question about these terms you can reach us at:",
+        "list": [
+          "Address: {address}",
+          "Email: {email}",
+          "WhatsApp: {phone}"
+        ]
       }
     ]
   },
