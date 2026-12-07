@@ -1,14 +1,15 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Link } from '@/src/i18n/routing';
+import { Link, usePathname } from '@/src/i18n/routing';
 import SectionLink from './SectionLink';
 import LanguageToggle from '../ui/LanguageToggle';
 import { cn } from '@/src/lib/utils';
-import Magnetic from '@/src/components/motion/Magnetic';
+import QuoteButton from '../ui/QuoteButton';
+import MobileMenu, { type MenuItem } from './MobileMenu';
 
 const RollingText = ({ text }: { text: string }) => {
     return (
@@ -34,8 +35,19 @@ const RollingText = ({ text }: { text: string }) => {
 
 type NavHref = `/#${string}` | '/about';
 
-// Menú móvil: se cierra y, cuando el overlay termina de salir, se desplaza a la sección.
-const MOBILE_SCROLL_DELAY = 350;
+/** Secciones de la portada que tienen enlace en el menú (para marcar la que está en pantalla). */
+const SPY_IDS = ['home', 'services', 'portfolio', 'pricing', 'contact'];
+
+/** Sección de la portada en pantalla: la última cuyo inicio ya pasó el 35 % de la ventana. */
+function sectionInView() {
+    const probe = window.innerHeight * 0.35;
+    let current: string | null = null;
+    for (const id of SPY_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= probe) current = id;
+    }
+    return current;
+}
 
 /** Ancla de la portada → SectionLink; otra ruta (/about) → Link normal que cierra el menú. */
 function NavLink({ href, onNavigate, scrollDelay, className, children }: {
@@ -63,7 +75,22 @@ const Navbar = () => {
     const t = useTranslations('Navbar');
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const closeMenu = () => setIsOpen(false);
+    const [activeSection, setActiveSection] = useState<string | null>(null);
+    const pathname = usePathname();
+    const toggleRef = useRef<HTMLButtonElement>(null);
+    const menuId = useId();
+
+    // Cerrar devuelve el foco al botón del menú. Estable: el menú lo usa en su efecto.
+    const closeMenu = useCallback(() => {
+        setIsOpen(false);
+        toggleRef.current?.focus({ preventScroll: true });
+    }, []);
+    const toggleMenu = () => {
+        if (isOpen) return closeMenu();
+        // La sección activa se calcula al abrir: con el menú abierto el fondo no se desplaza.
+        setActiveSection(pathname === '/' ? sectionInView() : null);
+        setIsOpen(true);
+    };
 
     useEffect(() => {
         const handleScroll = () => {
@@ -74,14 +101,6 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-    }, [isOpen]);
-
     const navItems: { id: string; name: string; number: string; href: NavHref }[] = [
         { id: 'nav-home', name: t('home'), number: '01', href: '/#home' },
         { id: 'nav-services', name: t('services'), number: '02', href: '/#services' },
@@ -90,6 +109,8 @@ const Navbar = () => {
         { id: 'nav-contact', name: t('contact') || 'Contacto', number: '05', href: '/#contact' },
         { id: 'nav-about', name: t('about'), number: '06', href: '/about' },
     ];
+    // En el menú móvil también está /team (página propia del equipo).
+    const mobileItems: MenuItem[] = [...navItems, { id: 'nav-team', name: t('team'), number: '07', href: '/team' }];
 
     return (
         <>
@@ -168,108 +189,39 @@ const Navbar = () => {
                     <div className="hidden lg:flex items-center gap-5">
                         <LanguageToggle />
                         
-                        <Magnetic strength={0.25}>
-                        <SectionLink
-                            href="/#contact"
-                            className="flex items-center gap-3 pl-1.5 pr-5 py-1.5 rounded-full font-medium text-[13px] hover:scale-105 transition-all duration-500 shadow-[0_0_20px_rgba(163,230,53,0.15)] group bg-[#a3e635] text-[#050505]"
-                        >
-                            <div className="relative flex items-center">
-                                <div className="relative w-7 h-7 rounded-full overflow-hidden bg-[#050505]">
-                                    <Image src="/assets/team/julian.jpg" alt="Contact" fill sizes="28px" className="object-cover" />
-                                </div>
-                                <div className="absolute -right-2 w-4 h-4 rounded-full flex items-center justify-center shadow-sm border bg-[#050505] text-[#a3e635] border-[#a3e635]/20">
-                                    <span className="text-[10px] font-bold leading-none">+</span>
-                                </div>
-                            </div>
-                            <span className="ml-1 tracking-tight">{t('discuss_project')}</span>
-                        </SectionLink>
-                        </Magnetic>
+                        <QuoteButton />
                     </div>
 
                     {/* MOBILE TOGGLE BUTTON */}
-                    <div className="lg:hidden flex items-center gap-4 z-50">
-                        <div className={`transition-opacity duration-300 ${isOpen ? 'opacity-0' : 'opacity-100'}`}>
+                    <div className="lg:hidden flex items-center gap-3 z-50">
+                        {/* Con el menú abierto el idioma se elige dentro del panel */}
+                        <div className={cn('transition-opacity duration-300', isOpen ? 'invisible opacity-0' : 'opacity-100')}>
                             <LanguageToggle />
                         </div>
 
+                        {/* Hamburguesa → X: las líneas de los extremos se cruzan y la del medio (lima) se recoge */}
                         <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="relative w-10 h-10 flex flex-col justify-center items-center group focus:outline-none"
-                            aria-label="Toggle Menu"
+                            ref={toggleRef}
+                            type="button"
+                            onClick={toggleMenu}
+                            aria-expanded={isOpen}
+                            aria-controls={menuId}
+                            aria-label={t(isOpen ? 'menu_close' : 'menu_open')}
+                            className="relative -mr-2 flex h-11 w-11 items-center justify-center rounded-full transition-[transform,background-color] duration-200 active:scale-90 active:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a3e635] motion-reduce:active:scale-100"
                         >
-                            <span className={`block h-0.5 w-6 rounded-full transition-all duration-300 ease-out bg-white ${isOpen ? 'rotate-45 translate-y-1' : '-translate-y-1'}`} />
-                            <span className={`block h-0.5 w-6 rounded-full transition-all duration-300 ease-out my-0.5 bg-white ${isOpen ? 'opacity-0' : 'opacity-100'}`} />
-                            <span className={`block h-0.5 w-6 rounded-full transition-all duration-300 ease-out bg-white ${isOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-1'}`} />
+                            <span aria-hidden="true" className="relative block h-4 w-6">
+                                <span className={cn('absolute right-0 top-0 h-0.5 w-6 rounded-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none', isOpen && 'translate-y-[7px] rotate-45')} />
+                                <span className={cn('absolute right-0 top-[7px] h-0.5 w-4 origin-right rounded-full bg-[#a3e635] transition-[transform,opacity] duration-300 motion-reduce:transition-none', isOpen && 'scale-x-0 opacity-0')} />
+                                <span className={cn('absolute right-0 top-[14px] h-0.5 w-6 rounded-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none', isOpen && '-translate-y-[7px] -rotate-45')} />
+                            </span>
                         </button>
                     </div>
                 </div>
             </motion.nav>
 
-            {/* MOBILE MENU FULL SCREEN OVERLAY */}
+            {/* Menú móvil a pantalla completa */}
             <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, backdropFilter: "blur(0px) brightness(1)" }}
-                        animate={{ opacity: 1, backdropFilter: "blur(32px) brightness(0.3)" }}
-                        exit={{ opacity: 0, backdropFilter: "blur(0px) brightness(1)" }}
-                        transition={{ duration: 0.4 }}
-                        className="fixed inset-0 z-40 bg-black/60 lg:hidden flex flex-col justify-center items-center"
-                    >
-                        <motion.ul
-                            className="flex flex-col items-center space-y-8 text-center relative z-10 w-full px-8"
-                            initial="closed"
-                            animate="open"
-                            exit="closed"
-                            variants={{
-                                open: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
-                                closed: { transition: { staggerChildren: 0.05, staggerDirection: -1 } }
-                            }}
-                        >
-                            {navItems.map((item) => (
-                                <motion.li
-                                    key={item.id}
-                                    variants={{
-                                        open: { y: 0, opacity: 1 },
-                                        closed: { y: 20, opacity: 0 }
-                                    }}
-                                    className="w-full flex justify-center items-start gap-2"
-                                >
-                                    <NavLink
-                                        href={item.href}
-                                        onNavigate={closeMenu}
-                                        scrollDelay={MOBILE_SCROLL_DELAY}
-                                        className="text-4xl font-semibold text-white hover:text-[#a3e635] transition-colors tracking-tight"
-                                    >
-                                        {item.name}
-                                    </NavLink>
-                                    <span className="text-lime-gradient text-sm text-[#a3e635] font-mono">{item.number}</span>
-                                </motion.li>
-                            ))}
-
-                            <motion.li
-                                variants={{ open: { y: 0, opacity: 1 }, closed: { y: 20, opacity: 0 } }}
-                                className="w-full mt-8 flex justify-center"
-                            >
-                                <SectionLink
-                                    href="/#contact"
-                                    onNavigate={closeMenu}
-                                    scrollDelay={MOBILE_SCROLL_DELAY}
-                                    className="flex items-center gap-3 bg-[#a3e635] text-[#050505] pl-2 pr-8 py-2 rounded-full font-medium text-lg hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(163,230,53,0.15)]"
-                                >
-                                    <div className="relative flex items-center">
-                                        <div className="relative w-10 h-10 rounded-full overflow-hidden bg-muted">
-                                            <Image src="/assets/team/julian.jpg" alt="Contact" fill sizes="28px" className="object-cover" />
-                                        </div>
-                                        <div className="absolute -right-2.5 w-5 h-5 rounded-full bg-[#050505] flex items-center justify-center text-[#a3e635] shadow-sm border border-[#a3e635]/20">
-                                            <span className="text-xs font-bold leading-none">+</span>
-                                        </div>
-                                    </div>
-                                    <span className="ml-2">{t('discuss_project')}</span>
-                                </SectionLink>
-                            </motion.li>
-                        </motion.ul>
-                    </motion.div>
-                )}
+                {isOpen && <MobileMenu id={menuId} items={mobileItems} activeSection={activeSection} onClose={closeMenu} toggleRef={toggleRef} />}
             </AnimatePresence>
         </>
     );
