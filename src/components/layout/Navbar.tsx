@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Link, usePathname } from '@/src/i18n/routing';
+import { Link } from '@/src/i18n/routing';
+import SectionLink from './SectionLink';
 import LanguageToggle from '../ui/LanguageToggle';
 import { cn } from '@/src/lib/utils';
 import Magnetic from '@/src/components/motion/Magnetic';
@@ -31,26 +32,38 @@ const RollingText = ({ text }: { text: string }) => {
     );
 };
 
+type NavHref = `/#${string}` | '/about';
+
+// Menú móvil: se cierra y, cuando el overlay termina de salir, se desplaza a la sección.
+const MOBILE_SCROLL_DELAY = 350;
+
+/** Ancla de la portada → SectionLink; otra ruta (/about) → Link normal que cierra el menú. */
+function NavLink({ href, onNavigate, scrollDelay, className, children }: {
+    href: NavHref;
+    onNavigate: () => void;
+    scrollDelay?: number;
+    className: string;
+    children: React.ReactNode;
+}) {
+    if (href.startsWith('/#')) {
+        return (
+            <SectionLink href={href as `/#${string}`} onNavigate={onNavigate} scrollDelay={scrollDelay} className={className}>
+                {children}
+            </SectionLink>
+        );
+    }
+    return (
+        <Link href={href} onClick={onNavigate} className={className}>
+            {children}
+        </Link>
+    );
+}
+
 const Navbar = () => {
     const t = useTranslations('Navbar');
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const pathname = usePathname();
-
-    const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-        if (href.startsWith('/#') && pathname === '/') {
-            e.preventDefault();
-            setIsOpen(false);
-            const targetId = href.replace('/#', '');
-            const element = document.getElementById(targetId);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-                window.history.pushState(null, '', window.location.pathname);
-            }
-        } else {
-            setIsOpen(false);
-        }
-    };
+    const closeMenu = () => setIsOpen(false);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -69,7 +82,7 @@ const Navbar = () => {
         }
     }, [isOpen]);
 
-    const navItems = [
+    const navItems: { id: string; name: string; number: string; href: NavHref }[] = [
         { id: 'nav-home', name: t('home'), number: '01', href: '/#home' },
         { id: 'nav-services', name: t('services'), number: '02', href: '/#services' },
         { id: 'nav-portfolio', name: t('portfolio') || 'Proyectos', number: '03', href: '/#portfolio' },
@@ -138,14 +151,14 @@ const Navbar = () => {
                         <ul className="flex items-center gap-8 xl:gap-10">
                             {navItems.map((item) => (
                                 <li key={item.id}>
-                                    <Link
+                                    <NavLink
                                         href={item.href}
-                                        onClick={(e) => handleNavClick(e, item.href)}
+                                        onNavigate={closeMenu}
                                         className="relative flex items-start gap-1 text-[13px] md:text-sm font-medium transition-colors tracking-tight text-white/80 hover:text-white"
                                     >
                                         <RollingText text={item.name} />
                                         <span className="text-[9px] font-mono mt-0.5 text-white/40">{item.number}</span>
-                                    </Link>
+                                    </NavLink>
                                 </li>
                             ))}
                         </ul>
@@ -156,9 +169,8 @@ const Navbar = () => {
                         <LanguageToggle />
                         
                         <Magnetic strength={0.25}>
-                        <Link 
+                        <SectionLink
                             href="/#contact"
-                            onClick={(e) => handleNavClick(e, '/#contact')}
                             className="flex items-center gap-3 pl-1.5 pr-5 py-1.5 rounded-full font-medium text-[13px] hover:scale-105 transition-all duration-500 shadow-[0_0_20px_rgba(163,230,53,0.15)] group bg-[#a3e635] text-[#050505]"
                         >
                             <div className="relative flex items-center">
@@ -170,7 +182,7 @@ const Navbar = () => {
                                 </div>
                             </div>
                             <span className="ml-1 tracking-tight">{t('discuss_project')}</span>
-                        </Link>
+                        </SectionLink>
                         </Magnetic>
                     </div>
 
@@ -222,13 +234,14 @@ const Navbar = () => {
                                     }}
                                     className="w-full flex justify-center items-start gap-2"
                                 >
-                                    <Link
+                                    <NavLink
                                         href={item.href}
+                                        onNavigate={closeMenu}
+                                        scrollDelay={MOBILE_SCROLL_DELAY}
                                         className="text-4xl font-semibold text-white hover:text-[#a3e635] transition-colors tracking-tight"
-                                        onClick={(e) => handleNavClick(e, item.href)}
                                     >
                                         {item.name}
-                                    </Link>
+                                    </NavLink>
                                     <span className="text-lime-gradient text-sm text-[#a3e635] font-mono">{item.number}</span>
                                 </motion.li>
                             ))}
@@ -237,9 +250,10 @@ const Navbar = () => {
                                 variants={{ open: { y: 0, opacity: 1 }, closed: { y: 20, opacity: 0 } }}
                                 className="w-full mt-8 flex justify-center"
                             >
-                                <Link 
+                                <SectionLink
                                     href="/#contact"
-                                    onClick={(e) => handleNavClick(e, '/#contact')}
+                                    onNavigate={closeMenu}
+                                    scrollDelay={MOBILE_SCROLL_DELAY}
                                     className="flex items-center gap-3 bg-[#a3e635] text-[#050505] pl-2 pr-8 py-2 rounded-full font-medium text-lg hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(163,230,53,0.15)]"
                                 >
                                     <div className="relative flex items-center">
@@ -251,7 +265,7 @@ const Navbar = () => {
                                         </div>
                                     </div>
                                     <span className="ml-2">{t('discuss_project')}</span>
-                                </Link>
+                                </SectionLink>
                             </motion.li>
                         </motion.ul>
                     </motion.div>

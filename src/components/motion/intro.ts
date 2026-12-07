@@ -49,6 +49,25 @@ export function markIntroDone() {
     window.dispatchEvent(new Event(EVENT));
 }
 
+/** Ejecuta `cb` cuando termina la intro (de inmediato si ya terminó). Devuelve la limpieza. */
+export function whenIntroDone(cb: () => void) {
+    if (window.__scryvedIntroDone) {
+        cb();
+        return () => {};
+    }
+    const run = () => {
+        cleanup();
+        cb();
+    };
+    const fallback = window.setTimeout(markIntroDone, FALLBACK_MS);
+    const cleanup = () => {
+        window.removeEventListener(EVENT, run);
+        window.clearTimeout(fallback);
+    };
+    window.addEventListener(EVENT, run);
+    return cleanup;
+}
+
 function subscribe(onChange: () => void) {
     window.addEventListener(EVENT, onChange);
     const fallback = window.setTimeout(markIntroDone, FALLBACK_MS);
