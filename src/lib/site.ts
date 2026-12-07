@@ -15,8 +15,8 @@ export const SITE = {
     // Titular: Scryved es la marca personal de Julián Palomares (persona natural). No se publica NIT.
     legal: {
         owner: 'Julián Palomares',
-        address: 'Carrera 1A # 3-26, Barrio Centro, Pitalito, Huila, Colombia',
-        streetAddress: 'Carrera 1A # 3-26, Barrio Centro',
+        address: 'Carrera 8 Este # 14-34, Barrio Calderón Heredia, Pitalito, Huila, Colombia',
+        streetAddress: 'Carrera 8 Este # 14-34, Barrio Calderón Heredia',
     },
     social: {
         instagram: 'https://www.instagram.com/scryved',
