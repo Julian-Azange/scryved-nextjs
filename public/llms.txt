@@ -1,6 +1,6 @@
 # Scryved — Desarrollo de software en Pitalito, Huila (Colombia)
 
-Scryved es un estudio de desarrollo de software con sede en Pitalito, Huila, Colombia. Es una marca de AION INGENIERIA ST S.A.S. (NIT 901919969).
+Scryved es un estudio independiente de ingeniería de software con sede en Pitalito, Huila, Colombia, dirigido por Julián Palomares. Scryved es la marca personal de Julián Palomares, que presta los servicios como persona natural.
 
 ## Servicios
 - Desarrollo web y plataformas SaaS
@@ -8,6 +8,8 @@ Scryved es un estudio de desarrollo de software con sede en Pitalito, Huila, Col
 - Software a la medida (sistemas administrativos, inventarios, facturación)
 - Diseño UI/UX
 - Infraestructura, despliegue y soporte
+- Asesoría tecnológica (diagnóstico, compra de equipos y software, transformación digital)
+- Cursos de tecnología: clases de programación e introducción a la ingeniería, para personas y grupos
 - Mantenimiento de computadores en Pitalito: $80.000 COP (limpieza física, cambio de pasta térmica y limpieza general)
 
 ## Proyectos en producción

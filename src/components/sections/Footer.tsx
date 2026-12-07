@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Facebook, Instagram, Mail, MapPin, MessageCircle, Music2 } from 'lucide-react';
 import { SITE, whatsappLink } from '@/src/lib/site';
-import { Link, usePathname } from '@/src/i18n/routing';
+import { Link } from '@/src/i18n/routing';
+import SectionLink from '@/src/components/layout/SectionLink';
 import FooterWordmark from '@/src/components/ui/FooterWordmark';
 import Magnetic from '@/src/components/motion/Magnetic';
 import NewBadge from '@/src/components/promo/NewBadge';
@@ -24,19 +25,6 @@ const footerStyles = `
 export default function Footer() {
     const t = useTranslations('Footer');
     const currentYear = new Date().getFullYear();
-    const pathname = usePathname();
-
-    const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-        if (href.startsWith('/#') && pathname === '/') {
-            e.preventDefault();
-            const targetId = href.replace('/#', '');
-            const element = document.getElementById(targetId);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-                window.history.pushState(null, '', window.location.pathname);
-            }
-        }
-    };
 
     return (
         <>
@@ -144,8 +132,8 @@ export default function Footer() {
                                 <ul className="space-y-4 text-sm md:text-base font-semibold text-white/70">
                                     <li><Link href="/" className="hover:text-[#a3e635] transition-colors">{t('nav.home')}</Link></li>
                                     <li><Link href="/about" className="hover:text-[#a3e635] transition-colors">{t('nav.about')}</Link></li>
-                                    <li><Link href="/#services" onClick={(e) => handleNavClick(e, '/#services')} className="hover:text-[#a3e635] transition-colors">{t('nav.services')}</Link></li>
-                                    <li><Link href="/#portfolio" onClick={(e) => handleNavClick(e, '/#portfolio')} className="hover:text-[#a3e635] transition-colors">{t('nav.portfolio')}</Link></li>
+                                    <li><SectionLink href="/#services" className="hover:text-[#a3e635] transition-colors">{t('nav.services')}</SectionLink></li>
+                                    <li><SectionLink href="/#portfolio" className="hover:text-[#a3e635] transition-colors">{t('nav.portfolio')}</SectionLink></li>
                                 </ul>
                             </div>
 
@@ -153,9 +141,9 @@ export default function Footer() {
                             <div>
                                 <h2 className="text-lime-gradient font-bold text-white text-lg md:text-xl mb-6 md:mb-8 tracking-wide uppercase text-[10px] md:text-sm text-[#a3e635]">{t('services.title')}</h2>
                                 <ul className="space-y-4 text-sm md:text-base font-semibold text-white/70">
-                                    <li><Link href="/#services" onClick={(e) => handleNavClick(e, '/#services')} className="hover:text-[#a3e635] transition-colors">{t('services.web')}</Link></li>
-                                    <li><Link href="/#services" onClick={(e) => handleNavClick(e, '/#services')} className="hover:text-[#a3e635] transition-colors">{t('services.mobile')}</Link></li>
-                                    <li><Link href="/#services" onClick={(e) => handleNavClick(e, '/#services')} className="hover:text-[#a3e635] transition-colors">{t('services.uiux')}</Link></li>
+                                    <li><SectionLink href="/#services" className="hover:text-[#a3e635] transition-colors">{t('services.web')}</SectionLink></li>
+                                    <li><SectionLink href="/#services" className="hover:text-[#a3e635] transition-colors">{t('services.mobile')}</SectionLink></li>
+                                    <li><SectionLink href="/#services" className="hover:text-[#a3e635] transition-colors">{t('services.uiux')}</SectionLink></li>
                                     <li><Link href="/servicios/mantenimiento-equipos" className="hover:text-[#a3e635] transition-colors">{t('services.maintenance')}</Link></li>
                                     <li className="flex items-center gap-2">
                                         <span>Antojo</span>
@@ -189,14 +177,21 @@ export default function Footer() {
 
                 {/* --- BOTTOM PILL --- */}
                 <div className="container relative z-10 px-6 md:px-12 lg:px-16 xl:px-20 2xl:px-28 mx-auto max-w-[1920px] mb-8 md:mb-12">
-                    <div className="bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/5 rounded-[2rem] md:rounded-full px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-2 text-xs md:text-sm text-white/50 shadow-sm text-center md:text-left">
-                        <div>
-                            <p className="font-medium">© {currentYear} Scryved. {t('copyright')}</p>
-                            <p className="mt-1 text-[11px] text-white/35">
-                                {t('legal', { company: SITE.legal.companyName, nit: SITE.legal.nit })} · {SITE.legal.address}
-                            </p>
+                    <div className="bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/5 rounded-[2rem] px-6 md:px-8 py-5 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-8 text-xs md:text-sm text-white/50 shadow-sm text-center md:text-left">
+                        {/* Bloque legal: titular (persona natural), datos de contacto y copyright */}
+                        <div className="w-full min-w-0 md:w-auto space-y-1.5">
+                            <p className="font-medium text-white/65">{t('legal_statement', { owner: SITE.legal.owner })}</p>
+                            {/* flex-wrap: en móvil la dirección va en su línea y debajo correo · WhatsApp */}
+                            <address className="not-italic flex flex-wrap justify-center md:justify-start gap-x-2 gap-y-0.5 text-[11px] md:text-xs text-white/40 leading-relaxed">
+                                <span className="w-full md:w-auto">{SITE.legal.address}</span>
+                                <span aria-hidden="true" className="hidden md:inline text-white/20">·</span>
+                                <a href={`mailto:${SITE.email}`} className="hover:text-white transition-colors">{SITE.email}</a>
+                                <span aria-hidden="true" className="text-white/20">·</span>
+                                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap hover:text-white transition-colors">WhatsApp {SITE.phoneDisplay}</a>
+                            </address>
+                            <p className="text-[11px] text-white/30">{t('copyright', { year: currentYear, owner: SITE.legal.owner })}</p>
                         </div>
-                        <div className="flex gap-6 mt-4 md:mt-0 font-semibold uppercase tracking-widest text-[10px] md:text-xs">
+                        <div className="flex shrink-0 gap-6 font-semibold uppercase tracking-widest text-[10px] md:text-xs">
                             <Link href="/privacy" className="hover:text-white transition-colors">{t('privacy')}</Link>
                             <Link href="/terms" className="hover:text-white transition-colors">{t('terms')}</Link>
                         </div>

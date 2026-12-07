@@ -15,8 +15,7 @@ export default function LocalSchema() {
         // Mismo @id que AboutSchema: los buscadores unen ambos en una sola entidad.
         "@id": `${SITE.url}/#organization`,
         "name": SITE.name,
-        "legalName": SITE.legal.companyName,
-        "taxID": SITE.legal.nit,
+        "founder": { "@type": "Person", "name": SITE.legal.owner },
         "url": SITE.url,
         "logo": `${SITE.url}/assets/logos/LOGO.png`,
         "email": SITE.email,

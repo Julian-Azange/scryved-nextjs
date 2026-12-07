@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import { Metadata } from 'next';
+import LegalSections from '@/src/components/legal/LegalSections';
 import { FileText } from 'lucide-react';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -36,27 +37,13 @@ export default function TermsPage() {
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 tracking-tighter">
                         {t('title')} <span className="text-lime-gradient text-[#a3e635]">{t('title_highlight')}</span>
                     </h1>
-                    <p className="text-white/50 text-lg">{t('updated')}{new Date().toLocaleDateString()}</p>
+                    <p className="text-white/50 text-lg">{t('updated')}</p>
                 </div>
 
                 <div className="prose prose-invert prose-lg max-w-none">
                     <div className="bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/5 rounded-3xl p-8 md:p-12 shadow-2xl space-y-8 text-white/70">
                         
-                        {[0, 1, 2, 3, 4].map((index) => (
-                            <section key={index}>
-                                <h2 className="text-2xl font-bold text-white mb-4">{t(`sections.${index}.title`)}</h2>
-                                <p>{t(`sections.${index}.content`)}</p>
-                                
-                                {/* Si la sección tiene una lista (ej. indice 1) */}
-                                {index === 1 && (
-                                    <ul className="list-disc pl-6 mt-4 space-y-2">
-                                        {[0, 1, 2].map((liIndex) => (
-                                            <li key={liIndex}>{t(`sections.1.list.${liIndex}`)}</li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </section>
-                        ))}
+                        <LegalSections sections={t.raw('sections')} />
 
                     </div>
                 </div>

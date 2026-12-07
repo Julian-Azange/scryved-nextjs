@@ -12,9 +12,9 @@ export const SITE = {
     city: 'Pitalito',
     region: 'Huila',
     country: 'CO',
+    // Titular: Scryved es la marca personal de Julián Palomares (persona natural). No se publica NIT.
     legal: {
-        companyName: 'AION INGENIERIA ST S.A.S.',
-        nit: '901919969',
+        owner: 'Julián Palomares',
         address: 'Carrera 1A # 3-26, Barrio Centro, Pitalito, Huila, Colombia',
         streetAddress: 'Carrera 1A # 3-26, Barrio Centro',
     },
