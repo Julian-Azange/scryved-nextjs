@@ -1,21 +1,18 @@
 import { useTranslations } from 'next-intl';
 import { MapPin } from 'lucide-react';
 import EntranceWords from '@/src/components/motion/EntranceWords';
-import ProjectGraph, { type GraphProject } from '@/src/components/about/ProjectGraph';
-import Disclosure from '@/src/components/about/Disclosure';
+import IntentSceneSlot from '@/src/components/tech/intent/IntentSceneSlot';
 
 /**
- * Inicio de /about: titular corto (2 líneas) + párrafo corto + "Leer nuestra historia" (el texto
- * largo: filosofía y "lo que somos") y, al lado (debajo en móvil), el grafo "De Pitalito al mundo".
+ * Inicio de /about: titular corto (2 líneas) + párrafo corto y, al lado (debajo en móvil), la escena
+ * "De la intención al producto" (tech/intent), que reemplaza al grafo de proyectos. La historia larga
+ * ahora la cuenta Julián en primera persona (FounderSpotlight).
  * El titular sale pintado del servidor (EntranceWords) y entra por CSS con el loader: buen LCP.
  */
 export default function AboutHero() {
     const t = useTranslations('About');
-    const tp = useTranslations('Portfolio');
     const line1 = t('hero_title_1');
     const whatWeAre = t.raw('what_we_are') as string[];
-    const philosophy = t.raw('philosophy') as string[];
-    const projects = tp.raw('featured') as GraphProject[];
 
     return (
         <section className="relative overflow-hidden pb-12 pt-28 md:pb-16 md:pt-36">
@@ -37,7 +34,7 @@ export default function AboutHero() {
                 />
             </div>
 
-            <div className="relative z-10 mx-auto grid w-full max-w-[1920px] gap-12 px-6 md:px-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-16 xl:px-20 2xl:px-28">
+            <div className="relative z-10 mx-auto grid w-full max-w-[1920px] gap-9 px-6 md:px-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-16 xl:px-20 2xl:px-28">
                 <div className="lg:col-span-6 xl:col-span-6">
                     <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <span
@@ -65,28 +62,15 @@ export default function AboutHero() {
 
                     {/* Párrafo corto (máx. 3 líneas). Sin data-hero-item: en móvil es el LCP. */}
                     <p data-hero-intro className="mt-8 max-w-xl text-[14.5px] font-medium leading-relaxed tracking-[-0.005em] text-white/70 sm:text-[clamp(1rem,1.35vw,1.2rem)]">{whatWeAre[0]}</p>
-
-                    <Disclosure openLabel={t('story_open')} closeLabel={t('story_close')} className="mt-2 max-w-2xl">
-                        <div className="mt-6 space-y-4 border-l border-[#a3e635]/30 pl-5 text-[15px] leading-relaxed text-white/70 md:text-base">
-                            <p className="text-white">{philosophy.slice(0, 2).join(' ')}</p>
-                            <p>{philosophy.slice(2, 6).join(' ')}</p>
-                            <p className="font-semibold text-[#a3e635]">{philosophy[6]}</p>
-                            {whatWeAre.slice(1).map((p) => (
-                                <p key={p}>{p}</p>
-                            ))}
-                        </div>
-                    </Disclosure>
                 </div>
 
-                <div className="lg:col-span-6 xl:col-span-6">
-                    <ProjectGraph
-                        projects={projects}
-                        title={t('graph_title')}
-                        centerLabel={t('graph_center')}
-                        hint={t('graph_hint')}
-                        cta={t('graph_cta')}
-                        label={t('graph_label')}
-                    />
+                {/* Escena: se acelera con el cursor encima (data-scene-hover), como en Servicio técnico */}
+                <div data-scene-hover className="w-full max-w-[560px] justify-self-center lg:col-span-6 lg:justify-self-end">
+                    <p data-hero-item="2" className="mb-3 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/55 md:mb-4 md:text-[11px]">
+                        <span aria-hidden="true" className="h-px w-8 bg-[#a3e635]/60" />
+                        {t('intent_label')}
+                    </p>
+                    <IntentSceneSlot />
                 </div>
             </div>
         </section>

@@ -1,9 +1,10 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import AboutHero from '@/src/components/about/AboutHero';
+import FounderSpotlight from '@/src/components/about/FounderSpotlight';
+import BrandIntro from '@/src/components/about/BrandIntro';
 import MissionVision from '@/src/components/about/MissionVision';
 import ValuesBento from '@/src/components/about/ValuesBento';
-import AllySection from '@/src/components/about/AllySection';
 import AboutStats from '@/src/components/about/AboutStats';
 import AboutWork from '@/src/components/about/AboutWork';
 import AboutCTA from '@/src/components/about/AboutCTA';
@@ -39,7 +40,10 @@ export default function AboutPage() {
     return (
         <main className="relative overflow-hidden text-white" style={{ background: '#050505' }}>
             <AboutSchema locale={locale} title={t('meta_title')} description={t('meta_description')} />
+            {/* 1. Inicio · 2. Quién está detrás · 3. Qué es Scryved (cifras, misión y visión, valores) · 4. Equipo · 5. Trabajo y cierre */}
             <AboutHero />
+            <FounderSpotlight />
+            <BrandIntro />
             <AboutStats />
             <MissionVision />
             <ValuesBento
@@ -48,7 +52,7 @@ export default function AboutPage() {
                 lead={(t.raw('what_we_are') as string[])[1]}
                 values={t.raw('values') as { id: string; title: string; line: string }[]}
             />
-            <Team afterLeaders={<AllySection />} />
+            <Team />
             <AboutWork />
             <AboutCTA />
         </main>

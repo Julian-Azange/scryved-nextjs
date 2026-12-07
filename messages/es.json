@@ -15,7 +15,18 @@
     "team": "Equipo",
     "contact": "Contacto",
     "pricing": "Planes",
-    "discuss_project": "Discutir Proyecto"
+    "quote_project": "Cotizar proyecto",
+    "quote_whatsapp_msg": "Hola Julián, quiero cotizar un proyecto con Scryved.",
+    "quote_label": "Cotizar proyecto por WhatsApp (se abre en una pestaña nueva)",
+    "menu_open": "Abrir menú",
+    "menu_close": "Cerrar menú",
+    "menu_label": "Menú principal",
+    "menu_here": "Aquí",
+    "social_label": "Redes sociales",
+    "social_link": "{network} de Scryved (se abre en una pestaña nueva)",
+    "language_label": "Idioma",
+    "language_es": "Español",
+    "language_en": "English"
   },
   "Hero": {
     "title_line1": "DESARROLLO",
@@ -23,7 +34,7 @@
     "hero_location_title": "TALENTO LABOYANO",
     "hero_location_text": "Desarrollamos soluciones tecnológicas de clase mundial directamente desde Pitalito, Huila.",
     "based_in": "Con sede en Colombia",
-    "team_text": "Equipo Fundador",
+    "team_text": "Equipo central",
     "slider_texts": [
       "TODO PRODUCTO COMIENZA COMO UNA IDEA.",
       "TODA IDEA COMIENZA CON UNA DECISION.",
@@ -61,22 +72,10 @@
     "tag": "Sobre Scryved",
     "title_part1": "Nuestra",
     "title_part2": "Filosofía",
-    "philosophy": [
-      "Toda innovación comienza antes del código.",
-      "Comienza con la capacidad de comprender un problema, descubrir oportunidades y visualizar aquello que todavía no existe.",
-      "No creemos en soluciones genéricas.",
-      "Creemos en construir el camino que cada proyecto necesita.",
-      "Porque cada idea tiene un contexto diferente.",
-      "Cada empresa enfrenta desafíos distintos.",
-      "Y cada solución merece ser diseñada con intención."
-    ],
     "what_we_are_title": "Lo que somos",
     "what_we_are": [
       "Somos un estudio de tecnología dedicado a diseñar, desarrollar y construir soluciones digitales con propósito.",
-      "Combinamos estrategia, diseño e ingeniería para transformar ideas en productos que generan valor real.",
-      "Trabajamos junto a empresas, emprendedores y organizaciones que buscan crecer a través de la tecnología, creando experiencias digitales escalables, intuitivas y sostenibles.",
-      "No solo desarrollamos software.",
-      "Construimos herramientas que impulsan negocios, conectan personas y hacen posible nuevas oportunidades."
+      "Combinamos estrategia, diseño e ingeniería para transformar ideas en productos que generan valor real."
     ],
     "vision_title": "Nuestra visión",
     "vision": "Ser una marca tecnológica reconocida por convertir la complejidad en claridad y las ideas en soluciones que generan impacto. Queremos construir productos que perduren, marcas que inspiren confianza y tecnología capaz de mejorar la forma en que las personas trabajan, crean y crecen.",
@@ -84,7 +83,7 @@
     "mission": "Descubrir oportunidades, diseñar soluciones y desarrollar tecnología que ayude a personas y empresas a avanzar con confianza hacia el futuro.",
     "quote": "\"Construimos herramientas que impulsan negocios, conectan personas y hacen posible nuevas oportunidades.\"",
     "meta_title": "Nosotros | Scryved — Estudio de software en Pitalito, Huila",
-    "meta_description": "Somos un estudio de tecnología en Pitalito, Huila, que diseña, desarrolla y construye soluciones digitales con propósito. Conoce nuestra filosofía y al equipo.",
+    "meta_description": "Scryved es la marca personal de Julián Palomares, ingeniero de sistemas en Pitalito, Huila: diseño y desarrollo de software con un equipo central de desarrollo. Conoce quién está detrás y al equipo.",
     "hero_title_1": "Diseñamos",
     "hero_title_2": "con intención",
     "location": "Pitalito, Huila · Colombia",
@@ -99,7 +98,7 @@
         "label": "Proyectos en línea"
       },
       {
-        "value": "14",
+        "value": "5",
         "label": "Personas en el equipo"
       },
       {
@@ -116,8 +115,6 @@
     "cta_title_2": "juntos?",
     "cta_subtitle": "Cuéntanos tu idea y la convertimos en un producto real.",
     "cta_button": "Hablemos",
-    "story_open": "Leer nuestra historia",
-    "story_close": "Ocultar historia",
     "graph_title": "De Pitalito al mundo",
     "graph_center": "Scryved · Pitalito, Huila",
     "graph_hint": "Toca o pasa el cursor sobre un proyecto",
@@ -152,7 +149,24 @@
         "title": "Impacto real",
         "line": "Herramientas que impulsan negocios y conectan personas."
       }
-    ]
+    ],
+    "founder_tag": "Quién está detrás",
+    "founder_bio": [
+      "Soy Julián Palomares, ingeniero de sistemas en Pitalito, Huila. Scryved es mi marca personal: con ella diseño, desarrollo y construyo soluciones digitales para empresas, emprendedores y organizaciones que buscan crecer a través de la tecnología.",
+      "Toda innovación comienza antes del código: en comprender un problema, descubrir oportunidades y visualizar aquello que todavía no existe. Por eso no creo en soluciones genéricas. Cada idea tiene un contexto diferente y cada empresa enfrenta desafíos distintos, así que construyo el camino que cada proyecto necesita.",
+      "Dirijo y firmo cada proyecto, y me respalda un equipo central de desarrollo. No solo desarrollamos software: construimos herramientas que impulsan negocios, conectan personas y hacen posible nuevas oportunidades."
+    ],
+    "founder_quote": "Cada solución merece ser diseñada con intención.",
+    "founder_cta": "Cotizar con Julián",
+    "founder_whatsapp_msg": "Hola Julián, vengo de scryved.com y quiero cotizar un proyecto.",
+    "founder_photo_alt": "Julián Palomares, fundador y director de Scryved",
+    "founder_linkedin": "LinkedIn",
+    "founder_linkedin_label": "LinkedIn de Julián Palomares (se abre en una pestaña nueva)",
+    "founder_cta_label": "Cotizar un proyecto con Julián por WhatsApp (se abre en una pestaña nueva)",
+    "brand_tag": "Qué es Scryved",
+    "brand_title": "Una marca personal con un equipo detrás",
+    "brand_lead": "Scryved es la marca personal de Julián Palomares, que presta sus servicios como persona natural. Julián dirige y firma cada proyecto, y lo respalda un equipo central de desarrollo.",
+    "intent_label": "De la intención al producto"
   },
   "Services": {
     "tag": "Nuestros Servicios",
@@ -386,115 +400,47 @@
     ]
   },
   "Team": {
-    "tag": "Nuestro Equipo",
-    "title_part1": "Nuestro",
-    "title_part2": "Equipo",
-    "subtitle": "Un colectivo de mentes disruptivas impulsadas por la innovación. No solo escribimos código; diseñamos el futuro digital combinando creatividad y experiencia absoluta para transformar visiones en realidades extraordinarias.",
+    "tag": "El equipo",
+    "title_part1": "Equipo",
+    "title_part2": "central",
+    "subtitle": "Un equipo central de desarrollo acompaña a Julián en cada proyecto. Cada integrante responde por un área: desarrollo, arquitectura e infraestructura, full stack y móvil.",
     "join_title": "¿Quieres ser parte de nuestro equipo?",
     "join_subtitle": "¿Te apasiona la tecnología y la innovación?",
     "join_button": "Contáctanos",
     "members": [
       {
-        "id": "fabian",
-        "name": "Fabian Ramos",
-        "role": "CO-CEO",
-        "profession": "Ing. de Software"
-      },
-      {
         "id": "julian",
-        "name": "Julian Palomares",
-        "role": "CEO & Fundador",
+        "name": "Julián Palomares",
+        "role": "Fundador y director",
         "profession": "Ing. de Sistemas"
       },
       {
+        "id": "fabian",
+        "name": "Fabián Ramos",
+        "role": "Líder de desarrollo",
+        "profession": "Ing. de Software"
+      },
+      {
         "id": "tobias",
-        "name": "Tobias Lozano",
-        "role": "CTO",
+        "name": "Tobías Lozano",
+        "role": "Arquitectura e infraestructura",
         "profession": "Ing. Electrónico"
       },
       {
         "id": "luis",
         "name": "Luis Montoya",
-        "role": "Desarrollador Web Sr.",
+        "role": "Desarrollador full stack Sr.",
         "profession": "Ing. de Sistemas"
       },
       {
         "id": "juan",
-        "name": "Juan Tobon",
-        "role": "Desarrollador Móvil Sr.",
-        "profession": "Ing. de Sistemas"
-      },
-      {
-        "id": "orlando",
-        "name": "Orlando Daza",
-        "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Ing. de Sistemas"
-      },
-      {
-        "id": "cristian",
-        "name": "Cristian Aviles",
-        "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Ing. de Sistemas"
-      },
-      {
-        "id": "felipe",
-        "name": "Felipe Facundo",
-        "role": "Desarrollador Backend Sr.",
-        "profession": "Ing. Electrónico"
-      },
-      {
-        "id": "hector",
-        "name": "Hector Estrada",
-        "role": "Desarrollador Full Stack Sr.",
-        "profession": "Ing. Mecatrónico"
-      },
-      {
-        "id": "andres",
-        "name": "Andres Velez",
-        "role": "Marketing Digital",
-        "profession": "Periodista"
-      },
-      {
-        "id": "daniel",
-        "name": "Daniel Murillo",
-        "role": "Desarrollador Móvil Sr.",
-        "profession": "Ing. de Sistemas"
-      },
-      {
-        "id": "alex",
-        "name": "Alex Cotrino",
-        "role": "Desarrollador Full Stack Sr.",
-        "profession": "Ing. Electrónico"
-      },
-      {
-        "id": "nicolas",
-        "name": "Nicolas Peñafiel",
-        "role": "Desarrollador Full Stack Semi Sr.",
-        "profession": "Tecnólogo"
-      },
-      {
-        "id": "yamson",
-        "name": "Yamson Calapzu",
-        "role": "Experto Base de Datos",
+        "name": "Juan Tobón",
+        "role": "Desarrollador full stack · Móvil",
         "profession": "Ing. de Sistemas"
       }
     ],
-    "leadership_tag": "Liderazgo",
-    "crew_tag": "El equipo",
-    "filters_label": "Filtrar por área",
-    "filters": {
-      "all": "Todos",
-      "web": "Desarrollo web",
-      "mobile": "Móvil",
-      "fullstack": "Full stack",
-      "backend": "Backend",
-      "data": "Datos",
-      "marketing": "Marketing"
-    },
     "photo_alt": "{name}, {role} en Scryved",
     "join_whatsapp_msg": "¡Hola Scryved! Me gustaría ser parte del equipo. Les cuento un poco sobre mí:",
-    "details_open": "Ver detalles de {name}",
-    "details_close": "Ocultar detalles de {name}",
     "link_labels": {
       "linkedin": "LinkedIn de {name}",
       "github": "GitHub de {name}",
@@ -518,12 +464,12 @@
   },
   "Founder": {
     "tag": "Sobre el Fundador",
-    "ceo": "// CEO",
-    "photo_name": "Julian Palomares",
-    "photo_role": "CEO & Fundador · Scryved",
+    "ceo": "// Fundador",
+    "photo_name": "Julián Palomares",
+    "photo_role": "Fundador y director · Scryved",
     "years_num": "4+",
     "years_text": "años exp.",
-    "name_part1": "JULIAN",
+    "name_part1": "JULIÁN",
     "name_part2": "PALOMARES",
     "profession": "Ingeniero de Sistemas",
     "quote_part1": "Ingeniero de sistemas con más de 6 años de experiencia creando software a medida. ",
@@ -684,7 +630,7 @@
     "statement": "CONSTRUIMOS PRODUCTOS DIGITALES QUE YA ESTÁN EN USO: PLATAFORMAS SAAS, TIENDAS EN LÍNEA, SISTEMAS DE CRÉDITO Y SITIOS QUE VENDEN.",
     "stat1_value": "2",
     "stat1_label": "PAÍSES CON PLATAFORMAS ACTIVAS: COLOMBIA Y PERÚ",
-    "stat2_value": "14",
+    "stat2_value": "5",
     "stat2_label": "PERSONAS EN EL EQUIPO",
     "stat3_value": "360°",
     "stat3_label": "DISEÑO, DESARROLLO, SERVIDORES Y SOPORTE",
@@ -971,18 +917,6 @@
     "description": "Abrimos WhatsApp con tu mensaje listo. Solo toca enviar y te respondemos lo antes posible. Si no se abrió, usa el botón de WhatsApp de la página.",
     "back_home": "Volver al Inicio",
     "view_portfolio": "Ver nuestro Portafolio"
-  },
-  "Ally": {
-    "tag": "Aliado estratégico",
-    "name": "Geo Amazonía S.A.S.",
-    "descriptor": "Construcción, topografía y geotecnia · Florencia, Caquetá",
-    "line": "Nos acompaña desde la fundación de Scryved como aliado estratégico.",
-    "facebook": "Facebook",
-    "whatsapp": "WhatsApp",
-    "website": "Visitar sitio web",
-    "facebook_label": "Geo Amazonía en Facebook (se abre en una pestaña nueva)",
-    "whatsapp_label": "Escribir a Geo Amazonía por WhatsApp (se abre en una pestaña nueva)",
-    "website_label": "Sitio web de Geo Amazonía (se abre en una pestaña nueva)"
   },
   "Promo": {
     "antojo": {

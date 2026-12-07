@@ -126,6 +126,18 @@ html {
   to { transform: translateY(200%); }
 }
 
+/*
+ * Reduced motion: los fondos decorativos de la portada (orbes, cuadrículas y anillos con
+ * animación en línea) y los puntos de estado de Tailwind (animate-ping/pulse) quedan quietos.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [style*="animation:"],
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-motion] {
     opacity: 1 !important;
@@ -341,7 +353,8 @@ html {
   .bento-card:hover .bento-icon, .bento-card:hover .bento-ghost { transform: none; }
 }
 
-/* Motivos del equipo: estado inicial + animación solo con la capa abierta (toque, foco o hover con puntero) */
+/* Motivos del equipo: estado inicial y animación desde que el motivo entra en pantalla (Motif.tsx:
+   data-started). La pausa fuera de pantalla la pone la base de src/components/tech (data-running). */
 .motif .m-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .motif .m-type, .motif .m-bar, .motif .m-pop, .motif .m-ripple, .motif .m-ray { transform-box: fill-box; }
 .motif .m-type { transform-origin: left center; transform: scaleX(0); }
@@ -350,26 +363,15 @@ html {
 .motif .m-glow { opacity: 0.25; }
 .motif .m-ripple { transform-origin: center; opacity: 0; }
 .motif .m-ray { transform-origin: left center; opacity: 0.3; }
-.tcard[data-open="true"] .motif .m-draw, .tcard:has(:focus-visible) .motif .m-draw { animation: m-draw 1.1s cubic-bezier(0.16,1,0.3,1) calc(var(--i, 0) * 0.12s) forwards; }
-.tcard[data-open="true"] .motif .m-late, .tcard:has(:focus-visible) .motif .m-late { animation-delay: 0.9s; }
-.tcard[data-open="true"] .motif .m-type, .tcard:has(:focus-visible) .motif .m-type { animation: m-type 2.4s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.25s) infinite; }
-.tcard[data-open="true"] .motif .m-blink, .tcard:has(:focus-visible) .motif .m-blink { animation: m-blink 0.9s steps(1) infinite; }
-.tcard[data-open="true"] .motif .m-bar, .tcard:has(:focus-visible) .motif .m-bar { animation: m-bar 0.9s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.1s) forwards; }
-.tcard[data-open="true"] .motif .m-glow, .tcard:has(:focus-visible) .motif .m-glow { animation: m-glow 1.6s ease-in-out calc(var(--i) * 0.18s) infinite; }
-.tcard[data-open="true"] .motif .m-pop, .tcard:has(:focus-visible) .motif .m-pop { animation: m-pop 0.7s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.15s) forwards; }
-.tcard[data-open="true"] .motif .m-ripple, .tcard:has(:focus-visible) .motif .m-ripple { animation: m-ripple 1.6s ease-out 0.8s infinite; }
-.tcard[data-open="true"] .motif .m-ray, .tcard:has(:focus-visible) .motif .m-ray { animation: m-ray 1.8s ease-in-out calc(var(--i) * 0.08s) infinite; }
-@media (hover: hover) and (pointer: fine) {
-  .tcard:hover .motif .m-draw { animation: m-draw 1.1s cubic-bezier(0.16,1,0.3,1) calc(var(--i, 0) * 0.12s) forwards; }
-  .tcard:hover .motif .m-late { animation-delay: 0.9s; }
-  .tcard:hover .motif .m-type { animation: m-type 2.4s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.25s) infinite; }
-  .tcard:hover .motif .m-blink { animation: m-blink 0.9s steps(1) infinite; }
-  .tcard:hover .motif .m-bar { animation: m-bar 0.9s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.1s) forwards; }
-  .tcard:hover .motif .m-glow { animation: m-glow 1.6s ease-in-out calc(var(--i) * 0.18s) infinite; }
-  .tcard:hover .motif .m-pop { animation: m-pop 0.7s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.15s) forwards; }
-  .tcard:hover .motif .m-ripple { animation: m-ripple 1.6s ease-out 0.8s infinite; }
-  .tcard:hover .motif .m-ray { animation: m-ray 1.8s ease-in-out calc(var(--i) * 0.08s) infinite; }
-}
+.motif-root[data-started="true"] .m-draw { animation: m-draw 1.1s cubic-bezier(0.16,1,0.3,1) calc(var(--i, 0) * 0.12s) forwards; }
+.motif-root[data-started="true"] .m-late { animation-delay: 0.9s; }
+.motif-root[data-started="true"] .m-type { animation: m-type 2.4s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.25s) infinite; }
+.motif-root[data-started="true"] .m-blink { animation: m-blink 0.9s steps(1) infinite; }
+.motif-root[data-started="true"] .m-bar { animation: m-bar 0.9s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.1s) forwards; }
+.motif-root[data-started="true"] .m-glow { animation: m-glow 1.6s ease-in-out calc(var(--i) * 0.18s) infinite; }
+.motif-root[data-started="true"] .m-pop { animation: m-pop 0.7s cubic-bezier(0.16,1,0.3,1) calc(var(--i) * 0.15s) forwards; }
+.motif-root[data-started="true"] .m-ripple { animation: m-ripple 1.6s ease-out 0.8s infinite; }
+.motif-root[data-started="true"] .m-ray { animation: m-ray 1.8s ease-in-out calc(var(--i) * 0.08s) infinite; }
 @keyframes m-draw { to { stroke-dashoffset: 0; } }
 @keyframes m-type { 0% { transform: scaleX(0); } 40%, 80% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
 @keyframes m-blink { 50% { opacity: 0; } }
@@ -385,40 +387,3 @@ html {
   .motif .m-glow { opacity: 1; }
 }
 
-/* Capa de detalle del equipo: toque (data-open), teclado (:focus-visible dentro) o hover con puntero */
-.tcard-layer { opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
-.tcard[data-open="true"] .tcard-layer,
-.tcard:has(:focus-visible) .tcard-layer { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
-@media (hover: hover) and (pointer: fine) {
-  .tcard:hover .tcard-layer { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tcard-layer { transition: none; }
-}
-
-/* Aliado: curvas de nivel (fondo SVG estático) que aparecen al entrar y se mueven lentamente al pasar el cursor */
-.ally-topo { opacity: 0; transition: opacity 1.2s ease; }
-.ally[data-inview="true"] .ally-topo { opacity: 1; }
-@media (hover: hover) and (pointer: fine) {
-  .ally:hover .ally-topo { animation: ally-drift 16s ease-in-out infinite alternate; }
-}
-@keyframes ally-drift { from { transform: translate(0, 0) rotate(0deg) scale(1); } to { transform: translate(-24px, 6px) rotate(-2deg) scale(1.04); } }
-@media (prefers-reduced-motion: reduce) {
-  .ally-topo { opacity: 1; transition: none; }
-  .ally:hover .ally-topo { animation: none !important; }
-}
-
-/* Con la capa abierta, el texto base se oculta (no se lee duplicado detrás) */
-.tcard-info { transition: opacity 0.3s ease; }
-.tcard[data-open="true"] .tcard-info,
-.tcard:has(:focus-visible) .tcard-info { opacity: 0; }
-@media (hover: hover) and (pointer: fine) {
-  .tcard:hover .tcard-info { opacity: 0; }
-}
-
-/* Inclinación 3D de las tarjetas del equipo (≤ 6°): variables escritas por pointermove; solo puntero fino */
-/* Solo en hover (sin capas de composición en reposo ni en táctil); al salir vuelve con transición. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tcard { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-  .tcard:hover { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-}

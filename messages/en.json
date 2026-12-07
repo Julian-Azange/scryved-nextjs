@@ -15,7 +15,18 @@
     "team": "Team",
     "contact": "Contact",
     "pricing": "Pricing",
-    "discuss_project": "Discuss a Project"
+    "quote_project": "Get a quote",
+    "quote_whatsapp_msg": "Hi Julián, I'd like a quote for a project with Scryved.",
+    "quote_label": "Get a project quote on WhatsApp (opens in a new tab)",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "menu_label": "Main menu",
+    "menu_here": "Here",
+    "social_label": "Social media",
+    "social_link": "Scryved on {network} (opens in a new tab)",
+    "language_label": "Language",
+    "language_es": "Español",
+    "language_en": "English"
   },
   "Hero": {
     "title_line1": "SOFTWARE",
@@ -23,7 +34,7 @@
     "hero_location_title": "LOCAL TALENT",
     "hero_location_text": "We build world-class technological solutions directly from Pitalito, Huila.",
     "based_in": "Based in Colombia",
-    "team_text": "Founding Team",
+    "team_text": "Core team",
     "slider_texts": [
       "EVERY PRODUCT STARTS AS AN IDEA.",
       "EVERY IDEA STARTS WITH A DECISION.",
@@ -61,22 +72,10 @@
     "tag": "About Scryved",
     "title_part1": "Our",
     "title_part2": "Philosophy",
-    "philosophy": [
-      "All innovation begins before the code.",
-      "It begins with the ability to understand a problem, discover opportunities, and visualize what does not yet exist.",
-      "We do not believe in generic solutions.",
-      "We believe in building the path that each project needs.",
-      "Because every idea has a different context.",
-      "Every company faces different challenges.",
-      "And every solution deserves to be designed with intention."
-    ],
     "what_we_are_title": "What we are",
     "what_we_are": [
       "We are a technology studio dedicated to designing, developing, and building digital solutions with purpose.",
-      "We combine strategy, design, and engineering to transform ideas into products that generate real value.",
-      "We work alongside companies, entrepreneurs, and organizations that seek to grow through technology, creating scalable, intuitive, and sustainable digital experiences.",
-      "We don't just develop software.",
-      "We build tools that drive businesses, connect people, and make new opportunities possible."
+      "We combine strategy, design, and engineering to transform ideas into products that generate real value."
     ],
     "vision_title": "Our vision",
     "vision": "To be a recognized technology brand for turning complexity into clarity and ideas into solutions that generate impact. We want to build products that endure, brands that inspire trust, and technology capable of improving the way people work, create, and grow.",
@@ -84,7 +83,7 @@
     "mission": "To discover opportunities, design solutions, and develop technology that helps people and companies move forward with confidence into the future.",
     "quote": "\"We build tools that drive businesses, connect people, and make new opportunities possible.\"",
     "meta_title": "About | Scryved — Software studio in Pitalito, Huila",
-    "meta_description": "We are a technology studio in Pitalito, Huila, that designs, develops and builds digital solutions with purpose. Meet our philosophy and our team.",
+    "meta_description": "Scryved is the personal brand of Julián Palomares, a systems engineer in Pitalito, Huila (Colombia): software design and development backed by a core development team. Meet who is behind it and the team.",
     "hero_title_1": "We design",
     "hero_title_2": "with intention",
     "location": "Pitalito, Huila · Colombia",
@@ -99,7 +98,7 @@
         "label": "Projects live"
       },
       {
-        "value": "14",
+        "value": "5",
         "label": "People on the team"
       },
       {
@@ -116,8 +115,6 @@
     "cta_title_2": "something together?",
     "cta_subtitle": "Tell us your idea and we will turn it into a real product.",
     "cta_button": "Let's talk",
-    "story_open": "Read our story",
-    "story_close": "Hide story",
     "graph_title": "From Pitalito to the world",
     "graph_center": "Scryved · Pitalito, Huila",
     "graph_hint": "Tap or hover over a project",
@@ -152,7 +149,24 @@
         "title": "Real impact",
         "line": "Tools that drive businesses and connect people."
       }
-    ]
+    ],
+    "founder_tag": "Who's behind it",
+    "founder_bio": [
+      "I'm Julián Palomares, a systems engineer based in Pitalito, Huila (Colombia). Scryved is my personal brand: through it I design, develop and build digital solutions for companies, entrepreneurs and organizations that seek to grow through technology.",
+      "All innovation begins before the code: understanding a problem, discovering opportunities and visualizing what does not yet exist. That's why I don't believe in generic solutions. Every idea has a different context and every company faces different challenges, so I build the path each project needs.",
+      "I lead and sign every project, backed by a core development team. We don't just develop software: we build tools that drive businesses, connect people and make new opportunities possible."
+    ],
+    "founder_quote": "Every solution deserves to be designed with intention.",
+    "founder_cta": "Get a quote from Julián",
+    "founder_whatsapp_msg": "Hi Julián, I'm coming from scryved.com and I'd like a quote for a project.",
+    "founder_photo_alt": "Julián Palomares, founder and director of Scryved",
+    "founder_linkedin": "LinkedIn",
+    "founder_linkedin_label": "Julián Palomares' LinkedIn (opens in a new tab)",
+    "founder_cta_label": "Get a project quote from Julián on WhatsApp (opens in a new tab)",
+    "brand_tag": "What Scryved is",
+    "brand_title": "A personal brand with a team behind it",
+    "brand_lead": "Scryved is the personal brand of Julián Palomares, who provides his services as an independent professional. Julián leads and signs every project, backed by a core development team.",
+    "intent_label": "From intention to product"
   },
   "Services": {
     "tag": "Our Services",
@@ -386,115 +400,47 @@
     ]
   },
   "Team": {
-    "tag": "Our Team",
-    "title_part1": "Our",
-    "title_part2": "Team",
-    "subtitle": "A collective of disruptive minds driven by innovation. We don't just write code; we design the digital future by blending creativity and absolute expertise to transform visions into extraordinary realities.",
+    "tag": "The team",
+    "title_part1": "Core",
+    "title_part2": "team",
+    "subtitle": "A core development team works with Julián on every project. Each member owns an area: development, architecture and infrastructure, full stack and mobile.",
     "join_title": "Want to be part of our team?",
     "join_subtitle": "Are you passionate about technology and innovation?",
     "join_button": "Contact Us",
     "members": [
       {
-        "id": "fabian",
-        "name": "Fabian Ramos",
-        "role": "CO-CEO",
-        "profession": "Software Engineer"
-      },
-      {
         "id": "julian",
-        "name": "Julian Palomares",
-        "role": "CEO & Founder",
+        "name": "Julián Palomares",
+        "role": "Founder & Director",
         "profession": "Systems Engineer"
       },
       {
+        "id": "fabian",
+        "name": "Fabián Ramos",
+        "role": "Development Lead",
+        "profession": "Software Engineer"
+      },
+      {
         "id": "tobias",
-        "name": "Tobias Lozano",
-        "role": "CTO",
+        "name": "Tobías Lozano",
+        "role": "Architecture & Infrastructure",
         "profession": "Electronics Engineer"
       },
       {
         "id": "luis",
         "name": "Luis Montoya",
-        "role": "Sr. Web Developer",
+        "role": "Sr. Full Stack Developer",
         "profession": "Systems Engineer"
       },
       {
         "id": "juan",
-        "name": "Juan Tobon",
-        "role": "Sr. Mobile Developer",
-        "profession": "Systems Engineer"
-      },
-      {
-        "id": "orlando",
-        "name": "Orlando Daza",
-        "role": "Semi Sr. Full Stack Developer",
-        "profession": "Systems Engineer"
-      },
-      {
-        "id": "cristian",
-        "name": "Cristian Aviles",
-        "role": "Semi Sr. Full Stack Developer",
-        "profession": "Systems Engineer"
-      },
-      {
-        "id": "felipe",
-        "name": "Felipe Facundo",
-        "role": "Sr. Backend Developer",
-        "profession": "Electronics Engineer"
-      },
-      {
-        "id": "hector",
-        "name": "Hector Estrada",
-        "role": "Sr. Full Stack Developer",
-        "profession": "Mechatronics Engineer"
-      },
-      {
-        "id": "andres",
-        "name": "Andres Velez",
-        "role": "Digital Marketing",
-        "profession": "Journalist"
-      },
-      {
-        "id": "daniel",
-        "name": "Daniel Murillo",
-        "role": "Sr. Mobile Developer",
-        "profession": "Systems Engineer"
-      },
-      {
-        "id": "alex",
-        "name": "Alex Cotrino",
-        "role": "Sr. Full Stack Developer",
-        "profession": "Electronics Engineer"
-      },
-      {
-        "id": "nicolas",
-        "name": "Nicolas Peñafiel",
-        "role": "Semi Sr. Full Stack Developer",
-        "profession": "Technologist"
-      },
-      {
-        "id": "yamson",
-        "name": "Yamson Calapzu",
-        "role": "Database Expert",
+        "name": "Juan Tobón",
+        "role": "Full Stack Developer · Mobile",
         "profession": "Systems Engineer"
       }
     ],
-    "leadership_tag": "Leadership",
-    "crew_tag": "The team",
-    "filters_label": "Filter by area",
-    "filters": {
-      "all": "All",
-      "web": "Web development",
-      "mobile": "Mobile",
-      "fullstack": "Full stack",
-      "backend": "Backend",
-      "data": "Data",
-      "marketing": "Marketing"
-    },
     "photo_alt": "{name}, {role} at Scryved",
     "join_whatsapp_msg": "Hi Scryved! I'd like to join the team. Here is a bit about me:",
-    "details_open": "Show details for {name}",
-    "details_close": "Hide details for {name}",
     "link_labels": {
       "linkedin": "{name}'s LinkedIn",
       "github": "{name}'s GitHub",
@@ -518,12 +464,12 @@
   },
   "Founder": {
     "tag": "About the Founder",
-    "ceo": "// CEO",
-    "photo_name": "Julian Palomares",
-    "photo_role": "CEO & Founder · Scryved",
+    "ceo": "// Founder",
+    "photo_name": "Julián Palomares",
+    "photo_role": "Founder & Director · Scryved",
     "years_num": "4+",
     "years_text": "years exp.",
-    "name_part1": "JULIAN",
+    "name_part1": "JULIÁN",
     "name_part2": "PALOMARES",
     "profession": "Systems Engineer",
     "quote_part1": "Systems engineer with over 6 years of experience building custom software. ",
@@ -684,7 +630,7 @@
     "statement": "WE BUILD DIGITAL PRODUCTS THAT ARE ALREADY IN USE: SAAS PLATFORMS, ONLINE STORES, CREDIT SYSTEMS AND WEBSITES THAT SELL.",
     "stat1_value": "2",
     "stat1_label": "COUNTRIES WITH ACTIVE PLATFORMS: COLOMBIA AND PERU",
-    "stat2_value": "14",
+    "stat2_value": "5",
     "stat2_label": "PEOPLE ON THE TEAM",
     "stat3_value": "360°",
     "stat3_label": "DESIGN, DEVELOPMENT, SERVERS AND SUPPORT",
@@ -971,18 +917,6 @@
     "description": "We opened WhatsApp with your message ready. Just tap send and we will reply as soon as possible. If it didn't open, use the WhatsApp button on the page.",
     "back_home": "Back to Home",
     "view_portfolio": "View our Portfolio"
-  },
-  "Ally": {
-    "tag": "Strategic partner",
-    "name": "Geo Amazonía S.A.S.",
-    "descriptor": "Construction, surveying and geotechnics · Florencia, Caquetá",
-    "line": "Has been with Scryved since its founding as a strategic partner.",
-    "facebook": "Facebook",
-    "whatsapp": "WhatsApp",
-    "website": "Visit website",
-    "facebook_label": "Geo Amazonía on Facebook (opens in a new tab)",
-    "whatsapp_label": "Message Geo Amazonía on WhatsApp (opens in a new tab)",
-    "website_label": "Geo Amazonía website (opens in a new tab)"
   },
   "Promo": {
     "antojo": {
