@@ -1,11 +1,14 @@
 'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, Variants } from 'framer-motion';
 import CountUp from '@/src/components/motion/CountUp';
 import RevealText from '@/src/components/motion/RevealText';
 import VelocityMarquee from '@/src/components/motion/VelocityMarquee';
 import { EASE_OUT } from '@/src/components/motion/constants';
+import { handleSectionClick } from '@/src/lib/scrollToSection';
+import StatArt from '@/src/components/tech/stats/StatArt';
 
 /* ─── Animation Variants ─── */
 const containerVariants: Variants = {
@@ -51,14 +54,14 @@ const statsStyles = `
 `;
 
 /* ─── Counter Animation Hook ─── */
-function AnimatedStat({ value }: { value: string }) {
+function AnimatedStat({ value, onComplete }: { value: string; onComplete?: () => void }) {
     return (
         <motion.span
             variants={scaleIn}
             className="text-lime-gradient inline-block text-[clamp(2.5rem,5vw,4.5rem)] font-bold tracking-tighter leading-none"
             style={{ color: '#a3e635' }}
         >
-            <CountUp value={value} />
+            <CountUp value={value} onComplete={onComplete} />
         </motion.span>
     );
 }
@@ -68,6 +71,15 @@ export default function Stats() {
 
     // Marquee continuo (acelera con la velocidad del scroll)
     const marqueeText = t('marquee').repeat(3);
+
+    // Cada ilustración arranca cuando su cifra termina de contar (CountUp onComplete).
+    const [done, setDone] = useState({ score: false, s1: false, s2: false, s3: false });
+    const markDone = (key: keyof typeof done) => () => setDone((d) => (d[key] ? d : { ...d, [key]: true }));
+    // Chip de proyecto bajo el cursor → se resalta su luz en el tablero.
+    const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+    // Las cantidades salen de las mismas cifras publicadas (no se fijan en el código).
+    const onlineCount = parseInt(t('score'), 10) || 0;
+    const teamCount = parseInt(t('stat2_value'), 10) || 0;
 
     return (
         <>
@@ -213,10 +225,13 @@ export default function Stats() {
                                 variants={fadeUp}
                                 className="col-span-1 lg:col-span-4 flex flex-col items-start lg:items-center"
                             >
+                                {/* Tablero: una luz por proyecto en línea */}
+                                <StatArt kind="online" count={onlineCount} highlight={hoveredProject} enabled={done.score} className="mb-3 h-9 w-[198px]" />
                                 <div className="flex items-baseline mb-4">
                                     <CountUp
                                         value={t('score')}
                                         duration={1.8}
+                                        onComplete={markDone('score')}
                                         className="text-[clamp(4rem,14vw,9rem)] font-bold tracking-tighter leading-none"
                                         style={{ color: '#ffffff' }}
                                     />
@@ -238,6 +253,11 @@ export default function Stats() {
                                         <motion.a
                                             key={name}
                                             href="#portfolio"
+                                            onClick={(e) => handleSectionClick(e, 'portfolio')}
+                                            onPointerEnter={() => setHoveredProject(i)}
+                                            onPointerLeave={() => setHoveredProject(null)}
+                                            onFocus={() => setHoveredProject(i)}
+                                            onBlur={() => setHoveredProject(null)}
                                             initial={{ opacity: 0, y: 8 }}
                                             whileInView={{ opacity: 1, y: 0 }}
                                             viewport={{ once: true }}
@@ -270,7 +290,11 @@ export default function Stats() {
                                     style={{ borderTop: '1px solid rgba(163, 230, 53, 0.1)' }}
                                 >
                                     <motion.div variants={fadeUp}>
-                                        <AnimatedStat value={t('stat1_value')} />
+                                        {/* Móvil: ilustración a la derecha de la cifra. ≥640: encima. */}
+                                        <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-start sm:justify-start sm:gap-0">
+                                            <StatArt kind="countries" enabled={done.s1} className="order-2 h-16 w-[72px] sm:order-none sm:mb-3" />
+                                            <AnimatedStat value={t('stat1_value')} onComplete={markDone('s1')} />
+                                        </div>
                                         <p
                                             className="text-[10px] md:text-xs font-mono uppercase tracking-widest max-w-[200px] mt-3"
                                             style={{ color: 'rgba(255,255,255,0.3)' }}
@@ -279,7 +303,11 @@ export default function Stats() {
                                         </p>
                                     </motion.div>
                                     <motion.div variants={fadeUp}>
-                                        <AnimatedStat value={t('stat2_value')} />
+                                        {/* Móvil: ilustración a la derecha de la cifra. ≥640: encima. */}
+                                        <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-start sm:justify-start sm:gap-0">
+                                            <StatArt kind="team" count={teamCount} enabled={done.s2} className="order-2 h-16 w-[132px] sm:order-none sm:mb-3" />
+                                            <AnimatedStat value={t('stat2_value')} onComplete={markDone('s2')} />
+                                        </div>
                                         <p
                                             className="text-[10px] md:text-xs font-mono uppercase tracking-widest max-w-[200px] mt-3"
                                             style={{ color: 'rgba(255,255,255,0.3)' }}
@@ -288,7 +316,11 @@ export default function Stats() {
                                         </p>
                                     </motion.div>
                                     <motion.div variants={fadeUp}>
-                                        <AnimatedStat value={t('stat3_value')} />
+                                        {/* Móvil: ilustración a la derecha de la cifra. ≥640: encima. */}
+                                        <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-start sm:justify-start sm:gap-0">
+                                            <StatArt kind="cycle" enabled={done.s3} className="order-2 h-16 w-16 sm:order-none sm:mb-3" />
+                                            <AnimatedStat value={t('stat3_value')} onComplete={markDone('s3')} />
+                                        </div>
                                         <p
                                             className="text-[10px] md:text-xs font-mono uppercase tracking-widest max-w-[200px] mt-3"
                                             style={{ color: 'rgba(255,255,255,0.3)' }}

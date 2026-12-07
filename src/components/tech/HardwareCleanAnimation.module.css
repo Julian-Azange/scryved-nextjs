@@ -1,0 +1,182 @@
+/*
+ * Limpieza de hardware: una sola línea de tiempo de 7 s (var(--scene-t)) compartida por todas las piezas.
+ *   0–8 %   el polvo vuelve con un fundido, el ventilador frena y se traba, la barra pasa a ámbar
+ *   8–20 %  sucio
+ *   20–41 % chorro de aire de izquierda a derecha; cada partícula sale cuando pasa el frente
+ *   41–64 % pasta térmica: el disipador se levanta, sale la pasta reseca, se dibuja la X lima, vuelve
+ *   64–90 % listo: el ventilador acelera, barrido de luz, destellos, check y barra lima corta
+ *   90–100 % pausa en limpio
+ *
+ * Solo se animan transform, opacity y stroke-dashoffset. Los estilos base (sin animación) son el
+ * fotograma "limpio": es lo que se ve con prefers-reduced-motion, porque las animaciones solo se
+ * declaran dentro de (prefers-reduced-motion: no-preference).
+ */
+
+/* Pausa, origen de transformación y duración (var(--scene-t) = 7 s) vienen de base.module.css. */
+
+/* ---------- Fotograma limpio (base) ---------- */
+.dustFly,
+.wind,
+.nozzle,
+.oldPaste,
+.ghost,
+.sweep,
+.spark,
+.barHot {
+    opacity: 0;
+}
+
+.newPaste,
+.check {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+/* transform-origin: left center va en línea (style) para no depender del orden de los módulos. */
+.barHot,
+.barCool {
+    transform: scaleX(0.32);
+}
+
+.traces {
+    opacity: 0.75;
+}
+
+.windLine {
+    stroke-dasharray: 8 5;
+}
+
+/* ---------- Bucle ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .fan { animation-name: hw-fan; }
+    .dustFly { animation-name: hw-dust; }
+    .dustDrift { animation: hw-drift 3.2s ease-in-out infinite; }
+    .wind { animation-name: hw-wind; }
+    .windLine { animation: hw-flow 0.35s linear infinite; }
+    .nozzle { animation-name: hw-nozzle; }
+    .heatsink { animation-name: hw-heatsink; }
+    .ghost { animation-name: hw-ghost; }
+    .oldPaste { animation-name: hw-old-paste; }
+    .newPaste { animation-name: hw-new-paste; }
+    .traces { animation-name: hw-traces; }
+    .sweep { animation-name: hw-sweep; }
+    .spark { animation-name: hw-spark; }
+    .checkRing { animation-name: hw-check-ring; }
+    .check { animation-name: hw-check; }
+    .barHot { animation-name: hw-bar-hot; }
+    .barCool { animation-name: hw-bar-cool; }
+}
+
+/* El ventilador termina cada vuelta del bucle a velocidad alta (2520° = 7 vueltas) y arranca la
+   siguiente frenando, así el giro nunca salta. Los tramos casi planos (9–11 %, 15–17 %) lo traban. */
+@keyframes hw-fan {
+    0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0, 0, 0.58, 1); }
+    6% { transform: rotate(230deg); }
+    9% { transform: rotate(242deg); }
+    11% { transform: rotate(243deg); }
+    15% { transform: rotate(258deg); }
+    17% { transform: rotate(259deg); }
+    20% { transform: rotate(270deg); }
+    40% { transform: rotate(360deg); }
+    64% { transform: rotate(450deg); animation-timing-function: cubic-bezier(0.42, 0, 1, 1); }
+    70% { transform: rotate(630deg); }
+    100% { transform: rotate(2520deg); }
+}
+
+@keyframes hw-dust {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.4); animation-timing-function: var(--scene-ease-out); }
+    8% { opacity: 1; transform: translate(0, 0) scale(1); }
+    22% { opacity: 1; transform: translate(0, 0) scale(1); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+    30% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); }
+}
+
+@keyframes hw-drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(var(--rx), var(--ry)); }
+}
+
+@keyframes hw-wind {
+    0%, 20% { opacity: 0; transform: translateX(-24px); }
+    22% { opacity: 1; transform: translateX(0); }
+    38% { opacity: 1; transform: translateX(150px); }
+    41%, 100% { opacity: 0; transform: translateX(166px); }
+}
+
+@keyframes hw-flow {
+    to { stroke-dashoffset: -13; }
+}
+
+@keyframes hw-nozzle {
+    0%, 17% { opacity: 0; transform: translateX(-14px); animation-timing-function: var(--scene-ease-out); }
+    21% { opacity: 1; transform: translateX(0); }
+    38% { opacity: 1; transform: translateX(0); }
+    42%, 100% { opacity: 0; transform: translateX(-14px); }
+}
+
+@keyframes hw-heatsink {
+    0%, 41% { opacity: 1; transform: translateY(0) scale(1); animation-timing-function: var(--scene-ease-in-out); }
+    46% { opacity: 0.2; transform: translateY(-30px) scale(1.04); }
+    59% { opacity: 0.2; transform: translateY(-30px) scale(1.04); animation-timing-function: var(--scene-ease-in-out); }
+    64%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes hw-ghost {
+    0%, 42% { opacity: 0; }
+    46%, 58% { opacity: 1; }
+    63%, 100% { opacity: 0; }
+}
+
+@keyframes hw-old-paste {
+    0%, 47% { opacity: 1; transform: scale(1); animation-timing-function: var(--scene-ease-in-out); }
+    52%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes hw-new-paste {
+    0%, 52% { stroke-dashoffset: 1; animation-timing-function: var(--scene-ease-in-out); }
+    58%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes hw-traces {
+    0% { opacity: 0.75; }
+    8%, 64% { opacity: 0.22; }
+    71%, 100% { opacity: 0.75; }
+}
+
+@keyframes hw-sweep {
+    0%, 66% { opacity: 0; transform: translateX(0); }
+    67% { opacity: 1; transform: translateX(6px); animation-timing-function: var(--scene-ease-in-out); }
+    78% { opacity: 1; transform: translateX(200px); }
+    79%, 100% { opacity: 0; transform: translateX(200px); }
+}
+
+@keyframes hw-spark {
+    0%, 70% { opacity: 0; transform: scale(0) rotate(0deg); animation-timing-function: var(--scene-ease-out); }
+    74% { opacity: 1; transform: scale(1) rotate(45deg); }
+    80%, 100% { opacity: 0; transform: scale(0.3) rotate(90deg); }
+}
+
+@keyframes hw-check-ring {
+    0% { opacity: 1; transform: scale(1); }
+    6%, 70% { opacity: 0; transform: scale(0.8); animation-timing-function: var(--scene-ease-out); }
+    74%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hw-check {
+    0%, 6% { stroke-dashoffset: 0; }
+    7%, 72% { stroke-dashoffset: 1; animation-timing-function: var(--scene-ease-out); }
+    78%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes hw-bar-hot {
+    0% { opacity: 0; transform: scaleX(0.32); animation-timing-function: var(--scene-ease-in-out); }
+    10%, 64% { opacity: 1; transform: scaleX(0.9); animation-timing-function: var(--scene-ease-in-out); }
+    76%, 100% { opacity: 0; transform: scaleX(0.32); }
+}
+
+@keyframes hw-bar-cool {
+    0% { opacity: 1; transform: scaleX(0.32); }
+    6% { opacity: 0; transform: scaleX(0.5); }
+    64% { opacity: 0; transform: scaleX(0.9); animation-timing-function: var(--scene-ease-in-out); }
+    76%, 100% { opacity: 1; transform: scaleX(0.32); }
+}

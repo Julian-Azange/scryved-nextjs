@@ -1,23 +1,28 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { motion, Variants, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { motion, Variants, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 import EntranceWords from '@/src/components/motion/EntranceWords';
 import { EASE_OUT } from '@/src/components/motion/constants';
+import { useMotionProfile } from '@/src/components/motion/useMotionProfile';
+import { handleSectionClick } from '@/src/lib/scrollToSection';
+import { heroClock, useHeroClock } from '@/src/components/tech/heroClock';
+import HeroScenesSlot from '@/src/components/tech/hero/HeroScenesSlot';
 
 /* ─── Text Slider ─── */
+// El ritmo lo marca heroClock, el mismo reloj del carrusel de escenas: frase = tick % frases.
+// Con reduced motion no rota solo (las escenas tampoco); los indicadores de escena la cambian.
 const TextSlider = () => {
     const t = useTranslations('Hero');
     const texts = t.raw('slider_texts') as string[];
-    const [index, setIndex] = useState(0);
+    const { tick } = useHeroClock();
+    const reduce = useReducedMotion();
+    const index = tick % texts.length;
 
-    useEffect(() => {
-        const timer = setInterval(() => setIndex((i) => (i + 1) % texts.length), 3500);
-        return () => clearInterval(timer);
-    }, [texts.length]);
+    useEffect(() => heroClock.setHold('reduce', !!reduce), [reduce]);
 
     return (
         <div className="relative h-8 md:h-10 overflow-hidden w-full md:w-[650px] flex justify-start md:justify-end items-center">
@@ -90,8 +95,14 @@ const PARTICLES = (() => {
     }));
 })();
 
+// En móvil, un tercio de las partículas: framer-motion las mueve por JS en cada fotograma y con
+// CPU limitada competían con las escenas del Hero (medido con CPU ×4). En el servidor y en el
+// primer render del cliente son las 40 (useMotionProfile da mobile=false en SSR: sin mismatch).
+const MOBILE_PARTICLES = PARTICLES.slice(0, 14);
+
 const FloatingParticles = () => {
-    const particles = PARTICLES;
+    const { mobile } = useMotionProfile();
+    const particles = mobile ? MOBILE_PARTICLES : PARTICLES;
 
     return (
         <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
@@ -122,42 +133,6 @@ const FloatingParticles = () => {
         </div>
     );
 };
-
-/* ─── Scroll Down Indicator ─── */
-const ScrollIndicator = () => (
-    <motion.div
-        variants={fadeVariants}
-        data-hero-item="6"
-        className="flex flex-col items-center gap-3"
-    >
-        <div className="relative flex items-center justify-center">
-            <motion.div
-                className="w-2 h-2 rounded-full"
-                style={{ background: '#a3e635' }}
-                animate={{
-                    boxShadow: [
-                        '0 0 4px rgba(163, 230, 53, 0.4)',
-                        '0 0 20px rgba(163, 230, 53, 0.8)',
-                        '0 0 4px rgba(163, 230, 53, 0.4)',
-                    ],
-                }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
-        </div>
-        <motion.div
-            className="w-px h-12"
-            style={{ background: 'linear-gradient(to bottom, #a3e635, transparent)' }}
-            animate={{ opacity: [0.3, 1, 0.3] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <span
-            className="text-lime-gradient text-[10px] font-mono tracking-[0.3em] uppercase"
-            style={{ color: '#a3e635' }}
-        >
-            Scroll Down
-        </span>
-    </motion.div>
-);
 
 /* ─── CSS Keyframes (injected via style tag) ─── */
 const heroStyles = `
@@ -418,7 +393,7 @@ export default function Hero() {
                                             className="text-lime-gradient text-xl md:text-3xl lg:text-5xl ml-1 md:ml-2 mt-1 md:mt-3 font-bold"
                                             style={{ color: '#a3e635' }}
                                         >
-                                            ®
+                                            ™
                                         </span>
                                     </div>
                                     
@@ -492,10 +467,10 @@ export default function Hero() {
                     <motion.div
                         variants={fadeVariants}
         data-hero-item="5"
-                        className="flex flex-col md:flex-row justify-between items-start w-full mb-8 md:mb-10 gap-10 md:gap-4"
+                        className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,320px)_1fr_auto] items-start lg:items-center w-full mb-8 md:mb-10 gap-8 md:gap-x-8 md:gap-y-8"
                     >
                         {/* Left: Description */}
-                        <div className="max-w-[280px] md:max-w-[320px] w-full">
+                        <div className="max-w-[280px] md:max-w-[320px] w-full md:col-start-1 md:row-start-1">
                             <p className="text-[14px] md:text-[15px] font-medium tracking-tight leading-[1.4]" style={{ color: 'rgba(255,255,255,0.7)' }}>
                                 {t('description_part1')}
                                 <span style={{ color: 'rgba(255,255,255,0.35)' }}>{t('description_part2')}</span>
@@ -503,13 +478,13 @@ export default function Hero() {
                             </p>
                         </div>
 
-                        {/* Center: Scroll indicator */}
-                        <div className="hidden md:flex justify-center">
-                            <ScrollIndicator />
-                        </div>
+                        {/* Centro: escenas animadas por servicio (ocupan el lugar del antiguo "Scroll Down").
+                            Móvil: debajo de la descripción. 768–1023: fila propia bajo descripción y servicios.
+                            ≥1024: entre la descripción y la lista de servicios, bajo el slider de frases. */}
+                        <HeroScenesSlot className="w-full max-w-[360px] mx-auto md:max-w-[480px] md:col-span-2 md:row-start-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:w-[clamp(300px,25vw,420px)] lg:max-w-none" />
 
                         {/* Right: Services List */}
-                        <div className="flex flex-col gap-2 min-w-[220px] w-full md:w-auto md:items-start text-left">
+                        <div className="flex flex-col gap-2 min-w-[220px] w-full md:w-auto md:items-start text-left md:col-start-2 md:row-start-1 lg:col-start-3">
                             {services.map((service, i) => (
                                 <div
                                     key={i}
@@ -551,6 +526,7 @@ export default function Hero() {
                                 <a
                                     key={name}
                                     href="#portfolio"
+                                    onClick={(e) => handleSectionClick(e, 'portfolio')}
                                     className="text-base md:text-xl lg:text-2xl font-black tracking-tighter text-white/35 hover:text-white transition-colors duration-300"
                                 >
                                     {name}

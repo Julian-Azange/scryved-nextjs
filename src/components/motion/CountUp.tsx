@@ -12,6 +12,9 @@ interface CountUpProps {
     className?: string;
     style?: React.CSSProperties;
     duration?: number;
+    /** Se llama una vez cuando la cifra termina de contar (de inmediato con reduced motion
+     *  o si el valor no es numérico). Las ilustraciones de Stats arrancan con esta señal. */
+    onComplete?: () => void;
 }
 
 /**
@@ -20,9 +23,13 @@ interface CountUpProps {
  * - Reserva el ancho exacto del valor final (copia invisible + tabular-nums): sin saltos de diseño.
  * - Reduced motion o valor no numérico: muestra el valor tal cual.
  */
-export default function CountUp({ value, className, style, duration = 1.6 }: CountUpProps) {
+export default function CountUp({ value, className, style, duration = 1.6, onComplete }: CountUpProps) {
     const ref = useRef<HTMLSpanElement>(null);
     const numRef = useRef<HTMLSpanElement>(null);
+    const completeRef = useRef(onComplete);
+    useEffect(() => {
+        completeRef.current = onComplete;
+    });
     const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
     const { reduce, mobile } = useMotionProfile();
 
@@ -39,7 +46,11 @@ export default function CountUp({ value, className, style, duration = 1.6 }: Cou
     }, [reduce, target]);
 
     useEffect(() => {
-        if (!inView || reduce || Number.isNaN(target) || !numRef.current) return;
+        if (!inView) return;
+        if (reduce || Number.isNaN(target) || !numRef.current) {
+            completeRef.current?.();
+            return;
+        }
         const el = numRef.current;
         const controls = animate(0, target, {
             duration: mobile ? duration * 0.7 : duration,
@@ -47,6 +58,7 @@ export default function CountUp({ value, className, style, duration = 1.6 }: Cou
             onUpdate: (v) => {
                 el.textContent = String(Math.round(v));
             },
+            onComplete: () => completeRef.current?.(),
         });
         return () => controls.stop();
     }, [inView, reduce, mobile, target, duration]);

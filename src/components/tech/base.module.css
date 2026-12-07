@@ -1,0 +1,47 @@
+/*
+ * Base compartida de las ilustraciones animadas (src/components/tech).
+ * - .root: raíz de la escena. Sin data-running="true" todas las animaciones quedan en pausa.
+ * - .piece: pieza animada con origen de transformación en su propio centro (fill-box).
+ * - .draw: trazo que se dibuja con stroke-dashoffset (requiere pathLength={1}).
+ * - .loop / .once: duración = var(--scene-t). Solo existen sin prefers-reduced-motion, así que con
+ *   reduced motion se ven los estilos base de cada pieza, que en todas las escenas son su fotograma
+ *   representativo (estado final).
+ * Solo se animan transform, opacity y stroke-dashoffset.
+ */
+
+/* Capa propia y repintado contenido: animar el SVG no invalida el fondo (orbes con blur, WebGL). */
+.root {
+    contain: layout paint;
+    transform: translateZ(0);
+}
+
+.root:not([data-running='true']) * {
+    animation-play-state: paused !important;
+}
+
+.piece {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .loop,
+    .once {
+        animation-duration: var(--scene-t, 7s);
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+    }
+
+    .loop {
+        animation-iteration-count: infinite;
+    }
+
+    .once {
+        animation-iteration-count: 1;
+    }
+}
