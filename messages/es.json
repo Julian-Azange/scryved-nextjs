@@ -957,5 +957,23 @@
       "badge_label": "Antojo, nuevo producto de Scryved (se abre en una pestaña nueva)",
       "mock_table": "Mesa 4"
     }
+  },
+  "Season": {
+    "loader": {
+      "holidays": "Felices fiestas",
+      "christmas": "Feliz Navidad",
+      "nye": "Feliz fin de año",
+      "nye_sub": "Gracias por este {year}",
+      "newyear": "Feliz Año Nuevo <y>{year}</y>"
+    },
+    "footer": {
+      "holidays": "Felices fiestas",
+      "christmas": "Feliz Navidad",
+      "nye": "Feliz fin de año",
+      "newyear": "Feliz Año Nuevo {year}"
+    },
+    "snow_label": "Nieve decorativa",
+    "snow_off": "Apagar la nieve",
+    "snow_on": "Encender la nieve"
   }
 }

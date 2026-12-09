@@ -957,5 +957,23 @@
       "badge_label": "Antojo, a new Scryved product (opens in a new tab)",
       "mock_table": "Table 4"
     }
+  },
+  "Season": {
+    "loader": {
+      "holidays": "Happy holidays",
+      "christmas": "Merry Christmas",
+      "nye": "Happy New Year's Eve",
+      "nye_sub": "Thank you for {year}",
+      "newyear": "Happy New Year <y>{year}</y>"
+    },
+    "footer": {
+      "holidays": "Happy holidays",
+      "christmas": "Merry Christmas",
+      "nye": "Happy New Year's Eve",
+      "newyear": "Happy New Year {year}"
+    },
+    "snow_label": "Decorative snow",
+    "snow_off": "Turn off the snow",
+    "snow_on": "Turn on the snow"
   }
 }

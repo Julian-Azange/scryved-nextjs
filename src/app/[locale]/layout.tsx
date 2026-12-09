@@ -13,6 +13,7 @@ import Navbar from "@/src/components/layout/Navbar";
 import Footer from "@/src/components/sections/Footer";
 import Analytics from "@/src/components/seo/Analytics";
 import CookieBanner from "@/src/components/ui/CookieBanner";
+import SeasonGate from "@/src/components/season/SeasonGate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -72,7 +73,9 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const messages = await getMessages();
+  // Los textos de temporada (Season) no van al proveedor global: los descarga la temporada solo cuando
+  // está activa (src/components/season/SeasonRoot.tsx). Así el HTML fuera de temporada no cambia.
+  const messages = Object.fromEntries(Object.entries(await getMessages()).filter(([key]) => key !== 'Season'));
 
   return (
     <html lang={locale}>
@@ -82,6 +85,9 @@ export default async function RootLayout({
 
           {/* 1. Ponemos el Preloader aquí arriba */}
           <Preloader />
+
+          {/* 1.2. Temporada (Navidad y Año Nuevo): se decide en el cliente según la fecha (src/lib/season.ts) */}
+          <SeasonGate />
 
           {/* 1.5. Fondo 3D Global */}
           <div className="fixed inset-0 z-0 pointer-events-none">

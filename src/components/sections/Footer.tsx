@@ -189,7 +189,8 @@ export default function Footer() {
                                 <span aria-hidden="true" className="text-white/20">·</span>
                                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap hover:text-white transition-colors">WhatsApp {SITE.phoneDisplay}</a>
                             </address>
-                            <p className="text-[11px] text-white/30">{t('copyright', { year: currentYear, owner: SITE.legal.owner })}</p>
+                            {/* El año del servidor (UTC) y el del navegador difieren unas horas cada 31 de diciembre: sin aviso de hidratación. */}
+                            <p className="text-[11px] text-white/30" suppressHydrationWarning>{t('copyright', { year: currentYear, owner: SITE.legal.owner })}</p>
                         </div>
                         <div className="flex shrink-0 gap-6 font-semibold uppercase tracking-widest text-[10px] md:text-xs">
                             <Link href="/privacy" className="hover:text-white transition-colors">{t('privacy')}</Link>
