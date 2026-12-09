@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import type { LoaderMessage } from '@/src/lib/season';
-import { FlakeIcon, StarIcon } from './icons';
+import { ARMS, StarIcon, flakeSvg } from './icons';
 import ChristmasLights, { MiniLights } from './ChristmasLights';
+import { LoaderGinger } from './Gingerbread';
 
 /**
  * Saludo de temporada dentro del Preloader, sin tocar su código ni su duración.
@@ -39,12 +40,12 @@ const rand = (i: number, salt: number) => {
     return x - Math.floor(x);
 };
 
-function Snowfall({ count }: { count: number }) {
+function Snowfall({ count, mobile: mobileFlakes }: { count: number; mobile: boolean }) {
     return (
         <div className="ssn-sky" aria-hidden="true">
             {Array.from({ length: count }, (_, i) => {
-                const star = i % 4 === 1;
-                const size = star ? 13 + rand(i, 1) * 5 : 5 + rand(i, 2) * 4;
+                const star = i % 3 !== 0;
+                const size = star ? (mobileFlakes ? 12 : 16) + rand(i, 1) * (mobileFlakes ? 10 : 16) : 4 + rand(i, 2) * 4;
                 const style: Vars = {
                     left: `${(4 + (i / count) * 92 + rand(i, 3) * 6).toFixed(2)}%`,
                     opacity: (0.3 + rand(i, 4) * 0.4).toFixed(2),
@@ -55,7 +56,7 @@ function Snowfall({ count }: { count: number }) {
                 };
                 return (
                     <span key={i} className="ssn-flake" style={style}>
-                        {star ? <FlakeIcon className="ssn-f" strokeWidth={1.4} style={{ width: size, height: size }} /> : <i style={{ width: size, height: size }} />}
+                        {star ? <b className="ssn-fsvg" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: flakeSvg(i % ARMS.length, 1.3) }} /> : <i style={{ width: size, height: size }} />}
                     </span>
                 );
             })}
@@ -106,61 +107,79 @@ function Year({ text, from }: { text: string; from: number }) {
     );
 }
 
+/** "Feliz <k>Navidad</k>" → palabras, marcando las de la palabra clave (itálica con degradado lima). */
+function words(raw: string) {
+    const out: { w: string; key: boolean }[] = [];
+    for (const part of raw.split(/(<k>.*?<\/k>)/)) {
+        const key = part.startsWith('<k>');
+        for (const w of part.replace(/<\/?k>/g, '').split(/\s+/)) if (w) out.push({ w, key });
+    }
+    return out;
+}
+
+/** Titular editorial: cada palabra sube desde una máscara, como RevealText. */
+function Headline({ raw, from, children }: { raw: string; from: number; children?: ReactNode }) {
+    const list = words(raw);
+    return (
+        <p className="ssn-headline">
+            {list.map((x, i) => (
+                <Fragment key={i}>
+                    {i > 0 && ' '}
+                    <span className="ssn-word">
+                        <span className={x.key ? 'ssn-word-in ssn-key text-lime-gradient-display' : 'ssn-word-in'} style={at(from + i * 0.09)}>
+                            {x.w}
+                        </span>
+                    </span>
+                </Fragment>
+            ))}
+            {children}
+        </p>
+    );
+}
+
 export default function LoaderGreeting({ stage, message, t0 }: { stage: HTMLElement; message: LoaderMessage; t0: number }) {
     const t = useTranslations('Season.loader');
     const [lag] = useState(() => ((performance.now() - t0) / 1000).toFixed(3));
     const [mobile] = useState(() => window.innerWidth < 768);
     const { kind, year } = message;
+    const raw = t.raw(kind) as string;
 
     let body: ReactNode;
     if (kind === 'newyear') {
         body = (
             <>
-                <p className="ssn-greet-t" style={at(1.35)}>
-                    {t.rich('newyear', { year, y: (chunks) => <Year text={String(chunks)} from={1.65} /> })}
-                </p>
+                <Headline raw={raw} from={1.3} />
+                <Year text={String(year)} from={1.75} />
             </>
         );
     } else if (kind === 'nye') {
         body = (
             <>
-                <p className="ssn-greet-t" style={at(1.3)}>
-                    {t('nye')}
-                </p>
-                <p className="ssn-greet-s" style={at(1.6)}>
+                <Headline raw={raw} from={1.25} />
+                <p className="ssn-greet-s" style={at(1.7)}>
                     {t('nye_sub', { year })}
                 </p>
             </>
         );
     } else if (kind === 'christmas') {
         body = (
-            <span className="ssn-greet-row">
-                <p className="ssn-greet-t" style={at(1.4)}>
-                    {t('christmas')}
-                </p>
+            <Headline raw={raw} from={1.35}>
                 <StarIcon className="ssn-star" />
-            </span>
+            </Headline>
         );
     } else {
-        body = (
-            <span className="ssn-greet-row">
-                <span className="ssn-line" style={at(1.55)} />
-                <p className="ssn-greet-t" style={at(1.45)}>
-                    {t('holidays')}
-                </p>
-                <span className="ssn-line" style={at(1.55)} />
-            </span>
-        );
+        body = <Headline raw={raw} from={1.4} />;
     }
 
     return createPortal(
         <div className="ssn-stage" style={{ '--lag': `${lag}s` } as Vars} data-season-greeting={kind}>
             <ChristmasLights stage={stage} />
-            {kind === 'christmas' && <Snowfall count={mobile ? 9 : 16} />}
+            {kind === 'christmas' && <Snowfall count={mobile ? 9 : 16} mobile={mobile} />}
+            {kind === 'christmas' && <LoaderGinger mobile={mobile} />}
             {kind === 'nye' && <Fireworks mobile={mobile} />}
             <div className="ssn-greet">
                 {body}
-                <MiniLights count={mobile ? 9 : 11} from={1.6} />
+                <MiniLights count={mobile ? 9 : 11} from={1.7} />
             </div>
         </div>,
         stage,

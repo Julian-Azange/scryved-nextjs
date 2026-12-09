@@ -5,8 +5,9 @@ import { createPortal } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import type { LoaderMessage, Season } from '@/src/lib/season';
 import Hat, { HAT_BAND_Y, HAT_RATIO } from './Hat';
-import { FlakeIcon } from './icons';
+import { ARMS, FlakeIcon, flakeSvg } from './icons';
 import { DECOR_CSS } from './styles';
+import { GingerVisits } from './Gingerbread';
 
 /**
  * Decoración de temporada (solo con `decor`: 1 dic – 6 ene). Chunk diferido: llega cuando termina
@@ -238,10 +239,8 @@ function Garlands({ version }: { version: number }) {
 /* ---------- Nieve (CSS) ---------- */
 
 const SNOW_KEY = 'scryved:snow';
-const FLAKE_SVG =
-    '<svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    [0, 60, 120].map((r) => `<path d="M0 -10V10M-2.6 -7.4L0 -5L2.6 -7.4M-2.6 7.4L0 5L2.6 7.4" transform="rotate(${r})"/>`).join('') +
-    '</svg>';
+
+const FLAKE_SVG = flakeSvg(0, 1.4);
 
 function readSnowPref() {
     try {
@@ -261,9 +260,16 @@ function saveSnowPref(on: boolean) {
 
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 
+type Depth = 'far' | 'mid' | 'near';
+
 /**
- * Ráfagas suaves: cada 6–11 s caen 3–5 copos (2–3 en móvil) con deriva lateral y opacidad baja.
- * Cada copo es un nodo con dos animaciones CSS (caída y vaivén) que corren en el compositor; al
+ * Ráfagas suaves cada 6–11 s, en tres capas de profundidad:
+ * - lejanos: puntos y copos pequeños, opacidad 0,2–0,3, un leve desenfoque y caída lenta;
+ * - medios: copos de tamaño medio, opacidad 0,4–0,5;
+ * - cercanos: copos grandes y nítidos, opacidad 0,6–0,75, caen más rápido y giran despacio. Solo por
+ *   el margen lateral del contenido, para no quedar nunca encima de texto o botones.
+ * Escritorio: 16–34 px y 5–7 copos por ráfaga. Móvil: 12–24 px y 3–4.
+ * Cada copo es un nodo con animaciones CSS (caída, vaivén y giro) que corren en el compositor; al
  * terminar se borra. Entre ráfagas no hay trabajo en el hilo principal. Se pausa con la pestaña oculta.
  */
 function Snow() {
@@ -273,33 +279,64 @@ function Snow() {
         if (!el) return;
         const mobile = window.innerWidth < 768;
         let timer = 0;
-        const spawn = () => {
+        const SIZE: Record<Depth, [number, number]> = mobile
+            ? { far: [12, 14], mid: [15, 19], near: [19, 24] }
+            : { far: [16, 19], mid: [20, 26], near: [28, 34] };
+        const spawn = (depth: Depth) => {
             const flake = document.createElement('span');
-            flake.className = 'ssn-flake';
-            const star = Math.random() < 0.28;
-            flake.style.left = `${between(2, 98).toFixed(2)}%`;
-            flake.style.opacity = between(0.3, 0.6).toFixed(2);
-            flake.style.setProperty('--d', `${between(mobile ? 8 : 9, mobile ? 11 : 14).toFixed(2)}s`);
-            flake.style.setProperty('--sw', `${between(2.4, 4).toFixed(2)}s`);
-            flake.style.setProperty('--sx', `${between(14, mobile ? 26 : 40).toFixed(1)}px`);
-            flake.style.animationDelay = `${between(0, 1.6).toFixed(2)}s`;
-            if (star) {
-                const s = between(13, 18);
-                flake.innerHTML = FLAKE_SVG;
-                const svg = flake.firstElementChild as SVGElement;
-                svg.style.width = svg.style.height = `${s.toFixed(1)}px`;
+            flake.className = `ssn-flake ssn-${depth}`;
+            const [s1, s2] = SIZE[depth];
+            const size = between(s1, s2);
+            const [o1, o2] = depth === 'far' ? [0.2, 0.3] : depth === 'mid' ? [0.4, 0.5] : [0.6, 0.75];
+            const [d1, d2] = depth === 'far' ? [13, 17] : depth === 'mid' ? [10, 13] : [7, 9];
+            if (depth === 'near') {
+                // Dentro del margen lateral del contenido (px-6 / md:px-12 / lg:px-16 / xl:px-20); en
+                // pantallas angostas asoman medio cortados por el borde, como si pasaran junto a la cámara.
+                const vw = window.innerWidth;
+                const gutter = vw < 768 ? 22 : vw < 1024 ? 46 : vw < 1280 ? 62 : 78;
+                const x = between(-0.45 * size, Math.max(-0.45 * size, gutter - size - 8));
+                flake.style.left = Math.random() < 0.5 ? `${x.toFixed(1)}px` : `calc(100% - ${(x + size).toFixed(1)}px)`;
             } else {
-                const dot = document.createElement('i');
-                const s = between(5, 9).toFixed(1);
-                dot.style.width = dot.style.height = `${s}px`;
-                flake.appendChild(dot);
+                flake.style.left = `${between(2, 98).toFixed(2)}%`;
             }
+            flake.style.opacity = between(o1, o2).toFixed(2);
+            flake.style.setProperty('--d', `${between(d1, d2).toFixed(2)}s`);
+            flake.style.setProperty('--sw', `${between(2.6, 4.2).toFixed(2)}s`);
+            flake.style.setProperty('--sx', `${(depth === 'near' ? between(3, 7) : between(10, mobile ? 24 : 36)).toFixed(1)}px`);
+            flake.style.animationDelay = `${between(0, 2).toFixed(2)}s`;
+            const sway = document.createElement('span');
+            if (depth === 'far' && Math.random() < 0.5) {
+                // Los puntitos de antes quedan solo en la capa lejana.
+                const dot = document.createElement('i');
+                const s = between(mobile ? 4 : 5, mobile ? 6 : 8).toFixed(1);
+                dot.style.width = dot.style.height = `${s}px`;
+                sway.appendChild(dot);
+            } else {
+                sway.innerHTML = flakeSvg(Math.floor(Math.random() * ARMS.length));
+                const svg = sway.firstElementChild as SVGElement;
+                svg.style.width = svg.style.height = `${size.toFixed(1)}px`;
+                if (depth === 'near') {
+                    svg.classList.add('ssn-spin');
+                    svg.style.setProperty('--spin', `${between(12, 18).toFixed(1)}s`);
+                    if (Math.random() < 0.5) svg.style.animationDirection = 'reverse';
+                }
+            }
+            flake.appendChild(sway);
             flake.addEventListener('animationend', (e) => e.target === flake && flake.remove());
             el.appendChild(flake);
         };
         const burst = () => {
-            const n = mobile ? 2 + Math.round(Math.random()) : 3 + Math.round(Math.random() * 2);
-            for (let i = 0; i < n; i++) spawn();
+            if (mobile) {
+                if (Math.random() < 0.45) spawn('near');
+                spawn('mid');
+                spawn('far');
+                if (Math.random() < 0.6) spawn('far');
+            } else {
+                if (Math.random() < 0.65) spawn('near');
+                spawn('mid');
+                spawn('mid');
+                for (let i = 0, n = 2 + Math.round(Math.random() * 2); i < n; i++) spawn('far');
+            }
             schedule();
         };
         const schedule = (ms = between(6000, 11000)) => {
@@ -443,6 +480,7 @@ export default function Decor({ season }: DecorProps) {
             {motion && (
                 <>
                     {snowOn && <Snow />}
+                    {snowOn && <GingerVisits />}
                     <SnowToggle
                         on={snowOn}
                         onChange={(on) => {

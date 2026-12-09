@@ -6,6 +6,7 @@ import { getSeason, type Season } from '@/src/lib/season';
 import { whenIntroDone } from '@/src/components/motion/intro';
 import LoaderGreeting, { preloaderStage } from './LoaderGreeting';
 import { BASE_CSS } from './styles';
+import { loadSeasonFont } from './font';
 import type { DecorProps } from './Decor';
 
 export type SeasonRootProps = { now: Date; t0: number };
@@ -38,6 +39,11 @@ export default function SeasonRoot({ now, t0 }: SeasonRootProps) {
             alive = false;
         };
     }, [season, locale]);
+
+    // Fuente del saludo y del globito de la galleta: cuanto antes, en paralelo con los textos.
+    useEffect(() => {
+        if (season.decor || season.loaderMessage) void loadSeasonFont();
+    }, [season]);
 
     // Saludo: el escenario del Preloader, mientras la intro no haya terminado.
     useEffect(() => {

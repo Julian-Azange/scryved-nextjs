@@ -3,62 +3,114 @@
 import { useState, type CSSProperties } from 'react';
 
 /**
- * Extensiones de luces navideñas para el loader: guirnaldas que cuelgan arriba y dos cordones
- * que bajan por los lados. Cada bombillo es un LED de extensión (casquillo, cristal en gota,
- * reflejo y halo).
+ * Alumbrado navideño del loader, al estilo de los alumbrados colombianos: mangueras de LED
+ * modernas, mucho brillo y secuencias rápidas.
  *
+ * - Arriba: guirnaldas de LED con la bandera (amarillo, amarillo, azul, rojo: la proporción 2:1:1),
+ *   con una persecución que corre a lo largo del cable.
+ * - Colgando de las guirnaldas: una cortina de "lluvia" (tubos meteoro) en colores de Navidad
+ *   (blanco cálido, verde, rojo): la luz baja por cada tira como una gota.
+ * - A los lados: cordones de LED que bajan ondulando, con colores de Navidad y persecución.
+ * - Destellos blancos dobles (estrobo) salpicados al azar.
+ *
+ * Cada LED es un nodo HTML con un degradado radial (núcleo blanco, color y halo); solo se anima
+ * su opacidad, que el navegador compone sin repintar. Los cables son un SVG estático.
  * Coreografía (segundos desde el arranque del Preloader, vía var(--lag)):
  *   0,1 s  los cables bajan con fundido
- *   0,35 s los bombillos se encienden en cascada a lo largo de cada cable
- *   luego  cada bombillo pasa por tres colores (rojo, dorado, lima, azul hielo, blanco cálido) con un
- *          desfase según su posición: una ola de color recorre la extensión.
- * Solo se anima opacity y transform. Reduced motion: bombillos encendidos con un color fijo.
+ *   0,35 s los LED se encienden en cascada
+ *   1,6 s  empiezan las secuencias (persecución, lluvia y estrobos)
+ * Reduced motion: todo encendido y quieto.
  */
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
-const COLORS = ['#ff4b45', '#ffc23d', '#a3e635', '#5ec8ff', '#fff3d6'] as const;
-const CYCLE_S = 3.6; // vuelta completa de color de un bombillo
-const WAVE_S = 0.16; // desfase entre bombillos vecinos
+const Y = '#ffd21f'; // amarillo bandera
+const B = '#2f7bff'; // azul bandera (más claro para el fondo negro)
+const R = '#ff2a3d'; // rojo bandera
+const FLAG = [Y, Y, B, R] as const;
+const XMAS = ['#fff1cf', '#3ddc6e', '#ff2a3d', '#ffd21f', '#a3e635'] as const;
 
-type Bulb = { x: number; y: number; tilt: number; i: number };
-type Strand = { d: string; bulbs: Bulb[]; delay: number };
+const CHASE_S = 1.2; // vuelta de la persecución
+const CHASE_STEP = CHASE_S / 8; // desfase entre LED vecinos: 4 encendidos, 4 a media luz
+const RAIN_S = 1.6; // caída de una gota de luz por la tira
+const SEQ_AT = 1.6; // inicio de las secuencias (después de que todo se encendió)
 
-const at = (s: number): CSSProperties => ({ animationDelay: `calc(${s}s - var(--lag))` });
+type Led = { x: number; y: number; c: string; on: number; seq: string; strobe?: number };
+type Strand = { d: string; leds: Led[]; delay: number };
 
-/** Punto de una curva cuadrática. */
+const at = (s: number) => `calc(${s.toFixed(2)}s - var(--lag))`;
 const quad = (p0: number, p1: number, p2: number, t: number) => (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * p1 + t * t * p2;
+const mod = (a: number, m: number) => ((a % m) + m) % m;
+
+/** Pseudoaleatorio estable por índice (la misma cortina en cada render). */
+const rnd = (i: number) => {
+    const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+    return x - Math.floor(x);
+};
 
 function layout(W: number, H: number, mobile: boolean): Strand[] {
     const strands: Strand[] = [];
     let n = 0;
-
-    // Arriba: guirnaldas entre puntos de anclaje, con la caída de un cable real.
-    const swags = mobile ? 2 : W < 1200 ? 3 : 4;
     const top = 4;
-    const dip = Math.min(mobile ? 46 : 78, H * 0.09);
-    const perSwag = mobile ? 5 : 7;
+    const strobe = (i: number) => (rnd(i + 7) < 0.16 ? 1.7 + rnd(i + 3) * 1.1 : undefined);
+
+    // Arriba: guirnaldas con la bandera y, colgando, la cortina de lluvia.
+    const swags = mobile ? 2 : W < 1200 ? 3 : 4;
+    const dip = Math.min(mobile ? 40 : 70, H * 0.08);
+    const gap = mobile ? 15 : 19;
+    const dropGap = mobile ? 30 : 42;
+    const dropMax = Math.min(mobile ? 64 : 110, H * 0.12);
     for (let s = 0; s < swags; s++) {
         const x0 = (W / swags) * s;
         const x2 = (W / swags) * (s + 1);
         const cx = (x0 + x2) / 2;
-        const cy = top + dip * 2; // control: la curva baja hasta ~dip
-        const bulbs: Bulb[] = [];
-        for (let k = 1; k <= perSwag; k++) {
-            const t = k / (perSwag + 1);
+        const cy = top + dip * 2;
+        const delay = 0.1 + s * 0.06;
+        const leds: Led[] = [];
+        let d = `M${x0} ${top}Q${cx} ${cy} ${x2} ${top}`;
+        const count = Math.max(4, Math.round((x2 - x0) / gap));
+        for (let k = 1; k < count; k++) {
+            const t = k / count;
+            const i = n++;
+            leds.push({
+                x: quad(x0, cx, x2, t),
+                y: quad(top, cy, top, t),
+                c: FLAG[i % FLAG.length],
+                on: 0.35 + delay + k * 0.018,
+                seq: `ssn-chase ${CHASE_S}s linear ${at(SEQ_AT + mod(-i * CHASE_STEP, CHASE_S))} infinite`,
+                strobe: strobe(i),
+            });
+        }
+        // Cortina: tiras verticales que cuelgan del cable, de largo variable.
+        const drops = Math.max(2, Math.round((x2 - x0) / dropGap));
+        for (let k = 1; k < drops; k++) {
+            const t = k / drops;
             const x = quad(x0, cx, x2, t);
             const y = quad(top, cy, top, t);
-            const slope = (2 * (1 - t) * (cy - top) + 2 * t * (top - cy)) / (2 * (1 - t) * (cx - x0) + 2 * t * (x2 - cx));
-            bulbs.push({ x, y, tilt: Math.atan(slope) * (180 / Math.PI) * 0.5 + (k % 2 ? 6 : -6), i: n++ });
+            const len = dropMax * (0.35 + rnd(s * 50 + k) * 0.65);
+            const color = XMAS[(s * 7 + k) % 3];
+            d += `M${x.toFixed(1)} ${y.toFixed(1)}V${(y + len).toFixed(1)}`;
+            const per = Math.max(2, Math.round(len / (mobile ? 11 : 13)));
+            const offset = rnd(s * 31 + k * 3) * RAIN_S;
+            for (let j = 1; j <= per; j++) {
+                const i = n++;
+                leds.push({
+                    x,
+                    y: y + (len * j) / per,
+                    c: color,
+                    on: 0.5 + delay + t * 0.4 + j * 0.03,
+                    seq: `ssn-rain ${RAIN_S}s linear ${at(SEQ_AT + mod(j * 0.09 - offset, RAIN_S))} infinite`,
+                    strobe: strobe(i),
+                });
+            }
         }
-        strands.push({ d: `M${x0} ${top}Q${cx} ${cy} ${x2} ${top}`, bulbs, delay: 0.1 + s * 0.06 });
+        strands.push({ d, leds, delay });
     }
 
-    // Lados: cordones que bajan ondulando desde las esquinas.
+    // Lados: cordones de Navidad que bajan ondulando desde las esquinas.
     const len = H * (mobile ? 0.5 : 0.62);
     const amp = mobile ? 6 : 12;
-    const edge = mobile ? 20 : 30;
-    const count = mobile ? 6 : 8;
+    const edge = mobile ? 18 : 28;
     for (const side of [-1, 1] as const) {
         const x0 = side < 0 ? edge : W - edge;
         const waves = 3;
@@ -70,55 +122,43 @@ function layout(W: number, H: number, mobile: boolean): Strand[] {
             const off = (k % 2 ? -1 : 1) * amp * side;
             d += `Q${x0 + off * 2} ${ya + step / 2} ${x0} ${ya + step}`;
         }
-        const bulbs: Bulb[] = [];
+        const leds: Led[] = [];
+        const count = Math.round((len - y0) / (mobile ? 17 : 20));
         for (let k = 0; k < count; k++) {
             const y = y0 + ((len - y0) / count) * (k + 0.5);
             const phase = ((y - y0) / step) * Math.PI;
-            const x = x0 + Math.sin(phase) * amp * side;
-            bulbs.push({ x, y, tilt: (k % 2 ? 18 : -18) * side, i: n++ });
+            const i = n++;
+            leds.push({
+                x: x0 + Math.sin(phase) * amp * side,
+                y,
+                c: XMAS[k % XMAS.length],
+                on: 0.45 + k * 0.03,
+                seq: `ssn-chase ${CHASE_S}s linear ${at(SEQ_AT + mod(-k * CHASE_STEP, CHASE_S))} infinite`,
+                strobe: strobe(i),
+            });
         }
-        strands.push({ d, bulbs, delay: 0.18 });
+        strands.push({ d, leds, delay: 0.18 });
     }
     return strands;
 }
 
-/** Bombillo LED colgando desde (0,0) hacia abajo. */
-function BulbShape({ b, mobile, delay }: { b: Bulb; mobile: boolean; delay: number }) {
-    const glass = 'M0 4.2C4.6 4.2 5.4 9 4.4 12.6C3.6 15.7 1.6 18.2 0 19.8C-1.6 18.2 -3.6 15.7 -4.4 12.6C-5.4 9 -4.6 4.2 0 4.2Z';
-    const wave = -(b.i * WAVE_S);
+function LedDot({ l }: { l: Led }) {
+    const style: Vars = {
+        left: `${l.x.toFixed(1)}px`,
+        top: `${l.y.toFixed(1)}px`,
+        '--c': l.c,
+        animation: `ssn-led-in .3s cubic-bezier(0,0,.2,1) ${at(l.on)} both, ${l.seq}`,
+    };
     return (
-        <g transform={`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${b.tilt.toFixed(1)}) scale(${mobile ? 0.95 : 1.3})`}>
-            {/* Cristal apagado (se ve antes de encender) */}
-            <path d={glass} fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)" strokeWidth="0.6" />
-            {/* Encendido en cascada */}
-            <g className="ssn-lgt-on" style={at(0.35 + delay + b.i * 0.035)}>
-                {[0, 1, 2].map((k) => {
-                    const c = COLORS[(b.i + k * 2) % COLORS.length];
-                    const style: Vars = { '--cyc': `${CYCLE_S}s`, animationDelay: `${(wave - (k * CYCLE_S) / 3).toFixed(2)}s` };
-                    return (
-                        <g key={k} className={`ssn-lgt-c ssn-lgt-c${k}`} style={style}>
-                            <circle cy="12.5" r="19" fill={`url(#ssn-halo-${COLORS.indexOf(c)})`} />
-                            <path d={glass} fill={c} />
-                            <ellipse cx="0" cy="13.2" rx="2.1" ry="3.6" fill="#ffffff" opacity="0.55" />
-                        </g>
-                    );
-                })}
-                {/* Destello blanco de vez en cuando (uno de cada cuatro bombillos) */}
-                {b.i % 4 === 0 && (
-                    <path
-                        className="ssn-glint"
-                        d="M0 5C.5 10.5 1.5 11.6 7 12.5C1.5 13.4 .5 14.5 0 20C-.5 14.5 -1.5 13.4 -7 12.5C-1.5 11.6 -.5 10.5 0 5Z"
-                        fill="#ffffff"
-                        style={{ animationDelay: `${(-(b.i * 0.53) % 2.8).toFixed(2)}s` }}
-                    />
-                )}
-                {/* Reflejo del cristal */}
-                <ellipse cx="-1.9" cy="9.4" rx="0.9" ry="2.4" fill="#ffffff" opacity="0.7" transform="rotate(14 -1.9 9.4)" />
-            </g>
-            {/* Casquillo */}
-            <rect x="-2.7" y="-0.6" width="5.4" height="5.6" rx="1.1" fill="#1e2a14" stroke="#3d5126" strokeWidth="0.5" />
-            <path d="M-2.7 1.4H2.7M-2.7 3.1H2.7" stroke="#4d6630" strokeWidth="0.5" />
-        </g>
+        <>
+            <i className="ssn-led" style={style} />
+            {l.strobe && (
+                <i
+                    className="ssn-strobe"
+                    style={{ left: `${l.x.toFixed(1)}px`, top: `${l.y.toFixed(1)}px`, animationDuration: `${l.strobe.toFixed(2)}s`, animationDelay: at(SEQ_AT + l.strobe * rnd(l.x + l.y)) }}
+                />
+            )}
+        </>
     );
 }
 
@@ -131,56 +171,42 @@ export default function ChristmasLights({ stage }: { stage: HTMLElement }) {
     });
 
     return (
-        <svg className="ssn-lights" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
-            <defs>
-                {COLORS.map((c, i) => (
-                    <radialGradient key={c} id={`ssn-halo-${i}`}>
-                        <stop offset="0%" stopColor={c} stopOpacity="0.75" />
-                        <stop offset="40%" stopColor={c} stopOpacity="0.22" />
-                        <stop offset="100%" stopColor={c} stopOpacity="0" />
-                    </radialGradient>
-                ))}
-            </defs>
+        <div className={mobile ? 'ssn-lights ssn-lights--m' : 'ssn-lights'} aria-hidden="true">
             {strands.map((s, si) => (
-                <g key={si} className="ssn-strand" style={at(s.delay)}>
-                    {/* Cable: verde muy oscuro con un brillo fino */}
-                    <path d={s.d} fill="none" stroke="#24321a" strokeWidth="2.4" strokeLinecap="round" />
-                    <path d={s.d} fill="none" stroke="#5d7a3a" strokeWidth="0.7" strokeLinecap="round" opacity="0.9" />
-                    {s.bulbs.map((b) => (
-                        <BulbShape key={b.i} b={b} mobile={mobile} delay={s.delay} />
+                <div key={si} className="ssn-strand" style={{ animationDelay: at(s.delay) }}>
+                    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} focusable="false">
+                        <path d={s.d} fill="none" stroke="#0d1409" strokeWidth="2" strokeLinecap="round" />
+                        <path d={s.d} fill="none" stroke="#2f4222" strokeWidth="0.8" strokeLinecap="round" />
+                    </svg>
+                    {s.leds.map((l, i) => (
+                        <LedDot key={i} l={l} />
                     ))}
-                </g>
+                </div>
             ))}
-        </svg>
+        </div>
     );
 }
 
-/** Tira mínima de LEDs bajo el saludo: misma ola de color que las extensiones. */
+/** Tira mínima de LED bajo el saludo: la bandera con la misma persecución. */
 export function MiniLights({ count = 11, from = 1.6 }: { count?: number; from?: number }) {
     const gap = 14;
     const w = (count - 1) * gap + 12;
     return (
-        <svg className="ssn-mini" width={w} height="14" viewBox={`0 0 ${w} 14`} aria-hidden="true" focusable="false">
-            <path d={`M0 4Q${w / 4} 9 ${w / 2} 4T${w} 4`} fill="none" stroke="#2c3b1f" strokeWidth="1" />
+        <span className="ssn-mini" style={{ width: w }} aria-hidden="true">
+            <svg width={w} height="14" viewBox={`0 0 ${w} 14`} focusable="false">
+                <path d={`M0 4Q${w / 4} 9 ${w / 2} 4T${w} 4`} fill="none" stroke="#1d2814" strokeWidth="1" />
+            </svg>
             {Array.from({ length: count }, (_, i) => {
                 const x = 6 + i * gap;
-                const y = 4 + Math.abs(Math.sin(((x / w) * 2) * Math.PI)) * 3.2;
-                return (
-                    <g key={i} className="ssn-lgt-on" style={at(from + i * 0.05)}>
-                        {[0, 1, 2].map((k) => (
-                            <circle
-                                key={k}
-                                className={`ssn-lgt-c ssn-lgt-c${k}`}
-                                cx={x}
-                                cy={y + 2.6}
-                                r="2.6"
-                                fill={COLORS[(i + k * 2) % COLORS.length]}
-                                style={{ '--cyc': `${CYCLE_S}s`, animationDelay: `${(-(i * WAVE_S) - (k * CYCLE_S) / 3).toFixed(2)}s`, filter: `drop-shadow(0 0 3px ${COLORS[(i + k * 2) % COLORS.length]})` } as Vars}
-                            />
-                        ))}
-                    </g>
-                );
+                const y = 4 + Math.abs(Math.sin((x / w) * 2 * Math.PI)) * 3.2 + 2.4;
+                const style: Vars = {
+                    left: `${x}px`,
+                    top: `${y.toFixed(1)}px`,
+                    '--c': FLAG[i % FLAG.length],
+                    animation: `ssn-led-in .3s cubic-bezier(0,0,.2,1) ${at(from + i * 0.05)} both, ssn-chase ${CHASE_S}s linear ${at(from + 0.8 + mod(-i * CHASE_STEP, CHASE_S))} infinite`,
+                };
+                return <i key={i} className="ssn-led" style={style} />;
             })}
-        </svg>
+        </span>
     );
 }

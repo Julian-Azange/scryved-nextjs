@@ -960,11 +960,11 @@
   },
   "Season": {
     "loader": {
-      "holidays": "Happy holidays",
-      "christmas": "Merry Christmas",
-      "nye": "Happy New Year's Eve",
+      "holidays": "Happy <k>holidays</k>",
+      "christmas": "Merry <k>Christmas</k>",
+      "nye": "Happy <k>New Year's Eve</k>",
       "nye_sub": "Thank you for {year}",
-      "newyear": "Happy New Year <y>{year}</y>"
+      "newyear": "Happy <k>New Year</k>"
     },
     "footer": {
       "holidays": "Happy holidays",
@@ -972,8 +972,9 @@
       "nye": "Happy New Year's Eve",
       "newyear": "Happy New Year {year}"
     },
-    "snow_label": "Decorative snow",
-    "snow_off": "Turn off the snow",
-    "snow_on": "Turn on the snow"
+    "snow_label": "Decorative snow and gingerbread",
+    "snow_off": "Turn off the snow and the gingerbread",
+    "snow_on": "Turn on the snow and the gingerbread",
+    "ginger_hello": "Happy holidays!"
   }
 }
