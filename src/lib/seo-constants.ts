@@ -10,7 +10,6 @@
 export const CONTENT_FILES = {
     SPANISH: '/messages/es.json',
     ENGLISH: '/messages/en.json',
-    SEO_SCHEMA: '/lib/seo-schema.ts',
     SEO_HELPERS: '/lib/seo-helpers.tsx',
     ROBOTS: '/app/robots.ts',
     SITEMAP: '/app/sitemap.ts',

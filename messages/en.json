@@ -814,7 +814,7 @@
   "Privacy": {
     "title": "Privacy",
     "title_highlight": "Policy",
-    "updated": "Last updated: December 6, 2026",
+    "updated": "Last updated: December 12, 2026",
     "sections": [
       {
         "title": "1. Data controller",
@@ -846,7 +846,7 @@
       },
       {
         "title": "5. Cookies",
-        "content": "Like any other website, Scryved uses cookies. These cookies store information such as visitor preferences and the pages visited, in order to optimize the user experience."
+        "content": "Scryved stores a preference in your browser to remember whether you accepted the cookie notice. If you accept, we also use Google Analytics, a service of Google LLC, to measure in aggregate how the site is used (pages visited, time on site, device type and approximate location). Google may process that data outside Colombia. If you do not accept, we do not load Google Analytics. You can delete cookies at any time in your browser settings."
       },
       {
         "title": "6. Data subject rights",
@@ -863,6 +863,14 @@
       {
         "title": "7. How to exercise your rights",
         "content": "For inquiries, claims or to exercise any of these rights, contact {owner} by email at {email}, on WhatsApp at {phone} or in writing at {address}. Inquiries are answered within ten (10) business days and claims within fifteen (15) business days, as set out in Law 1581 of 2012."
+      },
+      {
+        "title": "8. Data retention",
+        "content": "We keep your data for as long as it is needed for the purpose it was collected for: contact and quote data, up to two (2) years after our last contact if no business relationship follows; client data, for as long as the relationship lasts and afterwards for the period required by accounting and tax rules. After that, we delete or anonymize it."
+      },
+      {
+        "title": "9. Effective date",
+        "content": "This policy is effective as of December 12, 2026 and remains in force for as long as Scryved processes personal data. If we change it materially, we will publish the new version on this page with its date."
       }
     ]
   },
@@ -928,7 +936,7 @@
         "Orders from the table straight to the kitchen",
         "Checkout, Bre-B payments and daily reports"
       ],
-      "offer": "3 months free · Founding Business spots available",
+      "offer": "2 months free · Founding businesses: 30% off afterwards",
       "cta": "Discover Antojo",
       "whatsapp": "Chat on WhatsApp",
       "whatsapp_msg": "Hola Scryved, quiero saber más de Antojo para mi negocio.",

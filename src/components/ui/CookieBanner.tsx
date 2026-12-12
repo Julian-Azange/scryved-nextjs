@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Cookie, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/src/i18n/routing';
+import { COOKIES_ACCEPTED_EVENT, COOKIES_ACCEPTED_KEY } from '@/src/lib/cookie-consent';
 
 export default function CookieBanner() {
     const [isVisible, setIsVisible] = useState(false);
@@ -14,7 +15,7 @@ export default function CookieBanner() {
 
     useEffect(() => {
         // Comprobar si el usuario ya aceptó las cookies
-        const hasAccepted = localStorage.getItem('scryved_cookies_accepted');
+        const hasAccepted = localStorage.getItem(COOKIES_ACCEPTED_KEY);
         if (!hasAccepted) {
             // Un pequeño retraso para que no aparezca de golpe al cargar la página
             const timer = setTimeout(() => {
@@ -25,7 +26,9 @@ export default function CookieBanner() {
     }, []);
 
     const acceptCookies = () => {
-        localStorage.setItem('scryved_cookies_accepted', 'true');
+        localStorage.setItem(COOKIES_ACCEPTED_KEY, 'true');
+        // Google Analytics solo se carga después de esta aceptación (ver seo/Analytics.tsx).
+        window.dispatchEvent(new Event(COOKIES_ACCEPTED_EVENT));
         setIsVisible(false);
     };
 

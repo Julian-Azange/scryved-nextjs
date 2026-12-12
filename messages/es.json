@@ -814,7 +814,7 @@
   "Privacy": {
     "title": "Política de",
     "title_highlight": "Privacidad",
-    "updated": "Última actualización: 6 de diciembre de 2026",
+    "updated": "Última actualización: 12 de diciembre de 2026",
     "sections": [
       {
         "title": "1. Responsable del tratamiento",
@@ -846,7 +846,7 @@
       },
       {
         "title": "5. Cookies",
-        "content": "Como cualquier otro sitio web, Scryved utiliza cookies. Estas cookies se usan para almacenar información, como las preferencias de los visitantes y las páginas visitadas, con el fin de optimizar la experiencia de los usuarios."
+        "content": "Scryved guarda en su navegador una preferencia para recordar si aceptó el aviso de cookies. Si usted acepta, también usamos Google Analytics, un servicio de Google LLC, para medir de forma agregada cómo se usa el sitio (páginas visitadas, tiempo de visita, tipo de dispositivo y ubicación aproximada). Google puede tratar esos datos fuera de Colombia. Si no acepta, no cargamos Google Analytics. Puede borrar las cookies en cualquier momento desde la configuración de su navegador."
       },
       {
         "title": "6. Derechos de los titulares",
@@ -863,6 +863,14 @@
       {
         "title": "7. Cómo ejercer sus derechos",
         "content": "Para consultas, reclamos o para ejercer cualquiera de estos derechos, contacte a {owner} por correo a {email}, por WhatsApp al {phone} o por escrito en {address}. Las consultas se atienden en un plazo máximo de diez (10) días hábiles y los reclamos en un plazo máximo de quince (15) días hábiles, según la Ley 1581 de 2012."
+      },
+      {
+        "title": "8. Conservación de los datos",
+        "content": "Conservamos sus datos mientras sean necesarios para la finalidad por la que los recogimos: los datos de contacto y de cotizaciones, hasta dos (2) años después de nuestro último contacto si no llegamos a una relación comercial; los datos de clientes, mientras dure la relación y después durante el tiempo que exijan las normas contables y tributarias. Cumplido ese plazo, los eliminamos o los anonimizamos."
+      },
+      {
+        "title": "9. Vigencia",
+        "content": "Esta política rige desde el 12 de diciembre de 2026 y se mantiene vigente mientras Scryved trate datos personales. Si la cambiamos de forma importante, publicaremos la nueva versión en esta página con su fecha."
       }
     ]
   },
@@ -928,7 +936,7 @@
         "Pedidos desde la mesa directo a la cocina",
         "Caja, pagos Bre-B y reportes del día"
       ],
-      "offer": "3 meses gratis · Cupos de Negocio Fundador disponibles",
+      "offer": "2 meses gratis · Negocios fundadores: 30 % de descuento después",
       "cta": "Conocer Antojo",
       "whatsapp": "Hablar por WhatsApp",
       "whatsapp_msg": "Hola Scryved, quiero saber más de Antojo para mi negocio.",
