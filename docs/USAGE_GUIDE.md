@@ -51,14 +51,13 @@ export default function ServicesPage() {
 
 ```tsx
 // app/[locale]/layout.tsx
-import { SchemaMarkup } from '@/lib/seo-helpers';
-import { organizationSchema } from '@/lib/seo-schema';
+import LocalSchema from '@/src/components/seo/LocalSchema';
 
 export default function Layout({ children }) {
   return (
     <html>
       <head>
-        <SchemaMarkup schema={organizationSchema} />
+        <LocalSchema />
       </head>
       <body>{children}</body>
     </html>
@@ -364,7 +363,7 @@ Cada archivo contiene:
 | `messages/es.json` | Traducciones español | `/messages/` |
 | `messages/en.json` | Traducciones inglés | `/messages/` |
 | `lib/seo-helpers.tsx` | Funciones SEO | `/lib/` |
-| `lib/seo-schema.ts` | JSON-LD schemas | `/lib/` |
+| `LocalSchema.tsx` | JSON-LD schemas | `/src/components/seo/` |
 | `app/robots.ts` | Archivo robots.txt | `/app/` |
 | `app/sitemap.ts` | Sitemap XML | `/app/` |
 | `docs/SEO_STRATEGY.md` | Estrategia SEO completa | `/docs/` |

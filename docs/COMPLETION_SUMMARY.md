@@ -7,7 +7,6 @@
 ```
 ✅ messages/es.json                  (2000+ líneas) - Español completo
 ✅ messages/en.json                  (2000+ líneas) - Inglés completo
-✅ lib/seo-schema.ts                 - JSON-LD Schemas
 ✅ lib/seo-helpers.tsx               - Funciones SEO + i18n
 ✅ app/robots.ts                     - robots.txt dinámico
 ✅ app/sitemap.ts                    - sitemap.xml dinámico

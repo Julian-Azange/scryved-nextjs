@@ -18,7 +18,7 @@
 📁 **Archivos Creados/Modificados**:
 - `messages/es.json` - 2000+ líneas
 - `messages/en.json` - 2000+ líneas
-- `lib/seo-schema.ts` - Schemas JSON-LD
+- `src/components/seo/LocalSchema.tsx` - Schemas JSON-LD
 - `lib/seo-helpers.tsx` - Funciones SEO + i18n
 - `app/robots.ts` - Robots.txt dinámico
 - `app/sitemap.ts` - Sitemap.xml dinámico
@@ -31,7 +31,7 @@
 
 **Nombre**: Scryved
 **Ubicación**: Pitalito, Huila, Colombia
-**Teléfono**: +57 322 245 5334
+**Teléfono**: +57 314 302 5929
 **Email**: scryved@gmail.com
 **Fundación**: 2023
 
@@ -322,7 +322,6 @@ scryved-next/
 │   ├── es.json                  ← Español completo
 │   └── en.json                  ← Inglés completo
 ├── lib/
-│   ├── seo-schema.ts            ← JSON-LD schemas
 │   ├── seo-helpers.tsx          ← Funciones SEO + i18n
 │   └── utils.ts
 ├── app/
@@ -425,7 +424,7 @@ Producción: https://scryved.com
 
 ## 📞 Contacto para Proyectos
 
-**Teléfono**: +57 322 245 5334 (WhatsApp)
+**Teléfono**: +57 314 302 5929 (WhatsApp)
 **Email**: scryved@gmail.com
 **Horario**: L-V 8:00 AM - 6:00 PM (Hora Colombia)
 

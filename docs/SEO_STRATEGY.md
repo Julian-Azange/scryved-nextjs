@@ -115,7 +115,7 @@ Cada sección tiene:
   "name": "Scryved",
   "type": "SoftwareDevelopmentCompany",
   "address": "Pitalito, Huila, Colombia",
-  "phone": "+57 322 245 5334",
+  "phone": "+57 314 302 5929",
   "email": "scryved@gmail.com",
   "latitude": 1.8547,
   "longitude": -76.4171,
@@ -127,7 +127,7 @@ Cada sección tiene:
 
 ## 🏷️ Schema Markup & Structured Data
 
-Implementado en `lib/seo-schema.ts`:
+Implementado en `src/components/seo/LocalSchema.tsx` y `AboutSchema.tsx` (lista original de la estrategia):
 
 ### 1. **Organization Schema**
 - Información de la empresa

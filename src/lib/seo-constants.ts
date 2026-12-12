@@ -3,6 +3,8 @@
  * Archivo de referencia rápida
  */
 
+import { SITE, whatsappLink } from '@/src/lib/site';
+
 // ============================================
 // 📁 ARCHIVOS DE CONTENIDO
 // ============================================
@@ -186,9 +188,9 @@ export const COMPANY_INFO = {
         longitude: -76.4171,
     },
     contact: {
-        phone: '+57 322 245 5334',
+        phone: SITE.phoneDisplay,
         email: 'scryved@gmail.com',
-        whatsapp: '573222455334',
+        whatsapp: SITE.whatsappNumber,
     },
     hours: {
         days: 'Monday to Friday',
@@ -255,7 +257,7 @@ export const SEO_CHECKLIST = {
     },
     local_seo: {
         location: 'Pitalito, Huila',
-        phone: '+57 322 245 5334',
+        phone: SITE.phoneDisplay,
         keywords_local: true,
         area_served: ['Pitalito', 'Huila', 'Colombia', 'Peru', 'Ecuador'],
     },
@@ -306,9 +308,9 @@ export const NEXT_STEPS = [
 // ============================================
 
 export const CONTACT = {
-    phone: '+57 322 245 5334',
+    phone: SITE.phoneDisplay,
     email: 'scryved@gmail.com',
-    whatsapp: 'https://wa.me/573222455334',
+    whatsapp: whatsappLink(),
     location: 'Pitalito, Huila, Colombia',
 };
 
