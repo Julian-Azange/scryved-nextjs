@@ -1,6 +1,7 @@
 import { SITE } from '@/src/lib/site';
+import CookieSettingsButton from '@/src/components/legal/CookieSettingsButton';
 
-type LegalSection = { title: string; content: string; list?: string[] };
+type LegalSection = { title: string; content: string; list?: string[]; cookie_settings?: string };
 
 // Datos del titular desde src/lib/site.ts (fuente única), insertados en los textos legales.
 const fill = (text: string) =>
@@ -24,6 +25,11 @@ export default function LegalSections({ sections }: { sections: LegalSection[] }
                                 <li key={item}>{fill(item)}</li>
                             ))}
                         </ul>
+                    )}
+                    {section.cookie_settings && (
+                        <CookieSettingsButton className="mt-6 rounded-xl border border-[#a3e635]/20 bg-[#a3e635]/10 px-4 py-2 text-sm font-bold text-[#a3e635] transition-colors hover:border-[#a3e635]/60">
+                            {section.cookie_settings}
+                        </CookieSettingsButton>
                     )}
                 </section>
             ))}

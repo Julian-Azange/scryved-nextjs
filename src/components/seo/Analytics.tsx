@@ -2,38 +2,49 @@
 
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
-import { COOKIES_ACCEPTED_EVENT, cookiesAccepted } from '@/src/lib/cookie-consent';
+import { CONSENT_CHANGED_EVENT, clearAnalyticsCookies, getConsent } from '@/src/lib/cookie-consent';
 
+// ID de medición: solo desde la variable de entorno (se fija al compilar). Sin ID no se carga nada.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || '';
+
+/**
+ * Google Analytics, solo con permiso (src/lib/cookie-consent.ts):
+ * - sin decisión o con rechazo no se pide ningún script y se borran las cookies _ga que hubiera de antes;
+ * - al aceptar se carga sin recargar la página;
+ * - al retirar el permiso se apaga la medición (`ga-disable-<id>`, de Google) y se borran sus cookies.
+ */
 export default function Analytics() {
-    // Reemplaza esto con tu verdadero ID de seguimiento (ej: G-XXXXXXXXXX)
-    const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID || '';
-    // Google Analytics espera a que la persona acepte el aviso de cookies (Ley 1581 de 2012).
-    const [consentido, setConsentido] = useState(false);
+    const [granted, setGranted] = useState(false);
 
     useEffect(() => {
-        const revisar = () => setConsentido(cookiesAccepted());
-        revisar();
-        window.addEventListener(COOKIES_ACCEPTED_EVENT, revisar);
-        return () => window.removeEventListener(COOKIES_ACCEPTED_EVENT, revisar);
+        if (!GA_ID) return;
+        const sync = () => {
+            const ok = getConsent() === 'granted';
+            (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = !ok;
+            if (!ok) clearAnalyticsCookies();
+            setGranted(ok);
+        };
+        sync();
+        window.addEventListener(CONSENT_CHANGED_EVENT, sync);
+        window.addEventListener('storage', sync); // decisión tomada en otra pestaña
+        return () => {
+            window.removeEventListener(CONSENT_CHANGED_EVENT, sync);
+            window.removeEventListener('storage', sync);
+        };
     }, []);
 
-    if (!GA_TRACKING_ID || !consentido) {
-        return null; // Sin ID o sin aceptación no cargamos nada
-    }
+    if (!GA_ID || !granted) return null;
 
     return (
         <>
-            <Script
-                src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-                strategy="afterInteractive"
-            />
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
             <Script id="google-analytics" strategy="afterInteractive">
                 {`
                     window.dataLayer = window.dataLayer || [];
                     function gtag(){window.dataLayer.push(arguments);}
                     gtag('js', new Date());
 
-                    gtag('config', '${GA_TRACKING_ID}', {
+                    gtag('config', '${GA_ID}', {
                         page_path: window.location.pathname,
                     });
                 `}

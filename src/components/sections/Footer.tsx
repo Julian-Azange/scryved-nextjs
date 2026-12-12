@@ -10,6 +10,7 @@ import SectionLink from '@/src/components/layout/SectionLink';
 import FooterWordmark from '@/src/components/ui/FooterWordmark';
 import Magnetic from '@/src/components/motion/Magnetic';
 import NewBadge from '@/src/components/promo/NewBadge';
+import CookieSettingsButton from '@/src/components/legal/CookieSettingsButton';
 import { EASE_OUT } from '@/src/components/motion/constants';
 
 const footerStyles = `
@@ -192,9 +193,10 @@ export default function Footer() {
                             {/* El año del servidor (UTC) y el del navegador difieren unas horas cada 31 de diciembre: sin aviso de hidratación. */}
                             <p className="text-[11px] text-white/30" suppressHydrationWarning>{t('copyright', { year: currentYear, owner: SITE.legal.owner })}</p>
                         </div>
-                        <div className="flex shrink-0 gap-6 font-semibold uppercase tracking-widest text-[10px] md:text-xs">
+                        <div className="flex flex-wrap md:flex-nowrap justify-center md:shrink-0 gap-x-6 gap-y-2 font-semibold uppercase tracking-widest text-[10px] md:text-xs">
                             <Link href="/privacy" className="hover:text-white transition-colors">{t('privacy')}</Link>
                             <Link href="/terms" className="hover:text-white transition-colors">{t('terms')}</Link>
+                            <CookieSettingsButton className="uppercase tracking-widest hover:text-white transition-colors">{t('cookies')}</CookieSettingsButton>
                         </div>
                     </div>
                 </div>

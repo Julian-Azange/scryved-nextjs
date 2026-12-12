@@ -566,6 +566,7 @@
     "copyright": "© {year} Scryved · {owner}. All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions",
+    "cookies": "Cookies",
     "nav": {
       "home": "Home",
       "about": "About",
@@ -805,10 +806,11 @@
     "whatsapp_message": "Hi Scryved 👋 I'd like to book the *Tech service* (computer maintenance for $80.000 COP)."
   },
   "CookieBanner": {
-    "title": "We Use Cookies",
-    "description": "We use cookies to improve your experience, analyze our traffic, and personalize content.",
+    "title": "May we measure visits?",
+    "description": "If you accept, we use Google Analytics cookies to learn how the site is used. If you reject, they are not loaded. You can change your mind under “Cookies” at the bottom of the page.",
     "privacy_link": "Privacy Policy",
     "accept": "Accept",
+    "reject": "Reject",
     "close": "Close cookie notice"
   },
   "Privacy": {
@@ -845,8 +847,15 @@
         "content": "Scryved follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected includes IP addresses, browser type, Internet Service Provider (ISP), date and time stamp, and referring or exit pages."
       },
       {
-        "title": "5. Cookies",
-        "content": "Scryved stores a preference in your browser to remember whether you accepted the cookie notice. If you accept, we also use Google Analytics, a service of Google LLC, to measure in aggregate how the site is used (pages visited, time on site, device type and approximate location). Google may process that data outside Colombia. If you do not accept, we do not load Google Analytics. You can delete cookies at any time in your browser settings."
+        "title": "5. Cookies and Google Analytics",
+        "content": "This site stores technical preferences in your browser, such as your cookie decision or the fact that you closed a notice. Only if you accept, we also use Google Analytics, a service of Google LLC that works with cookies (_ga and _ga_ followed by an identifier). Before you accept, or if you reject, Google Analytics is not loaded and sets no cookies.",
+        "list": [
+          "What it collects: a random identifier for your browser, the pages you visit, time on site, how you reached the site, device and browser type, and your approximate location.",
+          "What for: to measure in aggregate how the site is used and to improve it.",
+          "Who processes it: Google LLC, which may process it outside Colombia, including in the United States.",
+          "How to withdraw consent: use the button below or the “Cookies” link in the footer and choose “Reject”. We stop measuring and delete those cookies immediately. You can also delete them in your browser or write to us at {email}."
+        ],
+        "cookie_settings": "Change my cookie decision"
       },
       {
         "title": "6. Data subject rights",
@@ -866,7 +875,7 @@
       },
       {
         "title": "8. Data retention",
-        "content": "We keep your data for as long as it is needed for the purpose it was collected for: contact and quote data, up to two (2) years after our last contact if no business relationship follows; client data, for as long as the relationship lasts and afterwards for the period required by accounting and tax rules. After that, we delete or anonymize it."
+        "content": "We keep your data for as long as it is needed for the purpose it was collected for: contact and quote data, while we handle your request and follow up on it; client data, for as long as the relationship lasts and afterwards for the period required by accounting and tax rules. After that, we delete or anonymize it."
       },
       {
         "title": "9. Effective date",
@@ -936,7 +945,7 @@
         "Orders from the table straight to the kitchen",
         "Checkout, Bre-B payments and daily reports"
       ],
-      "offer": "2 months free · Founding businesses: 30% off afterwards",
+      "offer": "2 months free + 30% off for founding businesses",
       "cta": "Discover Antojo",
       "whatsapp": "Chat on WhatsApp",
       "whatsapp_msg": "Hola Scryved, quiero saber más de Antojo para mi negocio.",

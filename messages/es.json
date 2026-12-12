@@ -566,6 +566,7 @@
     "copyright": "© {year} Scryved · {owner}. Todos los derechos reservados.",
     "privacy": "Política de Privacidad",
     "terms": "Términos y Condiciones",
+    "cookies": "Cookies",
     "nav": {
       "home": "Inicio",
       "about": "Nosotros",
@@ -805,10 +806,11 @@
     "whatsapp_message": "Hola Scryved 👋 Quiero agendar el *Servicio técnico* (mantenimiento de computador por $80.000)."
   },
   "CookieBanner": {
-    "title": "Usamos Cookies",
-    "description": "Utilizamos cookies para mejorar tu experiencia, analizar nuestro tráfico y personalizar el contenido.",
+    "title": "¿Nos permites medir las visitas?",
+    "description": "Si aceptas, usamos cookies de Google Analytics para saber cómo se usa el sitio. Si rechazas, no se cargan. Puedes cambiar de opinión en «Cookies», al final de la página.",
     "privacy_link": "Política de privacidad",
     "accept": "Aceptar",
+    "reject": "Rechazar",
     "close": "Cerrar aviso de cookies"
   },
   "Privacy": {
@@ -845,8 +847,15 @@
         "content": "Scryved sigue un procedimiento estándar de uso de archivos de registro. Estos archivos registran a los visitantes cuando visitan sitios web. La información recopilada incluye direcciones IP, tipo de navegador, proveedor de servicios de Internet (ISP), fecha y hora, y páginas de referencia o salida."
       },
       {
-        "title": "5. Cookies",
-        "content": "Scryved guarda en su navegador una preferencia para recordar si aceptó el aviso de cookies. Si usted acepta, también usamos Google Analytics, un servicio de Google LLC, para medir de forma agregada cómo se usa el sitio (páginas visitadas, tiempo de visita, tipo de dispositivo y ubicación aproximada). Google puede tratar esos datos fuera de Colombia. Si no acepta, no cargamos Google Analytics. Puede borrar las cookies en cualquier momento desde la configuración de su navegador."
+        "title": "5. Cookies y Google Analytics",
+        "content": "Este sitio guarda en su navegador preferencias técnicas, como su decisión sobre las cookies o que ya cerró un aviso. Solo si usted acepta, usamos además Google Analytics, un servicio de Google LLC que funciona con cookies (_ga y _ga_ seguida de un identificador). Antes de aceptar, o si rechaza, Google Analytics no se carga ni guarda cookies.",
+        "list": [
+          "Qué datos recoge: un identificador aleatorio de su navegador, las páginas que visita, el tiempo de visita, cómo llegó al sitio, el tipo de dispositivo y de navegador, y su ubicación aproximada.",
+          "Para qué: medir de forma agregada cómo se usa el sitio y mejorarlo.",
+          "Quién los procesa: Google LLC, que puede tratarlos fuera de Colombia, incluido Estados Unidos.",
+          "Cómo retirar el consentimiento: con el botón de abajo o el enlace «Cookies» del pie de página, elija «Rechazar». Dejamos de medir y borramos esas cookies de inmediato. También puede borrarlas desde su navegador o escribirnos a {email}."
+        ],
+        "cookie_settings": "Cambiar mi decisión sobre las cookies"
       },
       {
         "title": "6. Derechos de los titulares",
@@ -866,7 +875,7 @@
       },
       {
         "title": "8. Conservación de los datos",
-        "content": "Conservamos sus datos mientras sean necesarios para la finalidad por la que los recogimos: los datos de contacto y de cotizaciones, hasta dos (2) años después de nuestro último contacto si no llegamos a una relación comercial; los datos de clientes, mientras dure la relación y después durante el tiempo que exijan las normas contables y tributarias. Cumplido ese plazo, los eliminamos o los anonimizamos."
+        "content": "Conservamos sus datos mientras sean necesarios para la finalidad por la que los recogimos: los datos de contacto y de cotizaciones, mientras atendemos su solicitud y le damos seguimiento; los datos de clientes, mientras dure la relación y después durante el tiempo que exijan las normas contables y tributarias. Cumplido ese plazo, los eliminamos o los anonimizamos."
       },
       {
         "title": "9. Vigencia",
@@ -936,7 +945,7 @@
         "Pedidos desde la mesa directo a la cocina",
         "Caja, pagos Bre-B y reportes del día"
       ],
-      "offer": "2 meses gratis · Negocios fundadores: 30 % de descuento después",
+      "offer": "2 meses gratis + 30 % de descuento para negocios fundadores",
       "cta": "Conocer Antojo",
       "whatsapp": "Hablar por WhatsApp",
       "whatsapp_msg": "Hola Scryved, quiero saber más de Antojo para mi negocio.",
